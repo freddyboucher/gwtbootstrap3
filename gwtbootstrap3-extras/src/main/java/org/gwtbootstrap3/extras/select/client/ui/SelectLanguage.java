@@ -60,6 +60,7 @@ public enum SelectLanguage {
 
   private final String code;
   private final TextResource js;
+  private boolean injected;
 
   SelectLanguage(String code, TextResource js) {
     this.js = js;
@@ -72,5 +73,13 @@ public enum SelectLanguage {
 
   public TextResource getJs() {
     return js;
+  }
+
+  public boolean isInjected() {
+    return injected;
+  }
+
+  public void setInjected(boolean injected) {
+    this.injected = injected;
   }
 }

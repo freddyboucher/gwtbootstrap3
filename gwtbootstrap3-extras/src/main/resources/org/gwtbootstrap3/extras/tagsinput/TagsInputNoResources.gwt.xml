@@ -20,6 +20,6 @@
 
 <module rename-to='tagsinput'>
   <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-
+  <inherits name="org.gwtbootstrap3.extras.typeahead.TypeaheadNoResources"/>
   <source path='client'/>
 </module>

@@ -18,9 +18,6 @@
   #L%
   -->
 <module>
-  <public path="resource">
-    <include name="css/bootstrap-datepicker3-1.6.4.min.cache.css"/>
-  </public>
-
-  <stylesheet src="css/bootstrap-datepicker3-1.6.4.min.cache.css"/>
+  <public path="resource"/>
+  <stylesheet src="css/bootstrap-datepicker3-1.10.0.min.cache.css"/>
 </module>

@@ -19,11 +19,8 @@
   -->
 
 <module rename-to='datepicker'>
-  <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-  <inherits name="com.google.gwt.resources.Resources"/>
+  <inherits name="org.gwtbootstrap3.extras.datepicker.DatePickerNoResources"/>
   <inherits name='org.gwtbootstrap3.extras.datepicker.client.DatePickerResources'/>
-
-  <source path='client'/>
-
+  <inherits name="com.google.gwt.resources.Resources"/>
   <entry-point class="org.gwtbootstrap3.extras.datepicker.client.DatePickerEntryPoint"/>
 </module>

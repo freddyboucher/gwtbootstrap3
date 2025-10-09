@@ -31,6 +31,6 @@ interface ToggleSwitchClientBundle extends ClientBundle {
 
   ToggleSwitchClientBundle INSTANCE = GWT.create(ToggleSwitchClientBundle.class);
 
-  @Source("resource/js/bootstrap-switch-3.3.2.min.cache.js")
+  @Source("resource/js/bootstrap-switch-3.3.4.min.cache.js")
   TextResource toggleswitch();
 }

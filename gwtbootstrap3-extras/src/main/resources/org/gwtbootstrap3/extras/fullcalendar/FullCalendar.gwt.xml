@@ -18,7 +18,8 @@
   #L%
   -->
 <module>
-  <inherits name="com.google.gwt.user.User"/>
-  <source path="client"/>
+  <inherits name="org.gwtbootstrap3.extras.fullcalendar.FullCalendarNoResources"/>
+  <inherits name="org.gwtbootstrap3.extras.fullcalendar.client.FullCalendarResources"/>
+  <inherits name="com.google.gwt.resources.Resources"/>
   <entry-point class="org.gwtbootstrap3.extras.fullcalendar.client.FullCalendarEntryPoint"/>
 </module>

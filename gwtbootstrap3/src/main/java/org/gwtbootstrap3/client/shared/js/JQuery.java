@@ -21,9 +21,18 @@ package org.gwtbootstrap3.client.shared.js;
  */
 
 import com.google.gwt.dom.client.Element;
+import com.google.gwt.user.client.ui.IsWidget;
+import elemental2.core.JsNumber;
+import elemental2.core.JsObject;
+import elemental2.dom.FormData;
+import jsinterop.annotations.JsFunction;
 import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
 import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsProperty;
 import jsinterop.annotations.JsType;
+import jsinterop.base.Any;
+import jsinterop.base.JsPropertyMap;
 
 /**
  * jQuery and Bootstrap methods wrapper
@@ -31,34 +40,32 @@ import jsinterop.annotations.JsType;
  * @author Thiago Ricciardi
  *
  */
-@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "jQuery")
-public class JQuery {
+@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "$")
+public class JQuery implements Any {
 
-  /**
-   * Create a JQuery object
-   *
-   * @param element the element to jQuerify
-   * @return JQuery object of element
-   */
-  @JsMethod(namespace = JsPackage.GLOBAL, name = "jQuery")
-  public static native JQuery jQuery(Element element);
+  public int length;
 
-  /**
-   * Select jQuery elements and create a JQuery object
-   *
-   * @param selector jQuery selector
-   * @return JQuery object of elements selected
-   */
-  @JsMethod(namespace = JsPackage.GLOBAL, name = "jQuery")
-  public static native JQuery jQuery(String selector);
+  @JsProperty(namespace = JsPackage.GLOBAL)
+  public static JQuery jQuery;
 
-  /**
-   * Bootstrap button() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery button(String method);
+  @JsProperty(namespace = JsPackage.GLOBAL)
+  public static JQuery $;
+
+  @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+  public static native JQuery $(Object node);
+
+  @JsOverlay
+  public static JQuery $(IsWidget widget) {
+    return $(widget.asWidget().getElement());
+  }
+
+  @JsMethod(namespace = JsPackage.GLOBAL, name = "$.isArray")
+  public static native boolean isArray(Object object);
+
+  @JsMethod(namespace = JsPackage.GLOBAL, name = "$.extend")
+  public static native boolean extend(Object target, Object object1);
+
+  public native Element get(int index);
 
   /**
    * jQuery html() method
@@ -78,14 +85,15 @@ public class JQuery {
    */
   public native JQuery on(String events, EventHandler function);
 
-  /**
-   * jQuery off() method
-   *
-   * @param events One or more space-separated event types and optional namespaces,
-   *               or just namespaces, such as "click", "keydown.myPlugin", or ".myPlugin"
-   * @return JQuery object for chaining purposes
-   */
+  public native JQuery on(String events, String selector, EventHandler function);
+
+  public native JQuery on(String events, Object function);
+
+  public native JQuery one(String events, JsPropertyMap data, EventHandler function);
+
   public native JQuery off(String events);
+
+  public native JQuery off(String events, String selector);
 
   public native JQuery find(String selector);
 
@@ -95,93 +103,67 @@ public class JQuery {
 
   public native String text();
 
-  /**
-   * Bootstrap alert() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery alert(String method);
-
-  /**
-   * Bootstrap carousel() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery carousel(String method);
-
-  /**
-   * Bootstrap carousel() method
-   *
-   * @param slideNumber particular frame (0 based, similar to an array)
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery carousel(int slideNumber);
-
-  /**
-   * Bootstrap collapse() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery collapse(String method);
-
-  /**
-   * Bootstrap modal() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery modal(String method);
-
-  /**
-   * Bootstrap popover() method
-   *
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery popover();
-
-  /**
-   * Bootstrap popover() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery popover(String method);
-
-  /**
-   * Bootstrap scrollspy() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery scrollspy(String method);
-
-  /**
-   * Bootstrap tab() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery tab(String method);
-
-  /**
-   * Bootstrap tooltip() method
-   *
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery tooltip();
-
-  /**
-   * Bootstrap tooltip() method
-   *
-   * @param method the method string
-   * @return JQuery object for chaining purposes
-   */
-  public native JQuery tooltip(String method);
-
   public native JQuery addClass(String className);
 
   public native JQuery removeClass(String className);
+
+  public native Any val();
+
+  public native JQuery data(String key, Object value);
+
+  public native Object data(Object obj);
+
+  public native JQuery first();
+
+  public native JsObject ajax(Settings settings);
+
+  public native void focus();
+
+  public native void animate(JsPropertyMap properties, double duration);
+
+  public native JsNumber outerHeight();
+
+  public native JsNumber outerHeight(boolean includeMargin);
+
+  public native boolean is(String selector);
+
+  public native JQuery contents();
+
+  public native void css(String propertyName, String value);
+
+  public native JQuery each(EachFunction function);
+
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
+  public static class Settings implements JsPropertyMap {
+    public String type;
+    public String url;
+    public Boolean cache;
+    public Boolean contentType;
+    public Boolean processData;
+    public FormData data;
+    public Success success;
+    public ErrorFn error;
+  }
+
+  @JsFunction
+  public interface Success {
+    void onSuccess(Any success);
+  }
+
+  @JsFunction
+  public interface ErrorFn {
+    void onError(Error error);
+  }
+
+  @JsType(isNative = true)
+  public static class Error implements JsPropertyMap {
+    public JsNumber status;
+    public String statusText;
+    public String responseText;
+  }
+
+  @JsFunction
+  public interface EachFunction {
+    void exec(int index, Element element);
+  }
 }

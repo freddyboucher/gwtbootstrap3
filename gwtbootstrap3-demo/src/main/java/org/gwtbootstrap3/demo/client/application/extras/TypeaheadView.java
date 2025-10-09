@@ -25,13 +25,13 @@ import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.inject.Inject;
 import com.gwtplatform.mvp.client.ViewImpl;
+import elemental2.core.JsArray;
 import java.util.ArrayList;
 import java.util.List;
 import org.gwtbootstrap3.extras.typeahead.client.base.CollectionDataset;
 import org.gwtbootstrap3.extras.typeahead.client.base.Dataset;
 import org.gwtbootstrap3.extras.typeahead.client.base.StringDataset;
 import org.gwtbootstrap3.extras.typeahead.client.base.Suggestion;
-import org.gwtbootstrap3.extras.typeahead.client.base.SuggestionCallback;
 import org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead;
 
 /**
@@ -112,18 +112,17 @@ public class TypeaheadView extends ViewImpl implements TypeaheadPresenter.MyView
   private void createAsyncTypeahead() {
     asyncTypeahead = new Typeahead<>(new Dataset<Person>() {
       @Override
-      public void findMatches(String query, SuggestionCallback<Person> callback) {
-        List<Suggestion<Person>> suggestions = new ArrayList<>();
+      public void findMatches(String query, Typeahead.CallbackFn<Person> callback) {
+        JsArray<Suggestion<Person>> jsArray = new JsArray<>();
 
         String queryLower = query.toLowerCase();
         for (Person person : persons) {
           if (person.name.toLowerCase().contains(queryLower)) {
-            Suggestion<Person> s = Suggestion.create(person.name, person, this);
-            suggestions.add(s);
+            jsArray.push(Suggestion.create(person.name, person, this));
           }
         }
 
-        callback.execute(suggestions);
+        callback.execute(jsArray);
       }
     });
     asyncTypeahead.setPlaceholder(placeholder);
@@ -139,7 +138,7 @@ public class TypeaheadView extends ViewImpl implements TypeaheadPresenter.MyView
   private void createTemplateTypeahead() {
     CollectionDataset<Person> dataset = new CollectionDataset<>(persons);
     dataset.setSuggestionTemplate(suggestion -> {
-      Person person = suggestion.getData();
+      Person person = suggestion.data;
       return "<strong>" + person.name + "</strong>&nbsp; - " + person.age + " years";
     });
     dataset.setEmptyTemplate(() -> "<div style=\"color:red;padding:6px 12px\"><strong>Empty, no matches!</strong></div>");

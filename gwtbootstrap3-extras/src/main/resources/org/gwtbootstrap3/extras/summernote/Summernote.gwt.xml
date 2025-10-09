@@ -19,11 +19,8 @@
   -->
 
 <module rename-to='summernote'>
-  <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
+  <inherits name="org.gwtbootstrap3.extras.summernote.SummernoteNoResources"/>
+  <inherits name="org.gwtbootstrap3.extras.summernote.client.SummernoteResources"/>
   <inherits name="com.google.gwt.resources.Resources"/>
-  <inherits name='org.gwtbootstrap3.extras.summernote.client.SummernoteResources'/>
-
-  <source path='client'/>
-
   <entry-point class="org.gwtbootstrap3.extras.summernote.client.SummernoteEntryPoint"/>
 </module>

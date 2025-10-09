@@ -20,6 +20,9 @@ package org.gwtbootstrap3.extras.slider.client.ui.base;
  * #L%
  */
 
+import jsinterop.annotations.JsFunction;
+import jsinterop.base.Any;
+
 /**
  * Formatter callback to display the tool-tip text. Defaults to the slider
  * value.
@@ -27,7 +30,9 @@ package org.gwtbootstrap3.extras.slider.client.ui.base;
  * @param <T> slider value type
  * @author Xiaodong SUN
  */
-public interface FormatterCallback<T> {
+@JsFunction
+@FunctionalInterface
+public interface FormatterCallback {
 
   /**
    * Returns the formatted tool-tip text to be displayed.
@@ -35,5 +40,5 @@ public interface FormatterCallback<T> {
    * @param value the slider value
    * @return the formatted tool-tip text to be displayed.
    */
-  String formatTooltip(T value);
+  String formatTooltip(Any value);
 }

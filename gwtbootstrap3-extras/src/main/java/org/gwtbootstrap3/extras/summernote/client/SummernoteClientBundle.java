@@ -30,7 +30,7 @@ import com.google.gwt.resources.client.TextResource;
 public interface SummernoteClientBundle extends ClientBundle {
 
   SummernoteClientBundle INSTANCE = GWT.create(SummernoteClientBundle.class);
-  String VERSION = "0.8.2";
+  String VERSION = "0.9.1";
   String LOCALE_DIR = "resource/js/locales.cache." + VERSION + "/";
 
   @Source("resource/js/summernote-" + VERSION + ".min.cache.js")
@@ -39,8 +39,14 @@ public interface SummernoteClientBundle extends ClientBundle {
   @Source(LOCALE_DIR + "summernote-ar-AR.js")
   TextResource ar_AR();
 
+  @Source(LOCALE_DIR + "summernote-az-AZ.js")
+  TextResource az_AZ();
+
   @Source(LOCALE_DIR + "summernote-bg-BG.js")
   TextResource bg_BG();
+
+  @Source(LOCALE_DIR + "summernote-bn-BD.js")
+  TextResource bn_BD();
 
   @Source(LOCALE_DIR + "summernote-ca-ES.js")
   TextResource ca_ES();
@@ -51,8 +57,17 @@ public interface SummernoteClientBundle extends ClientBundle {
   @Source(LOCALE_DIR + "summernote-da-DK.js")
   TextResource da_DK();
 
+  @Source(LOCALE_DIR + "summernote-de-CH.js")
+  TextResource de_CH();
+
   @Source(LOCALE_DIR + "summernote-de-DE.js")
   TextResource de_DE();
+
+  @Source(LOCALE_DIR + "summernote-el-GR.js")
+  TextResource el_GR();
+
+  @Source(LOCALE_DIR + "summernote-en-US.js")
+  TextResource en_US();
 
   @Source(LOCALE_DIR + "summernote-es-ES.js")
   TextResource es_ES();
@@ -99,6 +114,9 @@ public interface SummernoteClientBundle extends ClientBundle {
   @Source(LOCALE_DIR + "summernote-lt-LV.js")
   TextResource lt_LV();
 
+  @Source(LOCALE_DIR + "summernote-mn-MN.js")
+  TextResource mn_MN();
+
   @Source(LOCALE_DIR + "summernote-nb-NO.js")
   TextResource nb_NO();
 
@@ -135,6 +153,9 @@ public interface SummernoteClientBundle extends ClientBundle {
   @Source(LOCALE_DIR + "summernote-sv-SE.js")
   TextResource sv_SE();
 
+  @Source(LOCALE_DIR + "summernote-ta-IN.js")
+  TextResource ta_IN();
+
   @Source(LOCALE_DIR + "summernote-th-TH.js")
   TextResource th_TH();
 
@@ -143,6 +164,9 @@ public interface SummernoteClientBundle extends ClientBundle {
 
   @Source(LOCALE_DIR + "summernote-uk-UA.js")
   TextResource uk_UA();
+
+  @Source(LOCALE_DIR + "summernote-uz-UZ.js")
+  TextResource uz_UZ();
 
   @Source(LOCALE_DIR + "summernote-vi-VN.js")
   TextResource vi_VN();

@@ -76,6 +76,7 @@ public enum DateTimePickerLanguage {
 
   private final String code;
   private final TextResource js;
+  private boolean injected;
 
   DateTimePickerLanguage(String code, TextResource js) {
     this.js = js;
@@ -88,5 +89,13 @@ public enum DateTimePickerLanguage {
 
   public TextResource getJs() {
     return js;
+  }
+
+  public boolean isInjected() {
+    return injected;
+  }
+
+  public void setInjected(boolean injected) {
+    this.injected = injected;
   }
 }

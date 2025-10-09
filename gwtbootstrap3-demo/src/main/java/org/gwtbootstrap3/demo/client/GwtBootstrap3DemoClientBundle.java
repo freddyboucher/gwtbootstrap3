@@ -27,10 +27,19 @@ import com.google.gwt.resources.client.TextResource;
 /**
  * @author Sven Jacobs
  */
-interface GwtBootstrap3DemoClientBundle extends ClientBundle {
+public interface GwtBootstrap3DemoClientBundle extends ClientBundle {
 
   GwtBootstrap3DemoClientBundle INSTANCE = GWT.create(GwtBootstrap3DemoClientBundle.class);
 
   @Source("resource/js/prettify.js")
   TextResource prettify();
+
+  @Source("resource/js/calendarSelectable.js")
+  TextResource calendarSelectable();
+
+  @Source("resource/js/calendarBackgroundEvents.js")
+  TextResource calendarBackgroundEvents();
+
+  @Source("resource/js/calendarMultimonthView.js")
+  TextResource calendarMultimonthView();
 }

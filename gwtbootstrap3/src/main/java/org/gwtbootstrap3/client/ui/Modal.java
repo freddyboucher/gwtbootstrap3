@@ -20,11 +20,13 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
+
 import com.google.gwt.dom.client.Element;
-import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.web.bindery.event.shared.HandlerRegistration;
+import elemental2.dom.Event;
 import org.gwtbootstrap3.client.shared.event.ModalHiddenEvent;
 import org.gwtbootstrap3.client.shared.event.ModalHiddenHandler;
 import org.gwtbootstrap3.client.shared.event.ModalHideEvent;
@@ -125,13 +127,13 @@ public class Modal extends Div implements IsClosable {
   @Override
   protected void onLoad() {
     super.onLoad();
-    bindJavaScriptEvents(getElement());
+    bindJavaScriptEvents();
   }
 
   @Override
   protected void onUnload() {
     super.onUnload();
-    unbindAllHandlers(getElement());
+    unbindAllHandlers();
   }
 
   @Override
@@ -309,37 +311,31 @@ public class Modal extends Div implements IsClosable {
     }
   }
 
-  private void bindJavaScriptEvents(Element e) {
-    JQuery modal = JQuery.jQuery(e);
-
-    modal.on("show.bs.modal", this::onShow);
-
-    modal.on("shown.bs.modal", this::onShown);
-
-    modal.on("hide.bs.modal", this::onHide);
-
-    modal.on("hidden.bs.modal", this::onHidden);
+  private void bindJavaScriptEvents() {
+    $(this).on("show.bs.modal", (evt, param1) -> onShow(evt));
+    $(this).on("shown.bs.modal", (evt, param1) -> onShown(evt));
+    $(this).on("hide.bs.modal", (evt, param1) -> onHide(evt));
+    $(this).on("hidden.bs.modal", (evt, param1) -> onHidden(evt));
   }
 
   private void modal(Element e, String arg) {
-    JQuery.jQuery(e).modal(arg);
+    $(e).modal(arg);
   }
 
   // Will iterate over all the modals, if they are visible it will hide them
   private void hideOtherModals() {
-    JQuery hasfade = JQuery.jQuery(".modal.in.fade");
+    JQuery hasfade = $(".modal.in.fade");
     hasfade.removeClass("fade");
-    JQuery.jQuery(".modal.in").modal("hide");
+    $(".modal.in").modal("hide");
     hasfade.addClass("fade");
   }
 
   // Unbinds all the handlers
-  private void unbindAllHandlers(Element e) {
-    JQuery je = JQuery.jQuery(e);
-    je.off("show.bs.modal");
-    je.off("shown.bs.modal");
-    je.off("hide.bs.modal");
-    je.off("hidden.bs.modal");
+  private void unbindAllHandlers() {
+    $(this).off("show.bs.modal");
+    $(this).off("shown.bs.modal");
+    $(this).off("hide.bs.modal");
+    $(this).off("hidden.bs.modal");
   }
 
   public ModalHeader getHeader() {

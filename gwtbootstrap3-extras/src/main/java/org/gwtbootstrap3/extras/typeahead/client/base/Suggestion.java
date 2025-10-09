@@ -20,27 +20,20 @@ package org.gwtbootstrap3.extras.typeahead.client.base;
  * #L%
  */
 
-import com.google.gwt.core.client.JavaScriptObject;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.JsPropertyMap;
 
 /**
  * @author Florian Kremser <florian.kremser@sage.com>
  */
-public final class Suggestion<T> extends JavaScriptObject {
+@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
+public final class Suggestion<T> implements JsPropertyMap {
 
-  protected Suggestion() {
-  }
-
-  public native String getValue() /*-{
-    return this.value;
-  }-*/;
-
-  public native T getData() /*-{
-    return this.data;
-  }-*/;
-
-  public native Dataset<T> getDataset() /*-{
-    return this.dataset;
-  }-*/;
+  public String value;
+  public T data;
+  public Dataset<T> dataset;
 
   /**
    * Create a suggestion for a data instance.
@@ -51,7 +44,12 @@ public final class Suggestion<T> extends JavaScriptObject {
    * @param <T>     the type of the data
    * @return a Suggestion object
    */
-  public static native <T> Suggestion<T> create(String value, T data, Dataset<T> dataset) /*-{
-    return {value: value, data: data, dataset: dataset};
-  }-*/;
+  @JsOverlay
+  public static <T> Suggestion<T> create(String value, T data, Dataset<T> dataset) {
+    Suggestion<T> suggestion = new Suggestion<>();
+    suggestion.value = value;
+    suggestion.data = data;
+    suggestion.dataset = dataset;
+    return suggestion;
+  }
 }

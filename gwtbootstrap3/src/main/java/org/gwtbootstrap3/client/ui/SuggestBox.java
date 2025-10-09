@@ -394,7 +394,7 @@ public class SuggestBox extends com.google.gwt.user.client.ui.SuggestBox
   }
 
   @Override
-  public void setValidators(@SuppressWarnings("unchecked") Validator<String>... validators) {
+  public void setValidators(Validator<String>... validators) {
     validatorMixin.setValidators(validators);
   }
 

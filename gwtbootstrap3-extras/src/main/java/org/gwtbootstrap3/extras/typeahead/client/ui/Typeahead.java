@@ -1,14 +1,24 @@
 package org.gwtbootstrap3.extras.typeahead.client.ui;
 
-import com.google.gwt.core.client.JavaScriptObject;
-import com.google.gwt.core.client.JsArray;
+import static org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead.TypeaheadJQuery.$;
+
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.event.shared.HandlerRegistration;
-import com.google.gwt.user.client.Event;
+import com.google.gwt.user.client.ui.IsWidget;
+import elemental2.core.JsArray;
+import elemental2.dom.Event;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import jsinterop.annotations.JsFunction;
+import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.Js;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.TextBox;
 import org.gwtbootstrap3.extras.typeahead.client.base.CollectionDataset;
 import org.gwtbootstrap3.extras.typeahead.client.base.Dataset;
@@ -77,7 +87,7 @@ public class Typeahead<T> extends TextBox {
 
   @Override
   public void setValue(String value, boolean fireEvents) {
-    setValueNative(getElement(), value);
+    $(this).typeahead("val", value);
     super.setValue(value, fireEvents);
   }
 
@@ -180,7 +190,7 @@ public class Typeahead<T> extends TextBox {
   }
 
   public void reconfigure() {
-    remove(getElement());
+    destroy();
     configure();
   }
 
@@ -193,85 +203,69 @@ public class Typeahead<T> extends TextBox {
   @Override
   protected void onUnload() {
     super.onUnload();
-    remove(getElement());
+    destroy();
   }
 
   protected void configure() {
-    JsArray<JavaScriptObject> datasetJSOs = JsArray.createArray().cast();
-    for (Dataset<T> dataset : datasets) {
-      JavaScriptObject jso = toJSO(dataset);
-      datasetJSOs.push(jso);
-    }
-    configure(getElement(), highlight, hint, minLength, datasetJSOs);
+    JsArray<JsPropertyMap> jsArray = new JsArray<>();
+    datasets.forEach(dataset -> jsArray.push(toJSO(dataset)));
+    configure(highlight, hint, minLength, jsArray);
   }
 
-  private native JavaScriptObject toJSO(Dataset<T> dataset) /*-{
-    var emptyTemplate = dataset.@org.gwtbootstrap3.extras.typeahead.client.base.Dataset::getEmptyTemplate()();
-    var headerTemplate = dataset.@org.gwtbootstrap3.extras.typeahead.client.base.Dataset::getHeaderTemplate()();
-    var footerTemplate = dataset.@org.gwtbootstrap3.extras.typeahead.client.base.Dataset::getFooterTemplate()();
-    var suggestionTemplate = dataset.@org.gwtbootstrap3.extras.typeahead.client.base.Dataset::getSuggestionTemplate()();
+  @JsFunction
+  public interface SyncResults<T> {
+    void findMatches(String query, CallbackFn<T> callback);
+  }
 
-    var findMatches = function () {
-      return function (query, cb) {
-        var scb = @org.gwtbootstrap3.extras.typeahead.client.base.SuggestionCallback::new(Lcom/google/gwt/core/client/JavaScriptObject;)(cb);
-        return dataset.@org.gwtbootstrap3.extras.typeahead.client.base.Dataset::findMatches(Ljava/lang/String;Lorg/gwtbootstrap3/extras/typeahead/client/base/SuggestionCallback;)(query, scb);
-      };
-    };
+  @JsFunction
+  public interface CallbackFn<T> {
+    void execute(JsArray<Suggestion<T>> matches);
+  }
 
-    return {
-      name: dataset.@org.gwtbootstrap3.extras.typeahead.client.base.Dataset::name,
-      source: findMatches(),
-      templates: {
-        empty: (emptyTemplate != null ? function (query) {
-          return emptyTemplate.@org.gwtbootstrap3.extras.typeahead.client.base.Template::render()();
-        } : undefined),
-        header: (headerTemplate != null ? function (query) {
-          return headerTemplate.@org.gwtbootstrap3.extras.typeahead.client.base.Template::render()();
-        } : undefined),
-        footer: (footerTemplate != null ? function (query) {
-          return footerTemplate.@org.gwtbootstrap3.extras.typeahead.client.base.Template::render()();
-        } : undefined),
-        suggestion: (suggestionTemplate != null ? function (suggestion) {
-          return suggestionTemplate.@org.gwtbootstrap3.extras.typeahead.client.base.SuggestionTemplate::render(Lorg/gwtbootstrap3/extras/typeahead/client/base/Suggestion;)(suggestion);
-        } : undefined)
-      }
+  private JsPropertyMap toJSO(Dataset<T> dataset) {
+    JsPropertyMap templates = JsPropertyMap.of();
+    templates.set("empty", dataset.getEmptyTemplate() != null ? dataset.getEmptyTemplate() : Js.undefined());
+    templates.set("header", dataset.getHeaderTemplate() != null ? dataset.getHeaderTemplate() : Js.undefined());
+    templates.set("footer", dataset.getFooterTemplate() != null ? dataset.getFooterTemplate() : Js.undefined());
+    templates.set("suggestion", dataset.getSuggestionTemplate() != null ? dataset.getSuggestionTemplate() : Js.undefined());
 
-    };
-  }-*/;
+    JsPropertyMap map = JsPropertyMap.of();
+    map.set("name", dataset.getName());
+    map.set("source", (SyncResults<T>) dataset::findMatches);
+    map.set("templates", templates);
+    return map;
+  }
 
-  private native void configure(Element e, boolean highlight, boolean hint, int minLength, JsArray<JavaScriptObject> datasets) /*-{
-    var that = this;
-    $wnd.jQuery(e).typeahead({
-          highlight: highlight,
-          hint: hint,
-          minLength: minLength
-        },
-        datasets)
-        .on('typeahead:opened', function (e) {
-          that.@org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead::onOpened(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on('typeahead:closed', function (e) {
-          that.@org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead::onClosed(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on('typeahead:cursorchanged', function (e, value, datasetName) {
-          that.@org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead::onCursorChanged(Lcom/google/gwt/user/client/Event;
-Lorg/gwtbootstrap3/extras/typeahead/client/base/Suggestion;)(e, value);
-        })
-        .on('typeahead:autocompleted', function (e, value, datasetName) {
-          that.@org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead::onAutoCompleted(Lcom/google/gwt/user/client/Event;
-Lorg/gwtbootstrap3/extras/typeahead/client/base/Suggestion;)(e, value);
-        })
-        .on('typeahead:selected', function (e, value, datasetName) {
-          that.@org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead::onSelected(Lcom/google/gwt/user/client/Event;
-Lorg/gwtbootstrap3/extras/typeahead/client/base/Suggestion;)(e, value);
-        });
-  }-*/;
+  private void configure(boolean highlight, boolean hint, int minLength, JsArray<JsPropertyMap> datasets) {
+    JsPropertyMap jsPropertyMap = JsPropertyMap.of();
+    jsPropertyMap.set("highlight", highlight);
+    jsPropertyMap.set("hint", hint);
+    jsPropertyMap.set("minLength", minLength);
+    $(this).typeahead(jsPropertyMap, datasets).on("typeahead:opened", (event, param1) -> onOpened(event))
+        .on("typeahead:closed", (event1, param1) -> onClosed(event1))
+        .on("typeahead:cursorchanged", (event, param1) -> onCursorChanged(event, param1.cast()))
+        .on("typeahead:autocompleted", (event, param1) -> onAutoCompleted(event, param1.cast()))
+        .on("typeahead:selected", (event, param1) -> onSelected(event, param1.cast()));
+  }
 
-  private native void remove(Element e) /*-{
-    $wnd.jQuery(e).typeahead('destroy');
-  }-*/;
+  private void destroy() {
+    $(this).typeahead("destroy");
+  }
 
-  private native void setValueNative(Element e, String value) /*-{
-    $wnd.jQuery(e).typeahead('val', value);
-  }-*/;
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
+  public static class TypeaheadJQuery extends JQuery {
+    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+    public static native TypeaheadJQuery $(Element element);
+
+    @JsOverlay
+    public static TypeaheadJQuery $(IsWidget widget) {
+      return $(widget.asWidget().getElement());
+    }
+
+    public native TypeaheadJQuery typeahead(String command);
+
+    public native TypeaheadJQuery typeahead(String command, Object attr);
+
+    public native TypeaheadJQuery typeahead(JsPropertyMap options, JsArray<JsPropertyMap> datasets);
+  }
 }

@@ -19,11 +19,6 @@
   -->
 
 <module>
-  <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-  <inherits name="com.google.gwt.resources.Resources"/>
+  <inherits name="org.gwtbootstrap3.extras.typeahead.TypeaheadNoTheme"/>
   <inherits name="org.gwtbootstrap3.extras.typeahead.client.TypeaheadResources"/>
-
-  <source path="client"/>
-
-  <entry-point class="org.gwtbootstrap3.extras.typeahead.client.TypeaheadEntryPoint"/>
 </module>

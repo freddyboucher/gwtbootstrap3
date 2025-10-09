@@ -20,8 +20,9 @@ package org.gwtbootstrap3.client.shared.js;
  * #L%
  */
 
-import com.google.gwt.user.client.Event;
+import elemental2.dom.Event;
 import jsinterop.annotations.JsFunction;
+import jsinterop.base.Any;
 
 /**
  * EventHandler helper functional interface to trigger
@@ -34,5 +35,5 @@ import jsinterop.annotations.JsFunction;
 @FunctionalInterface
 public interface EventHandler {
 
-  void callEventHandler(Event event);
+  void callEventHandler(Event event, Any param1);
 }

@@ -27,6 +27,7 @@ import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
+import com.google.gwt.user.datepicker.client.CalendarUtil;
 import com.google.inject.Inject;
 import com.gwtplatform.mvp.client.ViewImpl;
 import java.util.Date;
@@ -139,12 +140,16 @@ public class DateTimePickerView extends ViewImpl implements DateTimePickerPresen
 
   @UiHandler("endDate")
   public void handleEndDate(ClickEvent event) {
-    methods.setEndDate("2015-01-27");
+    Date date = new Date();
+    CalendarUtil.addDaysToDate(date, 3);
+    methods.setEndDate(date);
   }
 
   @UiHandler("startDate")
   public void handleStartDate(ClickEvent event) {
-    methods.setStartDate("2015-01-10");
+    Date date = new Date();
+    CalendarUtil.addDaysToDate(date, -3);
+    methods.setStartDate(date);
   }
 
   @UiHandler("getValue")
@@ -154,7 +159,9 @@ public class DateTimePickerView extends ViewImpl implements DateTimePickerPresen
 
   @UiHandler("setValue")
   public void handleSetValue(ClickEvent event) {
-    methods.setValue(new Date(System.currentTimeMillis() - (1000 * 60 * 60 * 24 * 3)));
+    Date date = new Date();
+    CalendarUtil.addDaysToDate(date, -1);
+    methods.setValue(date);
   }
 
   @UiHandler("enable")
@@ -200,7 +207,6 @@ public class DateTimePickerView extends ViewImpl implements DateTimePickerPresen
   @UiHandler("setFormat")
   public void handleSetFormat(ClickEvent event) {
     methods.setFormat("dd.mm.yyyy");
-    methods.reload();
   }
 
   interface Binder extends UiBinder<Widget, DateTimePickerView> {

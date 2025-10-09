@@ -20,9 +20,16 @@ package org.gwtbootstrap3.extras.summernote.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.core.client.JavaScriptObject;
-import com.google.gwt.core.client.JsArrayMixed;
-import com.google.gwt.core.client.JsArrayString;
+import elemental2.core.JsArray;
+import elemental2.core.JsRegExp;
+import elemental2.dom.Node;
+import jsinterop.annotations.JsFunction;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.Any;
+import jsinterop.base.JsArrayLike;
+import jsinterop.base.JsPropertyMap;
 
 /**
  * This class represents Summernote options, that you can use to
@@ -30,184 +37,167 @@ import com.google.gwt.core.client.JsArrayString;
  *
  * @author Xiaodong SUN
  */
-class SummernoteOptions extends JavaScriptObject {
-
-  /**
-   * Default constructor
-   */
-  protected SummernoteOptions() {
-  }
-
-  /**
-   * Creates a new instance of {@link SummernoteOptions}.
-   *
-   * @return a new instance of {@link SummernoteOptions}.
-   */
-  static SummernoteOptions newOptions() {
-    return JavaScriptObject.createObject().cast();
-  }
+@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
+class SummernoteOptions implements JsPropertyMap {
 
   /**
    * @see {@link SummernoteBase#setPlaceholder(String)}
    */
-  final native void setPlaceholder(String placeholder) /*-{
-    this.placeholder = placeholder;
-  }-*/;
+  @JsOverlay
+  final void setPlaceholder(String placeholder) {
+    set("placeholder", placeholder);
+  }
 
   /**
    * @see {@link SummernoteBase#setFontNames(boolean)}
    */
-  final native void setFontNames(JsArrayString fontNames) /*-{
-    this.fontNames = fontNames;
-  }-*/;
+  @JsOverlay
+  final void setFontNames(JsArray<String> fontNames) {
+    set("fontNames", fontNames);
+  }
 
   /**
    * @see {@link SummernoteBase#setFontNamesIgnoreCheck(boolean)}
    */
-  final native void setFontNamesIgnoreCheck(JsArrayString fontNamesIgnoreCheck) /*-{
-    this.fontNamesIgnoreCheck = fontNamesIgnoreCheck;
-  }-*/;
+  @JsOverlay
+  final void setFontNamesIgnoreCheck(JsArray<String> fontNamesIgnoreCheck) {
+    set("fontNamesIgnoreCheck", fontNamesIgnoreCheck);
+  }
 
   /**
    * @see {@link SummernoteBase#setDialogsInBody(boolean)}
    */
-  final native void setDialogsInBody(boolean dialogsInBody) /*-{
-    this.dialogsInBody = dialogsInBody;
-  }-*/;
+  @JsOverlay
+  final void setDialogsInBody(boolean dialogsInBody) {
+    set("dialogsInBody", dialogsInBody);
+  }
 
   /**
    * @see {@link SummernoteBase#setDialogsFade(boolean)}
    */
-  final native void setDialogsFade(boolean dialogsFade) /*-{
-    this.dialogsFade = dialogsFade;
-  }-*/;
+  @JsOverlay
+  final void setDialogsFade(boolean dialogsFade) {
+    set("dialogsFade", dialogsFade);
+  }
 
   /**
    * @see {@link SummernoteBase#setDisableDragAndDrop(boolean)}
    */
-  final native void setDisableDragAndDrop(boolean disableDragAndDrop) /*-{
-    this.disableDragAndDrop = disableDragAndDrop;
-  }-*/;
+  @JsOverlay
+  final void setDisableDragAndDrop(boolean disableDragAndDrop) {
+    set("disableDragAndDrop", disableDragAndDrop);
+  }
 
   /**
    * @see {@link SummernoteBase#setShortcuts(boolean)}
    */
-  final native void setShortcuts(boolean shortcuts) /*-{
-    this.shortcuts = shortcuts;
-  }-*/;
+  @JsOverlay
+  final void setShortcuts(boolean shortcuts) {
+    set("shortcuts", shortcuts);
+  }
 
   /**
    * @see {@link SummernoteBase#setShowToolbar(boolean)}
    */
-  final native void setShowToolbar(boolean showToolbar) /*-{
-    if (!showToolbar)
-      this.toolbar = false;
-    else if (this.toolbar)
-      delete this.toolbar;
-  }-*/;
-
-  /**
-   * Creates a new toolbar group.
-   *
-   * @param name
-   * @param buttons
-   * @return
-   */
-  static final JsArrayMixed newToolbarGroup(String name, ToolbarButton... buttons) {
-    JsArrayString arr = JavaScriptObject.createArray().cast();
-    for (ToolbarButton button : buttons) {
-      arr.push(button.getId());
+  @JsOverlay
+  final void setShowToolbar(boolean showToolbar) {
+    if (!showToolbar) {
+      set("toolbar", false);
+    } else {
+      Any any = getAsAny("toolbar");
+      if (any != null && any.asBoolean()) {
+        delete("toolbar");
+      }
     }
-    return getToolbarGroup(name, arr);
   }
-
-  private static native JsArrayMixed getToolbarGroup(String name, JsArrayString buttons) /*-{
-    return [name, buttons];
-  }-*/;
-
-  /**
-   * Builds the toolbar.
-   *
-   * @param toolbarGroups
-   * @return
-   */
-  static final native JsArrayMixed buildToolbar(JsArrayMixed... toolbarGroups) /*-{
-    var arr = [];
-    for (var i = 0; i < toolbarGroups.length; i++) {
-      arr.push(toolbarGroups[i]);
-    }
-    return arr;
-  }-*/;
 
   /**
    * @see {@link SummernoteBase#setToolbar(Toolbar)}
    */
-  final native void setToolbar(Toolbar toolbar) /*-{
-    this.toolbar = toolbar.@org.gwtbootstrap3.extras.summernote.client.ui.base.Toolbar::build()();
-  }-*/;
+  @JsOverlay
+  final void setToolbar(Toolbar toolbar) {
+    set("toolbar", toolbar);
+  }
 
   /**
    * @see {@link SummernoteBase#setDefaultHeight(int)}
    */
-  final native void setHeight(int height) /*-{
-    this.height = height;
-  }-*/;
+  @JsOverlay
+  final void setHeight(int height) {
+    set("height", height);
+  }
 
   /**
    * @see {@link SummernoteBase#setMaxHeight(int)}
    */
-  final native void setMaxHeight(int maxHeight) /*-{
-    this.maxHeight = maxHeight;
-  }-*/;
+  @JsOverlay
+  final void setMaxHeight(int maxHeight) {
+    set("maxHeight", maxHeight);
+  }
 
   /**
    * @see {@link SummernoteBase#setMinHeight(int)}
    */
-  final native void setMinHeight(int minHeight) /*-{
-    this.minHeight = minHeight;
-  }-*/;
+  @JsOverlay
+  final void setMinHeight(int minHeight) {
+    set("minHeight", minHeight);
+  }
 
   /**
    * @see {@link SummernoteBase#setHasFocus(boolean)}
    */
-  final native void setFocus(boolean focus) /*-{
-    this.focus = focus;
-  }-*/;
+  @JsOverlay
+  final void setFocus(boolean focus) {
+    set("focus", focus);
+  }
 
   /**
    * @see {@link SummernoteBase#setLanguage(SummernoteLanguage)}
    */
-  final native void setLanguage(SummernoteLanguage language) /*-{
-    this.lang = language.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteLanguage::getCode()();
-  }-*/;
+  @JsOverlay
+  final void setLanguage(SummernoteLanguage language) {
+    set("lang", language.getCode());
+  }
 
   /**
    * @see {@link SummernoteBase#setAirMode(boolean)}
    */
-  final native void setAirMode(boolean airMode) /*-{
-    this.airMode = airMode;
-  }-*/;
+  @JsOverlay
+  final void setAirMode(boolean airMode) {
+    set("airMode", airMode);
+  }
 
   /**
    * @see {@link SummernoteBase#setHint(String, HintHandler)}
    */
-  final native void setHint(String match, HintHandler searchHandler) /*-{
-    this.hint = {
-      match: new RegExp(match),
-      search: function (keyword, callback) {
-        var items = searchHandler.@org.gwtbootstrap3.extras.summernote.client.ui.base.HintHandler::onSearch(Ljava/lang/String;)(keyword);
-        var result = [];
-        for (var i = 0; i < items.length; i++) {
-          result.push(items[i]);
-        }
-        callback(result);
-      },
-      template: function (item) {
-        return searchHandler.@org.gwtbootstrap3.extras.summernote.client.ui.base.HintHandler::getTemplate(Ljava/lang/String;)(item);
-      },
-      content: function (item) {
-        return searchHandler.@org.gwtbootstrap3.extras.summernote.client.ui.base.HintHandler::getContent(Ljava/lang/String;)(item);
-      }
-    };
-  }-*/;
+  @JsOverlay
+  final void setHint(String match, HintHandler searchHandler) {
+    JsPropertyMap hint = JsPropertyMap.of();
+    hint.set("match", new JsRegExp(match));
+    hint.set("search", (SearchFn) (keyword, callback) -> callback.run(searchHandler.onSearch(keyword)));
+    hint.set("template", (TemplateFn) searchHandler::getTemplate);
+    hint.set("content", (ContentFn) searchHandler::getContent);
+
+    set("hint", hint);
+  }
+
+  @JsFunction
+  public interface SearchFn {
+    void run(String keyword, CallbackFn callback);
+  }
+
+  @JsFunction
+  public interface TemplateFn {
+    String run(String item);
+  }
+
+  @JsFunction
+  public interface ContentFn {
+    Node run(String item);
+  }
+
+  @JsFunction
+  public interface CallbackFn {
+    void run(JsArrayLike<String> keyword);
+  }
 }

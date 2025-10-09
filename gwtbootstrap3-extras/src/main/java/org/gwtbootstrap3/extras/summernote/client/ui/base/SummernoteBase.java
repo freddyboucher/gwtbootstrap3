@@ -20,35 +20,25 @@ package org.gwtbootstrap3.extras.summernote.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.core.client.JavaScriptObject;
-import com.google.gwt.core.client.JsArray;
-import com.google.gwt.core.client.JsArrayString;
+import static org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase.SummernoteJQuery.$;
+
 import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.dom.client.Element;
-import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.user.client.ui.HasEnabled;
+import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.UIObject;
+import elemental2.core.JsArray;
+import elemental2.dom.Event;
+import elemental2.dom.File;
+import jsinterop.annotations.JsFunction;
+import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.Any;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.html.Div;
-import org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteBlurEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteBlurHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteChangeEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteChangeHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteEnterEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteEnterHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteFocusEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteFocusHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteImageUploadEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteImageUploadEvent.ImageFile;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteImageUploadHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteInitEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteInitHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyDownEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyDownHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyUpEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyUpHandler;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernotePasteEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernotePasteHandler;
 
 /**
  * Wrapper for the Summernote WYSIWYG Editor
@@ -57,7 +47,7 @@ import org.gwtbootstrap3.extras.summernote.client.event.SummernotePasteHandler;
  *
  * @author Xiaodong Sun
  */
-public class SummernoteBase extends Div implements HasAllSummernoteHandlers, HasEnabled {
+public class SummernoteBase extends Div implements SummernoteEvents, HasEnabled {
 
   /**
    * Language; defaults to {@link SummernoteLanguage#EN_US}
@@ -67,22 +57,12 @@ public class SummernoteBase extends Div implements HasAllSummernoteHandlers, Has
   /**
    * Initialize options
    */
-  private SummernoteOptions options = SummernoteOptions.newOptions();
+  private SummernoteOptions options = new SummernoteOptions();
 
   /**
    * Enabled/Disabled state
    */
   private boolean enabled = true;
-
-  private boolean hasInitHandler;
-  private boolean hasEnterHandler;
-  private boolean hasFocusHandler;
-  private boolean hasBlurHandler;
-  private boolean hasKeyUpHandler;
-  private boolean hasKeyDownHandler;
-  private boolean hasPasteHandler;
-  private boolean hasUploadImageHandler;
-  private boolean hasChangeHandler;
 
   /**
    *
@@ -172,7 +152,7 @@ public class SummernoteBase extends Div implements HasAllSummernoteHandlers, Has
    * @see SummernoteFontName
    */
   public void setFontNames(SummernoteFontName... fontNames) {
-    JsArrayString array = JavaScriptObject.createArray().cast();
+    JsArray<String> array = new JsArray<>();
     for (SummernoteFontName fontName : fontNames) {
       array.push(fontName.getName());
     }
@@ -189,7 +169,7 @@ public class SummernoteBase extends Div implements HasAllSummernoteHandlers, Has
    * @param fontNames
    */
   public void setFontNamesIgnoreCheck(SummernoteFontName... fontNames) {
-    JsArrayString array = JavaScriptObject.createArray().cast();
+    JsArray<String> array = new JsArray<>();
     for (SummernoteFontName fontName : fontNames) {
       array.push(fontName.getName());
     }
@@ -285,60 +265,6 @@ public class SummernoteBase extends Div implements HasAllSummernoteHandlers, Has
     return language;
   }
 
-  @Override
-  public HandlerRegistration addSummernoteInitHandler(SummernoteInitHandler handler) {
-    hasInitHandler = true;
-    return addHandler(handler, SummernoteInitEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteEnterHandler(SummernoteEnterHandler handler) {
-    hasEnterHandler = true;
-    return addHandler(handler, SummernoteEnterEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteFocusHandler(SummernoteFocusHandler handler) {
-    hasFocusHandler = true;
-    return addHandler(handler, SummernoteFocusEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteBlurHandler(SummernoteBlurHandler handler) {
-    hasBlurHandler = true;
-    return addHandler(handler, SummernoteBlurEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteKeyUpHandler(SummernoteKeyUpHandler handler) {
-    hasKeyUpHandler = true;
-    return addHandler(handler, SummernoteKeyUpEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteKeyDownHandler(SummernoteKeyDownHandler handler) {
-    hasKeyDownHandler = true;
-    return addHandler(handler, SummernoteKeyDownEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernotePasteHandler(SummernotePasteHandler handler) {
-    hasPasteHandler = true;
-    return addHandler(handler, SummernotePasteEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteImageUploadHandler(SummernoteImageUploadHandler handler) {
-    hasUploadImageHandler = true;
-    return addHandler(handler, SummernoteImageUploadEvent.getType());
-  }
-
-  @Override
-  public HandlerRegistration addSummernoteChangeHandler(SummernoteChangeHandler handler) {
-    hasChangeHandler = true;
-    return addHandler(handler, SummernoteChangeEvent.getType());
-  }
-
   /**
    * Gets the HTML code generated from the editor
    *
@@ -428,11 +354,13 @@ public class SummernoteBase extends Div implements HasAllSummernoteHandlers, Has
 
   private void initialize() {
     // Inject the language JS is necessary
-    if (language.getJs() != null) {
+    if (language.getJs() != null && !language.isInjected()) {
       ScriptInjector.fromString(language.getJs().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+      language.setInjected(true);
     }
     // Initialize
-    initialize(getElement(), options);
+    Element e = getElement();
+    $(e).summernote(options);
     // Enable/Disable editor
     setEnabled(enabled);
   }
@@ -461,91 +389,158 @@ public class SummernoteBase extends Div implements HasAllSummernoteHandlers, Has
    *
    * @param images
    */
-  public void insertImages(JsArray<ImageFile> images) {
+  public void insertImages(JsArray<File> images) {
     insertImages(getElement(), images);
   }
 
-  private native void initialize(Element e, SummernoteOptions options) /*-{
-    var target = this;
-    options.callbacks = {};
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasInitHandler) {
-      options.callbacks.onInit = function () {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteInitEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteInitHandlers;)(target);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasEnterHandler) {
-      options.callbacks.onEnter = function () {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteEnterEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteEnterHandlers;)(target);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasFocusHandler) {
-      options.callbacks.onFocus = function () {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteFocusEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteFocusHandlers;)(target);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasBlurHandler) {
-      options.callbacks.onBlur = function () {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteBlurEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteBlurHandlers;)(target);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasKeyUpHandler) {
-      options.callbacks.onKeyup = function (e) {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyUpEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteKeyUpHandlers;Lcom/google/gwt/dom/client/NativeEvent;)(target, e.originalEvent);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasKeyDownHandler) {
-      options.callbacks.onKeydown = function (e) {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyDownEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteKeyDownHandlers;Lcom/google/gwt/dom/client/NativeEvent;)(target, e.originalEvent);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasUploadImageHandler) {
-      options.callbacks.onImageUpload = function (files) {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteImageUploadEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteImageUploadHandlers;Lcom/google/gwt/core/client/JsArray;)(target, files);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasPasteHandler) {
-      options.callbacks.onPaste = function () {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernotePasteEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernotePasteHandlers;)(target);
-      };
-    }
-    if (this.@org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteBase::hasChangeHandler) {
-      options.callbacks.onChange = function () {
-        @org.gwtbootstrap3.extras.summernote.client.event.SummernoteChangeEvent::fire(Lorg/gwtbootstrap3/extras/summernote/client/event/HasSummernoteChangeHandlers;)(target);
-      };
-    }
-    $wnd.jQuery(e).summernote(options);
-  }-*/;
+  private void destroy(Element e) {
+    $(e).summernote("destroy");
+    $(e).off(SUMMERNOTE_INIT_EVENT);
+    $(e).off(SUMMERNOTE_ENTER_EVENT);
+    $(e).off(SUMMERNOTE_FOCUS_EVENT);
+    $(e).off(SUMMERNOTE_BLUR_EVENT);
+    $(e).off(SUMMERNOTE_KEYUP_EVENT);
+    $(e).off(SUMMERNOTE_KEYDOWN_EVENT);
+    $(e).off(SUMMERNOTE_PASTE_EVENT);
+    $(e).off(SUMMERNOTE_IMAGE_UPLOAD_EVENT);
+    $(e).off(SUMMERNOTE_CHANGE_EVENT);
+    $(e).off(SUMMERNOTE_BLUR_CODEVIEW_EVENT);
+    $(e).off(SUMMERNOTE_IMAGE_LINK_EVENT);
+  }
 
-  private native void destroy(Element e) /*-{
-    $wnd.jQuery(e).summernote('destroy');
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_INIT_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_ENTER_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_FOCUS_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_BLUR_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_KEYUP_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_KEYDOWN_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_PASTE_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_IMAGE_UPLOAD_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.summernote.client.event.HasAllSummernoteHandlers::SUMMERNOTE_CHANGE_EVENT);
-  }-*/;
+  private void setCode(Element e, String code) {
+    $(e).summernote("code", code);
+  }
 
-  private native void setCode(Element e, String code) /*-{
-    $wnd.jQuery(e).summernote('code', code);
-  }-*/;
+  private String getCode(Element e) {
+    return $(e).summernote("code").asString();
+  }
 
-  private native String getCode(Element e)/*-{
-    return $wnd.jQuery(e).summernote('code');
-  }-*/;
+  private boolean isEmpty(Element e) {
+    return $(e).summernote("isEmpty").asBoolean();
+  }
 
-  private native boolean isEmpty(Element e)/*-{
-    return $wnd.jQuery(e).summernote('isEmpty');
-  }-*/;
+  private void command(Element e, String command) {
+    $(e).summernote(command);
+  }
 
-  private native void command(Element e, String command)/*-{
-    $wnd.jQuery(e).summernote(command);
-  }-*/;
+  private void insertImages(Element e, JsArray<File> images) {
+    $(e).summernote("insertImages", images);
+  }
 
-  private native void insertImages(Element e, JsArray<ImageFile> images) /*-{
-    $wnd.jQuery(e).summernote('insertImages', images);
-  }-*/;
+  public JQuery onChange(ChangeFn function) {
+    return $(this).on(SUMMERNOTE_CHANGE_EVENT, function);
+  }
+
+  @JsFunction
+  public interface ChangeFn {
+    void onChange(Event we, Any contents, Any $editable);
+  }
+
+  public JQuery onEnter(EnterFn function) {
+    return $(this).on(SUMMERNOTE_ENTER_EVENT, function);
+  }
+
+  @JsFunction
+  public interface EnterFn {
+    void onEnter();
+  }
+
+  public JQuery onFocus(FocusFn function) {
+    return $(this).on(SUMMERNOTE_FOCUS_EVENT, function);
+  }
+
+  @JsFunction
+  public interface FocusFn {
+    void onFocus();
+  }
+
+  public JQuery onBlur(BlurFn function) {
+    return $(this).on(SUMMERNOTE_BLUR_EVENT, function);
+  }
+
+  @JsFunction
+  public interface BlurFn {
+    void onBlur();
+  }
+
+  public JQuery onBlurCodeview(BlurCodeviewFn function) {
+    return $(this).on(SUMMERNOTE_BLUR_CODEVIEW_EVENT, function);
+  }
+
+  @JsFunction
+  public interface BlurCodeviewFn {
+    void onBlurCodeview();
+  }
+
+  public JQuery onImageLinkInsert(ImageLinkInsertFn function) {
+    return $(this).on(SUMMERNOTE_IMAGE_LINK_EVENT, function);
+  }
+
+  @JsFunction
+  public interface ImageLinkInsertFn {
+    void onImageLinkInsert(Event we, String url);
+  }
+
+  public JQuery onImageUpload(ImageUploadFn function) {
+    return $(this).on(SUMMERNOTE_IMAGE_UPLOAD_EVENT, function);
+  }
+
+  @JsFunction
+  public interface ImageUploadFn {
+    void onImageUpload(Event we, JsArray<File> images);
+  }
+
+  public JQuery onInit(InitFn function) {
+    return $(this).on(SUMMERNOTE_INIT_EVENT, function);
+  }
+
+  @JsFunction
+  public interface InitFn {
+    void onImageUpload();
+  }
+
+  public JQuery onKeyup(KeyupFn function) {
+    return $(this).on(SUMMERNOTE_KEYUP_EVENT, function);
+  }
+
+  @JsFunction
+  public interface KeyupFn {
+    void onKeyup(Event we, Event e);
+  }
+
+  public JQuery onKeydown(KeydownFn function) {
+    return $(this).on(SUMMERNOTE_KEYDOWN_EVENT, function);
+  }
+
+  @JsFunction
+  public interface KeydownFn {
+    void onKeydown(Event we, Event e);
+  }
+
+  public JQuery onPaste(PasteFn function) {
+    return $(this).on(SUMMERNOTE_PASTE_EVENT, function);
+  }
+
+  @JsFunction
+  public interface PasteFn {
+    void onPaste(Event e);
+  }
+
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
+  public static class SummernoteJQuery extends JQuery {
+    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+    public static native SummernoteJQuery $(Element element);
+
+    @JsOverlay
+    public static SummernoteJQuery $(IsWidget widget) {
+      return $(widget.asWidget().getElement());
+    }
+
+    public native SummernoteJQuery summernote(String command);
+
+    public native SummernoteJQuery summernote(JsPropertyMap options);
+
+    public native SummernoteJQuery summernote(String command, Object obj);
+  }
 }

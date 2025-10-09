@@ -30,6 +30,7 @@ import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.inject.Inject;
 import com.gwtplatform.mvp.client.ViewImpl;
+import elemental2.core.JsNumber;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
 import org.gwtbootstrap3.extras.slider.client.ui.Range;
 import org.gwtbootstrap3.extras.slider.client.ui.RangeSlider;
@@ -69,9 +70,20 @@ public class SliderView extends ViewImpl implements SliderPresenter.MyView {
   SliderView(Binder uiBinder) {
     initWidget(uiBinder.createAndBindUi(this));
 
-    formatterExample.setFormatter(value -> "Current value: " + value);
+    formatterExample.setFormatter(any -> {
+      if (any instanceof JsNumber) {
+        return "Current value: " + any.asDouble();
+      }
+      return null;
+    });
 
-    rangeFormatterExample.setFormatter(value -> "Range: [" + value.getMinValue() + ", " + value.getMaxValue() + "]");
+    rangeFormatterExample.setFormatter(any -> {
+      if (any instanceof Range) {
+        Range range = (Range) any;
+        return "Range: [" + range.getMinValue() + ", " + range.getMaxValue() + "]";
+      }
+      return null;
+    });
   }
 
   @UiHandler("enable")
@@ -131,7 +143,7 @@ public class SliderView extends ViewImpl implements SliderPresenter.MyView {
 
   @UiHandler("rangeSetValue")
   void onRangeSetValue(ClickEvent event) {
-    rangeExample.setValue(new Range(400, 700));
+    rangeExample.setValue(Range.create(400, 700));
   }
 
   @UiHandler("verticalReversed")
@@ -216,7 +228,7 @@ public class SliderView extends ViewImpl implements SliderPresenter.MyView {
 
   @UiHandler("eventRangeSetValue")
   void onEventRangeSetValue(ClickEvent event) {
-    eventRangeExample.setValue(new Range(20, 50));
+    eventRangeExample.setValue(Range.create(20, 50));
   }
 
   private void addEventLog(String eventName, String logSuffix) {

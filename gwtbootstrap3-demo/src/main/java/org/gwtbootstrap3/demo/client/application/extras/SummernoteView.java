@@ -21,10 +21,10 @@ package org.gwtbootstrap3.demo.client.application.extras;
  */
 
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.core.client.JsArray;
-import com.google.gwt.dom.client.Document;
-import com.google.gwt.dom.client.ImageElement;
-import com.google.gwt.dom.client.Node;
+import com.google.gwt.dom.builder.shared.HtmlBuilderFactory;
+import com.google.gwt.dom.builder.shared.HtmlDivBuilder;
+import com.google.gwt.dom.builder.shared.ImageBuilder;
+import com.google.gwt.dom.builder.shared.SpanBuilder;
 import com.google.gwt.dom.client.Style.Unit;
 import com.google.gwt.event.dom.client.ChangeEvent;
 import com.google.gwt.event.dom.client.ClickEvent;
@@ -43,22 +43,16 @@ import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.inject.Inject;
 import com.gwtplatform.mvp.client.ViewImpl;
-import java.util.ArrayList;
+import elemental2.core.JsArray;
+import elemental2.dom.Image;
+import elemental2.dom.Node;
 import java.util.Arrays;
 import java.util.List;
+import jsinterop.base.Js;
+import jsinterop.base.JsArrayLike;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.ListBox;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteBlurEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteChangeEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteEnterEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteFocusEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteImageUploadEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteImageUploadEvent.ImageFile;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteInitEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyDownEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernoteKeyUpEvent;
-import org.gwtbootstrap3.extras.summernote.client.event.SummernotePasteEvent;
 import org.gwtbootstrap3.extras.summernote.client.ui.Summernote;
 import org.gwtbootstrap3.extras.summernote.client.ui.base.DefaultHintHandler;
 import org.gwtbootstrap3.extras.summernote.client.ui.base.SummernoteFontName;
@@ -138,75 +132,6 @@ public class SummernoteView extends ViewImpl implements SummernotePresenter.MyVi
     languageNote.reconfigure();
   }
 
-  @UiHandler("events")
-  void onSummernoteInit(SummernoteInitEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Init Event Fired!");
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  void onSummernoteEnter(SummernoteEnterEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Enter Event Fired!");
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  void onSummernoteFocus(SummernoteFocusEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Focus Event Fired!");
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  void onSummernoteBlur(SummernoteBlurEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Blur Event Fired!");
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  void onSummernoteKeyUp(SummernoteKeyUpEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Key Up Event Fired. The key code is:" + event.getNativeEvent().getKeyCode());
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  void onSummernoteKeyDown(SummernoteKeyDownEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Key Down Event Fired. The key code is:" + event.getNativeEvent().getKeyCode());
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  public void onSummernotePaste(SummernotePasteEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Paste Event Fired!");
-    logRow.add(logEntry);
-  }
-
-  @UiHandler("events")
-  public void onSummernoteImageUpload(SummernoteImageUploadEvent event) {
-    Paragraph logEntry = new Paragraph();
-    StringBuilder sb = new StringBuilder("Image Upload Event Fired:");
-    JsArray<ImageFile> images = event.getImages();
-    for (int i = 0; i < images.length(); i++) {
-      sb.append("<br>").append(images.get(i).getMetadata());
-    }
-    logEntry.setHTML(sb.toString());
-    logRow.add(logEntry);
-    events.insertImages(images);
-  }
-
-  @UiHandler("events")
-  public void onSummernoteChange(SummernoteChangeEvent event) {
-    Paragraph logEntry = new Paragraph();
-    logEntry.setText("Change Event Fired!");
-    logRow.add(logEntry);
-  }
-
   interface Binder extends UiBinder<Widget, SummernoteView> {
   }
 
@@ -218,17 +143,17 @@ public class SummernoteView extends ViewImpl implements SummernotePresenter.MyVi
     // Hint for words
     hintWords.setHint("\\b(\\w{1,})$", new DefaultHintHandler() {
 
-      List<String> words = new ArrayList<>(Arrays.asList("apple", "orange", "watermelon", "lemon"));
+      List<String> words = Arrays.asList("apple", "orange", "watermelon", "lemon");
 
       @Override
-      public String[] onSearch(String keyword) {
-        List<String> result = new ArrayList<>(0);
+      public JsArrayLike<String> onSearch(String keyword) {
+        JsArray<String> result = new JsArray<>();
         for (String word : words) {
           if (word.indexOf(keyword) == 0) {
-            result.add(word);
+            result.push(word);
           }
         }
-        return result.toArray(new String[0]);
+        return result;
       }
     });
 
@@ -244,29 +169,34 @@ public class SummernoteView extends ViewImpl implements SummernotePresenter.MyVi
         hintEmoji.setHint(":([\\-+\\w]+)$", new DefaultHintHandler() {
 
           @Override
-          public String[] onSearch(String keyword) {
-            List<String> result = new ArrayList<>(0);
+          public JsArrayLike<String> onSearch(String keyword) {
+            JsArray<String> result = new JsArray<>();
             for (String key : emojiUrls.keySet()) {
               if (key.indexOf(keyword) == 0) {
-                result.add(key);
+                result.push(key);
               }
             }
-            return result.toArray(new String[0]);
+            return result;
           }
 
           @Override
           public String getTemplate(String item) {
-            String url = emojiUrls.get(item).isString().stringValue();
-            return "<img src=\"" + url + "\" style=\"width:20px\"/> :" + item + ":";
+            HtmlDivBuilder divBuilder = HtmlBuilderFactory.get().createDivBuilder();
+            ImageBuilder imageBuilder = divBuilder.startImage();
+            imageBuilder.src(emojiUrls.get(item).isString().stringValue()).style().width(20, Unit.PX);
+            imageBuilder.end();
+            SpanBuilder spanBuilder = divBuilder.startSpan();
+            spanBuilder.style().marginLeft(10, Unit.PX).endStyle();
+            spanBuilder.text(item).end();
+            return divBuilder.asSafeHtml().asString();
           }
 
           @Override
           public Node getContent(String item) {
-            String url = emojiUrls.get(item).isString().stringValue();
-            ImageElement img = Document.get().createImageElement();
-            img.setSrc(url);
-            img.getStyle().setWidth(20, Unit.PX);
-            return img;
+            Image image = new Image();
+            image.src = emojiUrls.get(item).isString().stringValue();
+            image.width = 20;
+            return image;
           }
         });
         hintEmoji.reconfigure();
@@ -286,7 +216,7 @@ public class SummernoteView extends ViewImpl implements SummernotePresenter.MyVi
     // Customize toolbar
     customToolbar.setFontNames(SummernoteFontName.HELVETICA_NEUE, SummernoteFontName.VERDANA, SummernoteFontName.ARIAL);
     customToolbar.setToolbar(
-        new Toolbar().addGroup(ToolbarButton.FONT_NAME, ToolbarButton.FONT_SIZE).addGroup(ToolbarButton.UNDO, ToolbarButton.REDO)
+        new Toolbar().addGroup(ToolbarButton.FONTNAME, ToolbarButton.FONTSIZE).addGroup(ToolbarButton.UNDO, ToolbarButton.REDO)
             .addGroup(ToolbarButton.CODE_VIEW).addGroup(ToolbarButton.TABLE));
 
     // Language
@@ -295,5 +225,70 @@ public class SummernoteView extends ViewImpl implements SummernotePresenter.MyVi
       languageBox.addItem(language.getCode(), language.name());
     }
     languageBox.setSelectedIndex(defaultLanguage.ordinal());
+
+    events.onInit(() -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Init Event Fired!");
+      logRow.add(logEntry);
+    });
+
+    events.onEnter(() -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Enter Event Fired!");
+      logRow.add(logEntry);
+    });
+
+    events.onFocus(() -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Focus Event Fired!");
+      logRow.add(logEntry);
+    });
+
+    events.onBlur(() -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Blur Event Fired!");
+      logRow.add(logEntry);
+    });
+
+    events.onKeyup((we, e) -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Key Up Event Fired. The key is: " + Js.asPropertyMap(e).getAsAny("key").asString());
+      logRow.add(logEntry);
+    });
+
+    events.onKeydown((we, e) -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Key Down Event Fired. The key is: " + Js.asPropertyMap(e).getAsAny("key").asString());
+      logRow.add(logEntry);
+    });
+
+    events.onPaste(e -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Paste Event Fired!");
+      logRow.add(logEntry);
+    });
+
+    events.onImageUpload((we, images) -> {
+      Paragraph logEntry = new Paragraph();
+      StringBuilder sb = new StringBuilder("Image Upload Event Fired:");
+      for (int i = 0; i < images.length; i++) {
+        sb.append("<br>").append(images.getAt(i).name + " " + images.getAt(i).size);
+      }
+      logEntry.setHTML(sb.toString());
+      logRow.add(logEntry);
+      events.insertImages(images);
+    });
+
+    events.onChange((we, contents, $editable) -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Change Event Fired!");
+      logRow.add(logEntry);
+    });
+
+    events.onImageLinkInsert((we, url) -> {
+      Paragraph logEntry = new Paragraph();
+      logEntry.setText("Image Link Event Fired. url is: " + url);
+      logRow.add(logEntry);
+    });
   }
 }

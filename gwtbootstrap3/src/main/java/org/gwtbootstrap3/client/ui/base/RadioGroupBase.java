@@ -281,7 +281,7 @@ public class RadioGroupBase<T> extends FlowPanel
   }
 
   @Override
-  public void setValidators(@SuppressWarnings("unchecked") Validator<T>... validators) {
+  public void setValidators(Validator<T>... validators) {
     validatorMixin.setValidators(validators);
   }
 

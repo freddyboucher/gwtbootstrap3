@@ -20,21 +20,18 @@ package org.gwtbootstrap3.extras.bootbox.client.callback;
  * #L%
  */
 
+import jsinterop.annotations.JsFunction;
+
 /**
  * Simple Bootbox callback without argument.
  *
  * @author Xiaodong Sun
  */
-public interface SimpleCallback extends Callback {
+@JsFunction
+public interface SimpleCallback {
 
   /**
    * No-arguments callback function.
    */
   void callback();
-
-  /**
-   * Default {@link SimpleCallback} does nothing.
-   */
-  SimpleCallback DEFAULT_SIMPLE_CALLBACK = () -> {
-  };
 }

@@ -20,21 +20,31 @@ package org.gwtbootstrap3.extras.tagsinput.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.core.client.JavaScriptObject;
-import com.google.gwt.core.client.JsArray;
-import com.google.gwt.core.client.JsArrayInteger;
-import com.google.gwt.core.client.JsArrayString;
+import static org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputBase.TagsInputJQuery.$;
+
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.core.client.Scheduler.ScheduledCommand;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.event.dom.client.ChangeEvent;
 import com.google.gwt.event.dom.client.ChangeHandler;
 import com.google.gwt.event.dom.client.HasChangeHandlers;
+import com.google.gwt.event.logical.shared.HasValueChangeHandlers;
+import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.shared.HandlerRegistration;
-import java.util.ArrayList;
+import com.google.gwt.user.client.ui.IsWidget;
+import elemental2.core.JsArray;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.Any;
+import jsinterop.base.Js;
+import jsinterop.base.JsArrayLike;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.gwt.Widget;
 import org.gwtbootstrap3.extras.tagsinput.client.callback.ItemTextCallback;
 import org.gwtbootstrap3.extras.tagsinput.client.callback.ItemValueCallback;
@@ -65,8 +75,7 @@ import org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead;
  */
 class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasChangeHandlers {
 
-  @SuppressWarnings("unchecked")
-  private TagsInputOptions<T> options = TagsInputOptions.create();
+  private TagsInputOptions options = new TagsInputOptions();
 
   private Collection<? extends Dataset<T>> datasets;
 
@@ -76,7 +85,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
     public void execute() {
       typeahead = new Typeahead<>(input(), datasets);
       typeahead.reconfigure();
-      typeahead.addTypeaheadSelectedHandler(event -> add(event.getSuggestion().getData()));
+      typeahead.addTypeaheadSelectedHandler(event -> add(event.getSuggestion().data));
     }
   };
 
@@ -94,11 +103,11 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param tagClass Classname for the tags
    */
   public void setTagClass(String tagClass) {
-    options.setTagClass(tagClass);
+    options.tagClass = tagClass;
   }
 
   public void setTagClass(TagClassCallback<T> cb) {
-    options.setTagClass(cb);
+    options.tagClass = cb;
   }
 
   /**
@@ -107,11 +116,11 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param itemValue name of field used for the tag value
    */
   public void setItemValue(String itemValue) {
-    options.setItemValue(itemValue);
+    options.itemValue = itemValue;
   }
 
   public void setItemValue(ItemValueCallback<T> cb) {
-    options.setItemValue(cb);
+    options.itemValue = cb;
   }
 
   /**
@@ -121,11 +130,11 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param itemText name of field used for the tag text
    */
   public void setItemText(String itemText) {
-    options.setItemText(itemText);
+    options.itemText = itemText;
   }
 
   public void setItemText(ItemTextCallback<T> cb) {
-    options.setItemText(cb);
+    options.itemText = cb;
   }
 
   /**
@@ -135,12 +144,12 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param confirmKeys Array of keycodes
    */
   public void setConfirmKeys(List<Integer> confirmKeys) {
-    JsArrayInteger keys = JsArrayInteger.createArray().cast();
+    JsArray<Integer> keys = new JsArray<>();
 
     for (int key : confirmKeys) {
       keys.push(key);
     }
-    options.setConfirmKeys(keys);
+    options.confirmKeys = keys;
   }
 
   /**
@@ -150,7 +159,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param maxTags max number of tags
    */
   public void setMaxTags(int maxTags) {
-    options.setMaxTags(maxTags);
+    options.maxTags = maxTags;
   }
 
   /**
@@ -159,7 +168,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param maxChars max number of chars
    */
   public void setMaxChars(int maxChars) {
-    options.setMaxChars(maxChars);
+    options.maxChars = maxChars;
   }
 
   /**
@@ -168,7 +177,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param trimValue
    */
   public void setTrimValue(boolean trimValue) {
-    options.setTrimValue(trimValue);
+    options.trimValue = trimValue;
   }
 
   /**
@@ -177,7 +186,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param allowDuplicates
    */
   public void setAllowDuplicaties(boolean allowDuplicates) {
-    options.setAllowDuplicates(allowDuplicates);
+    options.allowDuplicates = allowDuplicates;
   }
 
   /**
@@ -187,7 +196,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param focusClass classname
    */
   public void setFocusClass(String focusClass) {
-    options.setFocusClass(focusClass);
+    options.focusClass = focusClass;
   }
 
   /**
@@ -196,7 +205,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @param callback callback method.
    */
   public void onTagExists(OnTagExistsCallback<T> callback) {
-    options.onTagExists(callback);
+    options.onTagExists = callback;
   }
 
   @Override
@@ -231,7 +240,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
 
   public void reconfigure() {
     destroy();
-    initialize(getElement(), options);
+    initialize(options);
 
     // Deferred to make sure the tagsinput component creates <input> field
     // on which typeahead should attach.
@@ -241,72 +250,47 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
   /**
    * Initialises tags input component with given options.
    *
-   * @param e       tags input element
    * @param options tags input options
    */
-  private native void initialize(Element e, JavaScriptObject options) /*-{
-    var tagsInput = this;
+  private void initialize(JsPropertyMap options) {
+    $(this).on(HasAllTagsInputEvents.ITEM_ADDED_ON_INIT_EVENT,
+        (event, param1) -> ItemAddedOnInitEvent.fire(this, (T) Js.asPropertyMap(event).get("item")));
 
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_ADDED_ON_INIT_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.tagsinput.client.event.ItemAddedOnInitEvent::fire(Lorg/gwtbootstrap3/extras/tagsinput/client/event/HasItemAddedOnInitHandlers;Ljava/lang/Object;)(tagsInput, event.item);
-    });
+    $(this).tagsinput(options);
 
-    $wnd.jQuery(e).tagsinput(options);
+    $(this).on(HasAllTagsInputEvents.BEFORE_ITEM_ADD_EVENT,
+        (event, param1) -> BeforeItemAddEvent.fire(this, (T) Js.asPropertyMap(event).get("item")));
 
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::BEFORE_ITEM_ADD_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.tagsinput.client.event.BeforeItemAddEvent::fire(Lorg/gwtbootstrap3/extras/tagsinput/client/event/HasBeforeItemAddHandlers;Ljava/lang/Object;)(tagsInput, event.item);
-    });
+    $(this).on(HasAllTagsInputEvents.ITEM_ADDED_EVENT,
+        (event, param1) -> ItemAddedEvent.fire(this, (T) Js.asPropertyMap(event).get("item")));
 
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_ADDED_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.tagsinput.client.event.ItemAddedEvent::fire(Lorg/gwtbootstrap3/extras/tagsinput/client/event/HasItemAddedHandlers;Ljava/lang/Object;)(tagsInput, event.item);
-    });
+    $(this).on(HasAllTagsInputEvents.BEFORE_ITEM_REMOVE_EVENT,
+        (event, param1) -> BeforeItemRemoveEvent.fire(this, (T) Js.asPropertyMap(event).get("item")));
 
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::BEFORE_ITEM_REMOVE_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.tagsinput.client.event.BeforeItemRemoveEvent::fire(Lorg/gwtbootstrap3/extras/tagsinput/client/event/HasBeforeItemRemoveHandlers;Ljava/lang/Object;)(tagsInput, event.item);
-    });
+    $(this).on(HasAllTagsInputEvents.ITEM_REMOVED_EVENT,
+        (event, param1) -> ItemRemovedEvent.fire(this, (T) Js.asPropertyMap(event).get("item")));
 
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_REMOVED_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.tagsinput.client.event.ItemRemovedEvent::fire(Lorg/gwtbootstrap3/extras/tagsinput/client/event/HasItemRemovedHandlers;Ljava/lang/Object;)(tagsInput, event.item);
-    });
-
-    ////////////////////
     // 'change' event does not work properly if fired from jQuery and it is not cached by GWT. Workaround to make it working properly
     // is to have at least one function assigned to the 'change' event.
     //
     // Probably related to the issue https://github.com/jquery/jquery/issues/1783.
     //
     // Even if firing of ValueChangeEvent is removed, there should remain empty function and 'change' event will be properly cached by GWT.
-    ////////////////////
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_CHANGED_EVENT, function (event) {
-      var currentValue = $wnd.jQuery(e).val();
-
-      if ($wnd.jQuery.isArray(currentValue)) {
-        @com.google.gwt.event.logical.shared.ValueChangeEvent::fire(Lcom/google/gwt/event/logical/shared/HasValueChangeHandlers;Ljava/lang/Object;)(tagsInput, @org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputBase::toMultiValue(Lcom/google/gwt/core/client/JavaScriptObject;)(currentValue));
+    $(this).on(HasAllTagsInputEvents.ITEM_CHANGED_EVENT, (event, param1) -> {
+      Any currentValue = $(this).val();
+      if (JQuery.isArray(currentValue)) {
+        ValueChangeEvent.fire((HasValueChangeHandlers<List<String>>) this, currentValue.<JsArrayLike<String>>cast().asList());
       } else {
-        @com.google.gwt.event.logical.shared.ValueChangeEvent::fire(Lcom/google/gwt/event/logical/shared/HasValueChangeHandlers;Ljava/lang/Object;)(tagsInput, currentValue);
+        ValueChangeEvent.fire((HasValueChangeHandlers<String>) this, currentValue.asString());
       }
     });
-  }-*/;
-
-  protected static List<String> toMultiValue(JavaScriptObject js_multi_value) {
-    List<String> retValue = new ArrayList<>();
-
-    if (js_multi_value != null) {
-      JsArrayString js_string_array = js_multi_value.cast();
-
-      for (int i = 0; i < js_string_array.length(); i++) {
-        retValue.add(js_string_array.get(i));
-      }
-    }
-
-    return retValue;
   }
 
   @Override
   protected void onLoad() {
     super.onLoad();
 
-    initialize(getElement(), options);
+    initialize(options);
 
     // Deferred to make sure the tagsinput component creates <input> field
     // on which typeahead should attach.
@@ -317,7 +301,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
   protected void onUnload() {
     super.onUnload();
 
-    command(getElement(), TagsInputCommand.DESTROY);
+    command(TagsInputCommand.DESTROY);
   }
 
   /**
@@ -326,15 +310,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    * @return List of items
    */
   public List<T> getItems() {
-    JsArray<JavaScriptObject> js_items = getItems(getElement());
-    List<T> items = new ArrayList<>();
-
-    for (int i = 0; i < js_items.length(); i++) {
-      @SuppressWarnings("unchecked") T item = (T) js_items.get(i);
-      items.add(item);
-    }
-
-    return items;
+    return getItems(getElement()).asList();
   }
 
   /**
@@ -344,7 +320,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public void add(T tag) {
     if (isAttached()) {
-      add(getElement(), tag);
+      addCmd(tag);
     }
   }
 
@@ -368,7 +344,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public void remove(T tag) {
     if (isAttached()) {
-      remove(getElement(), tag);
+      removeCmd(tag);
     }
   }
 
@@ -377,7 +353,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public void removeAll() {
     if (isAttached()) {
-      command(getElement(), TagsInputCommand.REMOVE_ALL);
+      command(TagsInputCommand.REMOVE_ALL);
     }
   }
 
@@ -386,7 +362,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public void focus() {
     if (isAttached()) {
-      command(getElement(), TagsInputCommand.FOCUS);
+      command(TagsInputCommand.FOCUS);
     }
   }
 
@@ -395,7 +371,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public Element input() {
     if (isAttached()) {
-      return input(getElement());
+      return inputCmd();
     } else {
       return null;
     }
@@ -406,7 +382,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public void refresh() {
     if (isAttached()) {
-      command(getElement(), TagsInputCommand.REFRESH);
+      command(TagsInputCommand.REFRESH);
     }
   }
 
@@ -415,41 +391,49 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
    */
   public void destroy() {
     if (isAttached()) {
-      destroy(getElement());
+      $(this).off(HasAllTagsInputEvents.ITEM_ADDED_ON_INIT_EVENT);
+      $(this).off(HasAllTagsInputEvents.BEFORE_ITEM_ADD_EVENT);
+      $(this).off(HasAllTagsInputEvents.ITEM_ADDED_EVENT);
+      $(this).off(HasAllTagsInputEvents.BEFORE_ITEM_REMOVE_EVENT);
+      $(this).off(HasAllTagsInputEvents.ITEM_REMOVED_EVENT);
+      $(this).tagsinput(TagsInputCommand.DESTROY);
     }
   }
 
-  private native void command(Element e, String command)/*-{
-    $wnd.jQuery(e).tagsinput(command);
-  }-*/;
+  private void command(String command) {
+    $(this).tagsinput(command);
+  }
 
-  private native void add(Element e, T tag) /*-{
-    $wnd.jQuery(e).tagsinput(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputCommand::ADD, tag);
-  }-*/;
+  private void addCmd(T tag) {
+    $(this).tagsinput(TagsInputCommand.ADD, tag);
+  }
 
-  private native void remove(Element e, T tag) /*-{
-    $wnd.jQuery(e).tagsinput(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputCommand::REMOVE, tag);
-  }-*/;
+  private void removeCmd(T tag) {
+    $(this).tagsinput(TagsInputCommand.REMOVE, tag);
+  }
 
-  private native Element input(Element e) /*-{
-    return $wnd.jQuery(e).tagsinput(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputCommand::INPUT);
-  }-*/;
+  private Element inputCmd() {
+    return $(this).tagsinput(TagsInputCommand.INPUT).cast();
+  }
 
-  native JavaScriptObject getValue(Element e) /*-{
-    return $wnd.jQuery(e).val();
-  }-*/;
+  private JsArray<T> getItems(Element e) {
+    return $(e).tagsinput(TagsInputCommand.ITEMS).cast();
+  }
 
-  private native JsArray<JavaScriptObject> getItems(Element e) /*-{
-    return $wnd.jQuery(e).tagsinput(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputCommand::ITEMS);
-  }-*/;
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
+  public static class TagsInputJQuery extends JQuery {
+    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+    public static native TagsInputJQuery $(Element element);
 
-  private native void destroy(Element e) /*-{
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_ADDED_ON_INIT_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::BEFORE_ITEM_ADD_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_ADDED_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::BEFORE_ITEM_REMOVE_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.HasAllTagsInputEvents::ITEM_REMOVED_EVENT);
+    @JsOverlay
+    public static TagsInputJQuery $(IsWidget widget) {
+      return $(widget.asWidget().getElement());
+    }
 
-    return $wnd.jQuery(e).tagsinput(@org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputCommand::DESTROY);
-  }-*/;
+    public native Any tagsinput(String command);
+
+    public native Any tagsinput(JsPropertyMap command);
+
+    public native void tagsinput(String command, Object tag);
+  }
 }

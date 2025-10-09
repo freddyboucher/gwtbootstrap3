@@ -28,11 +28,16 @@ import org.gwtbootstrap3.extras.summernote.client.SummernoteClientBundle;
  */
 public enum SummernoteLanguage {
   AR_AR("ar-AR", SummernoteClientBundle.INSTANCE.ar_AR()),
+  Az_AZ("az-AZ", SummernoteClientBundle.INSTANCE.az_AZ()),
   BG_BG("bg-BG", SummernoteClientBundle.INSTANCE.bg_BG()),
+  BN_BD("bn-BD", SummernoteClientBundle.INSTANCE.bn_BD()),
   CA_ES("ca-ES", SummernoteClientBundle.INSTANCE.ca_ES()),
   CS_CZ("cs-CZ", SummernoteClientBundle.INSTANCE.cs_CZ()),
   DA_DK("da-DK", SummernoteClientBundle.INSTANCE.da_DK()),
+  DE_CH("de-CH", SummernoteClientBundle.INSTANCE.de_CH()),
   DE_DE("de-DE", SummernoteClientBundle.INSTANCE.de_DE()),
+  EL_GR("el-GR", SummernoteClientBundle.INSTANCE.el_GR()),
+  EN_US("en-US", null),
   ES_ES("es-ES", SummernoteClientBundle.INSTANCE.es_ES()),
   ES_EU("es-EU", SummernoteClientBundle.INSTANCE.es_EU()),
   FA_IR("fa-IR", SummernoteClientBundle.INSTANCE.fa_IR()),
@@ -46,10 +51,11 @@ public enum SummernoteLanguage {
   IT_IT("it-IT", SummernoteClientBundle.INSTANCE.it_IT()),
   JA_JP("ja-JP", SummernoteClientBundle.INSTANCE.ja_JP()),
   KO_KR("ko-KR", SummernoteClientBundle.INSTANCE.ko_KR()),
-  NB_NO("nb-NO", SummernoteClientBundle.INSTANCE.nb_NO()),
-  NL_NL("nl-NL", SummernoteClientBundle.INSTANCE.nl_NL()),
   LT_LT("lt-LT", SummernoteClientBundle.INSTANCE.lt_LT()),
   LT_LV("lt-LV", SummernoteClientBundle.INSTANCE.lt_LV()),
+  MN_MN("mn-MN", SummernoteClientBundle.INSTANCE.mn_MN()),
+  NB_NO("nb-NO", SummernoteClientBundle.INSTANCE.nb_NO()),
+  NL_NL("nl-NL", SummernoteClientBundle.INSTANCE.nl_NL()),
   PL_PL("pl-PL", SummernoteClientBundle.INSTANCE.pl_PL()),
   PT_BR("pt-BR", SummernoteClientBundle.INSTANCE.pt_BR()),
   PT_PT("pt-PT", SummernoteClientBundle.INSTANCE.pt_PT()),
@@ -60,16 +66,19 @@ public enum SummernoteLanguage {
   SR_RS("sr-RS", SummernoteClientBundle.INSTANCE.sr_RS()),
   SR_RS_LATIN("sr-RS-Latin", SummernoteClientBundle.INSTANCE.sr_RS_Latin()),
   SV_SE("sv-SE", SummernoteClientBundle.INSTANCE.sv_SE()),
+  TA_IN("ta-IN", SummernoteClientBundle.INSTANCE.ta_IN()),
   TH_TH("th-TH", SummernoteClientBundle.INSTANCE.th_TH()),
   TR_TR("tr-TR", SummernoteClientBundle.INSTANCE.tr_TR()),
   UK_UA("uk-UA", SummernoteClientBundle.INSTANCE.uk_UA()),
+  UZ_UZ("uz-UZ", SummernoteClientBundle.INSTANCE.uz_UZ()),
   VI_VN("vi-VN", SummernoteClientBundle.INSTANCE.vi_VN()),
   ZH_CN("zh-CN", SummernoteClientBundle.INSTANCE.zh_CN()),
   ZH_TW("zh-TW", SummernoteClientBundle.INSTANCE.zh_TW()),
-  EN_US("en-US", null); // Base language, don't need another file
+  ;
 
   private final String code;
   private final TextResource js;
+  private boolean injected;
 
   SummernoteLanguage(String code, TextResource js) {
     this.code = code;
@@ -82,5 +91,13 @@ public enum SummernoteLanguage {
 
   public TextResource getJs() {
     return js;
+  }
+
+  public boolean isInjected() {
+    return injected;
+  }
+
+  public void setInjected(boolean injected) {
+    this.injected = injected;
   }
 }

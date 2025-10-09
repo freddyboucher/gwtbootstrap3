@@ -20,7 +20,7 @@ package org.gwtbootstrap3.client.shared.event;
  * #L%
  */
 
-import com.google.gwt.user.client.Event;
+import elemental2.dom.Event;
 import org.gwtbootstrap3.client.ui.Modal;
 
 /**

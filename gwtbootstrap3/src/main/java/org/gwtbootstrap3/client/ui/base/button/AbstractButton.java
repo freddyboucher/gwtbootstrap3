@@ -20,6 +20,8 @@ package org.gwtbootstrap3.client.ui.base.button;
  * #L%
  */
 
+import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
+
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.NativeEvent;
@@ -45,7 +47,6 @@ import com.google.gwt.user.client.ui.Focusable;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.Widget;
 import java.util.List;
-import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
 import org.gwtbootstrap3.client.ui.base.HasActive;
 import org.gwtbootstrap3.client.ui.base.HasDataTarget;
@@ -77,11 +78,11 @@ public abstract class AbstractButton extends ComplexWidget
     }
 
     public void loading() {
-      button(getElement(), "loading");
+      button("loading");
     }
 
     public void reset() {
-      button(getElement(), "reset");
+      button("reset");
     }
 
     /**
@@ -90,7 +91,7 @@ public abstract class AbstractButton extends ComplexWidget
      * @param state Text state
      */
     public void reset(String state) {
-      button(getElement(), state);
+      button(state);
     }
   }
 
@@ -281,7 +282,7 @@ public abstract class AbstractButton extends ComplexWidget
   }
 
   public void toggle() {
-    button(getElement(), "toggle");
+    button("toggle");
   }
 
   public ButtonStateHandler state() {
@@ -295,7 +296,7 @@ public abstract class AbstractButton extends ComplexWidget
 
   protected abstract Element createElement();
 
-  private void button(Element e, String arg) {
-    JQuery.jQuery(e).button(arg);
+  private void button(String arg) {
+    $(this).button(arg);
   }
 }

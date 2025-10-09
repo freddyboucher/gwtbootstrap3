@@ -20,7 +20,8 @@ package org.gwtbootstrap3.extras.summernote.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.dom.client.Node;
+import elemental2.dom.Node;
+import jsinterop.base.JsArrayLike;
 
 /**
  * Handler interface for Summernote Hint (auto-completion) feature.
@@ -37,26 +38,9 @@ public interface HintHandler {
    * @param keyword the matched keyword.
    * @return the suggestion items
    */
-  String[] onSearch(String keyword);
+  JsArrayLike<String> onSearch(String keyword);
 
-  /**
-   * Returns the suggestion item's template on suggestion pop-over.<br>
-   * <br>
-   * <b>OPTIONAL</b>: defaults to the suggestion item.
-   *
-   * @param item suggestion item
-   * @return the item template (may be HTML)
-   */
   String getTemplate(String item);
 
-  /**
-   * Returns the node to be inserted to the editor when selecting a
-   * suggestion.<br>
-   * <br>
-   * <b>OPTIONAL</b>: defaults to simple text node for suggestion item.
-   *
-   * @param item selected suggestion item
-   * @return the node to be inserted to the editor
-   */
   Node getContent(String item);
 }

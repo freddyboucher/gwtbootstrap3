@@ -20,9 +20,12 @@ package org.gwtbootstrap3.extras.typeahead.client.base;
  * #L%
  */
 
+import jsinterop.annotations.JsFunction;
+
 /**
  * @author Florian Kremser <florian.kremser@sage.com>
  */
+@JsFunction
 public interface SuggestionTemplate<T> {
   String render(Suggestion<T> suggestion);
 }

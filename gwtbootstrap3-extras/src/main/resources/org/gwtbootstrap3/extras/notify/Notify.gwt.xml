@@ -18,11 +18,9 @@
   #L%
   -->
 <module>
-  <inherits name="com.google.gwt.user.User"/>
-  <inherits name="org.gwtbootstrap3.extras.animate.Animate"/>
-  <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-  <inherits name="com.google.gwt.resources.Resources"/>
+  <inherits name="org.gwtbootstrap3.extras.notify.NotifyNoResources"/>
   <inherits name='org.gwtbootstrap3.extras.notify.client.NotifyResources'/>
-  <source path="client"/>
+  <inherits name="org.gwtbootstrap3.extras.animate.Animate"/>
+  <inherits name="com.google.gwt.resources.Resources"/>
   <entry-point class="org.gwtbootstrap3.extras.notify.client.NotifyEntryPoint"/>
 </module>

@@ -19,9 +19,8 @@
   -->
 
 <module rename-to='bootbox'>
+  <inherits name="org.gwtbootstrap3.extras.bootbox.BootboxNoResources"/>
+  <inherits name="org.gwtbootstrap3.extras.bootbox.client.BootboxResources"/>
   <inherits name="com.google.gwt.resources.Resources"/>
-
-  <source path='client'/>
-
   <entry-point class="org.gwtbootstrap3.extras.bootbox.client.BootboxEntryPoint"/>
 </module>

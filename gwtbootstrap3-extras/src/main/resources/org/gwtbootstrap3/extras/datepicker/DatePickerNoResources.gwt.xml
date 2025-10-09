@@ -20,6 +20,5 @@
 
 <module rename-to='datepicker'>
   <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-
   <source path='client'/>
 </module>

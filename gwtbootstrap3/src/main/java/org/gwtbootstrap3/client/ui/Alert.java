@@ -20,16 +20,17 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
+
 import com.google.gwt.dom.client.Element;
-import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.HasText;
 import com.google.gwt.user.client.ui.HasWidgets;
 import com.google.web.bindery.event.shared.HandlerRegistration;
+import elemental2.dom.Event;
 import org.gwtbootstrap3.client.shared.event.AlertCloseEvent;
 import org.gwtbootstrap3.client.shared.event.AlertCloseHandler;
 import org.gwtbootstrap3.client.shared.event.AlertClosedEvent;
 import org.gwtbootstrap3.client.shared.event.AlertClosedHandler;
-import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.button.CloseButton;
@@ -101,7 +102,7 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     super.onLoad();
 
     // Bind the events
-    bindJavaScriptEvents(getElement());
+    bindJavaScriptEvents();
   }
 
   @Override
@@ -109,7 +110,7 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     super.onUnload();
 
     // Unbind the events
-    unbindJavaScriptEvents(getElement());
+    unbindJavaScriptEvents();
   }
 
   /**
@@ -197,7 +198,7 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
    * Closes alert.
    */
   public void close() {
-    alert(getElement(), CLOSE);
+    alert(CLOSE);
   }
 
   /**
@@ -238,20 +239,17 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     return addHandler(handler, AlertClosedEvent.getType());
   }
 
-  private void alert(Element e, String arg) {
-    JQuery.jQuery(e).alert(arg);
+  private void alert(String arg) {
+    $(this).alert(arg);
   }
 
-  private void bindJavaScriptEvents(Element e) {
-    JQuery alert = JQuery.jQuery(e);
-
-    alert.on("close.bs.alert", this::onClose);
-
-    alert.on("closed.bs.alert", this::onClosed);
+  private void bindJavaScriptEvents() {
+    $(this).on("close.bs.alert", (evt, param1) -> onClose(evt));
+    $(this).on("closed.bs.alert", (evt, param1) -> onClosed(evt));
   }
 
-  private void unbindJavaScriptEvents(Element e) {
-    JQuery.jQuery(e).off("close.bs.alert");
-    JQuery.jQuery(e).off("closed.bs.alert");
+  private void unbindJavaScriptEvents() {
+    $(this).off("close.bs.alert");
+    $(this).off("closed.bs.alert");
   }
 }

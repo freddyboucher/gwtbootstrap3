@@ -19,11 +19,8 @@
   -->
 
 <module>
-  <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-  <inherits name="com.google.gwt.resources.Resources"/>
+  <inherits name="org.gwtbootstrap3.extras.gallery.GalleryNoResources"/>
   <inherits name="org.gwtbootstrap3.extras.gallery.client.GalleryNoThemeResources"/>
-
-  <source path="client"/>
-
+  <inherits name="com.google.gwt.resources.Resources"/>
   <entry-point class="org.gwtbootstrap3.extras.gallery.client.GalleryEntryPoint"/>
 </module>

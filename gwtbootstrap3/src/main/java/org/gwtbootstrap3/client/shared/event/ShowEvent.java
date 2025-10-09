@@ -20,15 +20,15 @@ package org.gwtbootstrap3.client.shared.event;
  * #L%
  */
 
-import com.google.gwt.dom.client.NativeEvent;
 import com.google.gwt.event.shared.GwtEvent;
+import elemental2.dom.Event;
 
 /**
  * @author Joshua Godi
  */
 public class ShowEvent extends GwtEvent<ShowHandler> {
   private static final Type<ShowHandler> TYPE = new Type<>();
-  private final NativeEvent nativeEvent;
+  private final Event nativeEvent;
 
   public static Type<ShowHandler> getType() {
     return TYPE;
@@ -38,7 +38,7 @@ public class ShowEvent extends GwtEvent<ShowHandler> {
     this(null);
   }
 
-  public ShowEvent(NativeEvent nativeEvent) {
+  public ShowEvent(Event nativeEvent) {
     this.nativeEvent = nativeEvent;
   }
 

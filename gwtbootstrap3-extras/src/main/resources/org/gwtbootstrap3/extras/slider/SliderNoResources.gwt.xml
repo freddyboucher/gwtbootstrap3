@@ -20,6 +20,5 @@
 
 <module rename-to='slider'>
   <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-
   <source path='client'/>
 </module>

@@ -20,8 +20,9 @@ package org.gwtbootstrap3.extras.typeahead.client.base;
  * #L%
  */
 
-import java.util.ArrayList;
+import elemental2.core.JsArray;
 import java.util.Collection;
+import org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead;
 
 /**
  * A Dataset operating on a collection of values.
@@ -56,18 +57,17 @@ public class CollectionDataset<T> extends Dataset<T> {
   }
 
   @Override
-  public void findMatches(String query, SuggestionCallback<T> callback) {
+  public void findMatches(String query, Typeahead.CallbackFn<T> callback) {
     String queryLower = query.toLowerCase();
-    Collection<Suggestion<T>> suggestions = new ArrayList<>();
+    JsArray<Suggestion<T>> jsArray = new JsArray<>();
     if (data != null) {
       for (T datum : data) {
         String value = getValue(datum);
         if (value.toLowerCase().contains(queryLower)) {
-          Suggestion<T> suggestion = Suggestion.create(value, datum, this);
-          suggestions.add(suggestion);
+          jsArray.push(Suggestion.create(value, datum, this));
         }
       }
     }
-    callback.execute(suggestions);
+    callback.execute(jsArray);
   }
 }

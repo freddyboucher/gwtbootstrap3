@@ -19,11 +19,8 @@
   -->
 
 <module rename-to='select'>
-  <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
-  <inherits name="com.google.gwt.resources.Resources"/>
+  <inherits name="org.gwtbootstrap3.extras.select.SelectNoResources"/>
   <inherits name='org.gwtbootstrap3.extras.select.client.SelectResources'/>
-
-  <source path='client'/>
-
+  <inherits name="com.google.gwt.resources.Resources"/>
   <entry-point class="org.gwtbootstrap3.extras.select.client.SelectEntryPoint"/>
 </module>

@@ -20,10 +20,9 @@ package org.gwtbootstrap3.extras.slider.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.core.client.JavaScriptObject;
-import com.google.gwt.core.client.JsArrayNumber;
-import com.google.gwt.core.client.JsArrayString;
-import com.google.gwt.core.client.JsonUtils;
+import static org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase.SliderJQuery.$;
+import static org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase.SliderJQuery.jQuery;
+
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.editor.client.IsEditor;
@@ -32,13 +31,23 @@ import com.google.gwt.editor.client.adapters.TakesValueEditor;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.logical.shared.ValueChangeHandler;
 import com.google.gwt.event.shared.HandlerRegistration;
-import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasValue;
+import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.Widget;
-import java.util.ArrayList;
+import elemental2.core.Global;
+import elemental2.core.JsArray;
+import elemental2.dom.Event;
 import java.util.Collections;
 import java.util.List;
+import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.Js;
+import jsinterop.base.JsArrayLike;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.base.HasId;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
@@ -72,9 +81,8 @@ import org.gwtbootstrap3.extras.slider.client.ui.base.event.SlideStopHandler;
 public abstract class SliderBase<T> extends Widget
     implements HasValue<T>, IsEditor<LeafValueEditor<T>>, HasEnabled, HasId, HasResponsiveness, HasAllSlideHandlers<T> {
 
-  private FormatterCallback<T> formatterCallback;
+  private FormatterCallback formatterCallback;
   private LeafValueEditor<T> editor;
-  private boolean sliderNamespaceAvailable = true;
 
   private final AttributeMixin<SliderBase<T>> attributeMixin = new AttributeMixin<>(this);
 
@@ -85,27 +93,23 @@ public abstract class SliderBase<T> extends Widget
   @Override
   protected void onLoad() {
     super.onLoad();
-    JavaScriptObject options = JavaScriptObject.createObject();
+    JsPropertyMap options = JsPropertyMap.of();
     if (formatterCallback != null) {
-      setFormatterOption(options);
+      options.set(SliderOption.FORMATTER.getName(), createFormatter());
     }
-    sliderNamespaceAvailable = isSliderNamespaceAvailable();
-    initSlider(getElement(), options);
-    bindSliderEvents(getElement());
+    if (isBoostrapSliderNamespaceAvailable()) {
+      $(this).bootstrapSlider(options);
+    } else {
+      $(this).slider(options);
+    }
+    bindSliderEvents();
   }
-
-  /**
-   * Sets formatter option if defined when attaching to the DOM.
-   *
-   * @param options
-   */
-  protected abstract void setFormatterOption(JavaScriptObject options);
 
   @Override
   protected void onUnload() {
     super.onUnload();
-    unbindSliderEvents(getElement());
-    sliderCommand(getElement(), SliderCommand.DESTROY);
+    unbindSliderEvents();
+    sliderCmd(SliderCommand.DESTROY);
   }
 
   /**
@@ -290,7 +294,7 @@ public abstract class SliderBase<T> extends Widget
   @Override
   public boolean isEnabled() {
     if (isAttached()) {
-      return isEnabled(getElement());
+      return isEnabledCmd();
     }
     return getBooleanAttribute(SliderOption.ENABLED, true);
   }
@@ -299,9 +303,9 @@ public abstract class SliderBase<T> extends Widget
   public void setEnabled(boolean enabled) {
     if (isAttached()) {
       if (enabled) {
-        sliderCommand(getElement(), SliderCommand.ENABLE);
+        sliderCmd(SliderCommand.ENABLE);
       } else {
-        sliderCommand(getElement(), SliderCommand.DISABLE);
+        sliderCmd(SliderCommand.DISABLE);
       }
     } else {
       updateSlider(SliderOption.ENABLED, enabled);
@@ -313,36 +317,33 @@ public abstract class SliderBase<T> extends Widget
    *
    * @param formatterCallback
    */
-  public void setFormatter(FormatterCallback<T> formatterCallback) {
+  public void setFormatter(FormatterCallback formatterCallback) {
     this.formatterCallback = formatterCallback;
     if (isAttached()) {
-      setFormatter(getElement());
+      setFormatter();
       refresh();
     }
   }
 
   /**
    * Sets the callback function of the {@link SliderOption#FORMATTER} attribute.
-   *
-   * @param element
    */
-  protected abstract void setFormatter(Element element);
-
-  protected String formatTooltip(T value) {
-    if (formatterCallback != null) {
-      return formatterCallback.formatTooltip(value);
+  protected void setFormatter() {
+    if (isBoostrapSliderNamespaceAvailable()) {
+      $(this).bootstrapSlider(SliderCommand.SET_ATTRIBUTE, SliderOption.FORMATTER.getName(), createFormatter());
+    } else {
+      $(this).slider(SliderCommand.SET_ATTRIBUTE, SliderOption.FORMATTER.getName(), createFormatter());
     }
-    return format(value);
   }
 
-  /**
-   * Formats the slider value to string value to be displayed
-   * as tool-tip text.
-   *
-   * @param value
-   * @return
-   */
-  protected abstract String format(T value);
+  protected FormatterCallback createFormatter() {
+    if (formatterCallback != null) {
+      return formatterCallback;
+    }
+    return defaultFormatter();
+  }
+
+  protected abstract FormatterCallback defaultFormatter();
 
   public boolean isNaturalArrowKeys() {
     return getBooleanAttribute(SliderOption.NATURAL_ARROW_KEYS, false);
@@ -364,7 +365,7 @@ public abstract class SliderBase<T> extends Widget
   }
 
   public List<Double> getTicks() {
-    return getNumberArrayAttribute(SliderOption.TICKS, Collections.emptyList());
+    return getNumberArrayAttribute(SliderOption.TICKS);
   }
 
   /**
@@ -380,7 +381,7 @@ public abstract class SliderBase<T> extends Widget
   }
 
   public List<Double> getTicksPositions() {
-    return getNumberArrayAttribute(SliderOption.TICKS_POSITIONS, Collections.emptyList());
+    return getNumberArrayAttribute(SliderOption.TICKS_POSITIONS);
   }
 
   /**
@@ -453,7 +454,7 @@ public abstract class SliderBase<T> extends Widget
   @Override
   public void setVisible(boolean visible) {
     if (isAttached()) {
-      setVisible(getElement(getElement()), visible);
+      setVisible(getElementCmd(), visible);
     } else {
       super.setVisible(visible);
     }
@@ -462,7 +463,7 @@ public abstract class SliderBase<T> extends Widget
   @Override
   public boolean isVisible() {
     if (isAttached()) {
-      return isVisible(getElement(getElement()));
+      return isVisible(getElementCmd());
     }
     return isVisible();
   }
@@ -484,13 +485,16 @@ public abstract class SliderBase<T> extends Widget
 
   @Override
   public void setValue(T value, boolean fireEvents) {
-
     T oldValue = fireEvents ? getValue() : null;
 
     if (isAttached()) {
-      setValue(getElement(), value);
+      if (isBoostrapSliderNamespaceAvailable()) {
+        $(this).bootstrapSlider(SliderCommand.SET_VALUE, value);
+      } else {
+        $(this).slider(SliderCommand.SET_VALUE, value);
+      }
     } else {
-      String attrVal = (value == null) ? null : value.toString();
+      String attrVal = value == null ? null : Global.JSON.stringify(value);
       attributeMixin.setAttribute(SliderOption.VALUE.getDataAttribute(), attrVal);
     }
 
@@ -499,15 +503,6 @@ public abstract class SliderBase<T> extends Widget
       ValueChangeEvent.fireIfNotEqual(this, oldValue, newValue);
     }
   }
-
-  /**
-   * Sets the given value to the slider. This method is only relevant if the
-   * slider has been initialized and it will NOT fire the <b>slide</b> event.
-   *
-   * @param e
-   * @param value
-   */
-  protected abstract void setValue(Element e, T value);
 
   @Override
   public T getValue() {
@@ -539,7 +534,7 @@ public abstract class SliderBase<T> extends Widget
   @Override
   public com.google.gwt.user.client.Element getStyleElement() {
     if (isAttached()) {
-      return (com.google.gwt.user.client.Element) getElement(getElement());
+      return (com.google.gwt.user.client.Element) getElementCmd();
     }
     return super.getStyleElement();
   }
@@ -549,7 +544,7 @@ public abstract class SliderBase<T> extends Widget
    */
   public void toggle() {
     if (isAttached()) {
-      sliderCommand(getElement(), SliderCommand.TOGGLE);
+      sliderCmd(SliderCommand.TOGGLE);
     } else {
       setEnabled(!isEnabled());
     }
@@ -561,7 +556,7 @@ public abstract class SliderBase<T> extends Widget
    */
   public void refresh() {
     if (isAttached()) {
-      sliderCommand(getElement(), SliderCommand.REFEESH);
+      sliderCmd(SliderCommand.REFEESH);
     }
   }
 
@@ -571,7 +566,7 @@ public abstract class SliderBase<T> extends Widget
    */
   public void relayout() {
     if (isAttached()) {
-      sliderCommand(getElement(), SliderCommand.RELAYOUT);
+      sliderCmd(SliderCommand.RELAYOUT);
     }
   }
 
@@ -615,7 +610,7 @@ public abstract class SliderBase<T> extends Widget
 
   private void updateSlider(SliderOption option, String value) {
     if (isAttached()) {
-      setAttribute(getElement(), option.getName(), value);
+      setAttributeCmd(option.getName(), value);
       refresh();
     } else {
       attributeMixin.setAttribute(option.getDataAttribute(), value);
@@ -624,7 +619,7 @@ public abstract class SliderBase<T> extends Widget
 
   private void updateSlider(SliderOption option, boolean value) {
     if (isAttached()) {
-      setAttribute(getElement(), option.getName(), value);
+      setAttributeCmd(option.getName(), value);
       refresh();
     } else {
       attributeMixin.setAttribute(option.getDataAttribute(), Boolean.toString(value));
@@ -633,51 +628,45 @@ public abstract class SliderBase<T> extends Widget
 
   private void updateSlider(SliderOption option, double value) {
     if (isAttached()) {
-      setAttribute(getElement(), option.getName(), value);
+      setAttributeCmd(option.getName(), value);
       refresh();
     } else {
       attributeMixin.setAttribute(option.getDataAttribute(), Double.toString(value));
     }
   }
 
-  private void updateSliderForNumberArray(SliderOption option, List<Double> value) {
-    JsArrayNumber array = JavaScriptObject.createArray().cast();
-    for (Double val : value) {
-      array.push(val);
-    }
+  private void updateSliderForNumberArray(SliderOption option, List<Double> values) {
+    JsArray<Double> array = JsArray.of(values.toArray(new Double[0]));
     if (isAttached()) {
-      setAttribute(getElement(), option.getName(), array);
+      setAttributeCmd(option.getName(), array);
       refresh();
     } else {
-      String arrayStr = JsonUtils.stringify(array);
+      String arrayStr = Global.JSON.stringify(array);
       attributeMixin.setAttribute(option.getDataAttribute(), arrayStr);
     }
   }
 
-  private void updateSliderForStringArray(SliderOption option, List<String> value) {
-    JsArrayString array = JavaScriptObject.createArray().cast();
-    for (String val : value) {
-      array.push(val);
-    }
+  private void updateSliderForStringArray(SliderOption option, List<String> values) {
+    JsArray<String> array = JsArray.of(values.toArray(new String[0]));
     if (isAttached()) {
-      setAttribute(getElement(), option.getName(), array);
+      setAttributeCmd(option.getName(), array);
       refresh();
     } else {
-      String arrayStr = JsonUtils.stringify(array);
+      String arrayStr = Global.JSON.stringify(array);
       attributeMixin.setAttribute(option.getDataAttribute(), arrayStr);
     }
   }
 
   private String getStringAttribute(SliderOption option) {
     if (isAttached()) {
-      return getStringAttribute(getElement(), option.getName());
+      return getAttributeCmd(option.getName());
     }
     return attributeMixin.getAttribute(option.getDataAttribute());
   }
 
   private boolean getBooleanAttribute(SliderOption option, boolean defaultValue) {
     if (isAttached()) {
-      return getBooleanAttribute(getElement(), option.getName());
+      return getAttributeCmd(option.getName());
     }
     String value = attributeMixin.getAttribute(option.getDataAttribute());
     if (value != null && !value.isEmpty()) {
@@ -688,7 +677,7 @@ public abstract class SliderBase<T> extends Widget
 
   private double getDoubleAttribute(SliderOption option, double defaultValue) {
     if (isAttached()) {
-      return getDoubleAttribute(getElement(), option.getName());
+      return getAttributeCmd(option.getName());
     }
     String value = attributeMixin.getAttribute(option.getDataAttribute());
     if (value != null && !value.isEmpty()) {
@@ -700,7 +689,7 @@ public abstract class SliderBase<T> extends Widget
   private <E extends Enum<E>> E getEnumAttribute(SliderOption option, Class<E> clazz, E defaultValue) {
     String value;
     if (isAttached()) {
-      value = getStringAttribute(getElement(), option.getName());
+      value = getAttributeCmd(option.getName());
     } else {
       value = attributeMixin.getAttribute(option.getDataAttribute());
     }
@@ -711,42 +700,36 @@ public abstract class SliderBase<T> extends Widget
     }
   }
 
-  private List<Double> getNumberArrayAttribute(SliderOption option, List<Double> defaultValue) {
-
+  private List<Double> getNumberArrayAttribute(SliderOption option) {
     // Get array attribute
-    JsArrayNumber array = null;
+    JsArrayLike<Double> array = null;
     if (isAttached()) {
-      array = getNumberArrayAttribute(getElement(), option.getName());
+      array = getAttributeCmd(option.getName());
     } else {
       String value = attributeMixin.getAttribute(option.getDataAttribute());
       if (value != null && !value.isEmpty()) {
-        array = JsonUtils.safeEval(value);
+        array = Js.cast(Global.JSON.parse(value));
       }
     }
 
     // Attribute not set
     if (array == null) {
-      return defaultValue;
+      return Collections.emptyList();
     }
 
-    // Put array to list
-    List<Double> list = new ArrayList<>(array.length());
-    for (int i = 0; i < array.length(); i++) {
-      list.add(array.get(i));
-    }
-    return list;
+    return array.asList();
   }
 
   private List<String> getStringArrayAttribute(SliderOption option, List<String> defaultValue) {
 
     // Get array attribute
-    JsArrayString array = null;
+    JsArrayLike<String> array = null;
     if (isAttached()) {
-      array = getStringArrayAttribute(getElement(), option.getName());
+      array = getAttributeCmd(option.getName());
     } else {
       String value = attributeMixin.getAttribute(option.getDataAttribute());
       if (value != null && !value.isEmpty()) {
-        array = JsonUtils.safeEval(value);
+        array = Js.cast(Global.JSON.parse(value));
       }
     }
 
@@ -755,28 +738,12 @@ public abstract class SliderBase<T> extends Widget
       return defaultValue;
     }
 
-    // Put array to list
-    List<String> list = new ArrayList<>(array.length());
-    for (int i = 0; i < array.length(); i++) {
-      list.add(array.get(i));
-    }
-    return list;
+    return array.asList();
   }
 
-  protected boolean isSliderNamespaceAvailable() {
-    return sliderNamespaceAvailable;
+  protected boolean isBoostrapSliderNamespaceAvailable() {
+    return jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("bootstrapSlider") != null;
   }
-
-  private native boolean isSliderNamespaceBound() /*-{
-    return ($wnd.jQuery.fn.slider === 'undefined');
-  }-*/;
-
-  private native void initSlider(Element e, JavaScriptObject options) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(options);
-    else
-      $wnd.jQuery(e).bootstrapSlider(options);
-  }-*/;
 
   /**
    * Called when a {@link SlideEvent} is fired.
@@ -844,126 +811,84 @@ public abstract class SliderBase<T> extends Widget
 
   /**
    * Binds the slider events.
-   *
-   * @param e
    */
-  private native void bindSliderEvents(Element e) /*-{
-    var slider = this;
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_EVENT, function (event) {
-      slider.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::onSlide(Lcom/google/gwt/user/client/Event;)(event);
-    });
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_START_EVENT, function (event) {
-      slider.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::onSlideStart(Lcom/google/gwt/user/client/Event;)(event);
-    });
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_STOP_EVENT, function (event) {
-      slider.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::onSlideStop(Lcom/google/gwt/user/client/Event;)(event);
-    });
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_CHANGE_EVENT, function (event) {
-      slider.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::onSlideChange(Lcom/google/gwt/user/client/Event;)(event);
-    });
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_ENABLED_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.slider.client.ui.base.event.SlideEnabledEvent::fire(Lorg/gwtbootstrap3/extras/slider/client/ui/base/event/HasSlideEnabledHandlers;)(slider);
-    });
-    $wnd.jQuery(e).on(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_DISABLED_EVENT, function (event) {
-      @org.gwtbootstrap3.extras.slider.client.ui.base.event.SlideDisabledEvent::fire(Lorg/gwtbootstrap3/extras/slider/client/ui/base/event/HasSlideDisabledHandlers;)(slider);
-    });
-  }-*/;
+  private void bindSliderEvents() {
+    $(this).on(SLIDE_EVENT, (event1, param1) -> onSlide(event1));
+    $(this).on(SLIDE_START_EVENT, (event1, param1) -> onSlideStart(event1));
+    $(this).on(SLIDE_STOP_EVENT, (event1, param1) -> onSlideStop(event1));
+    $(this).on(SLIDE_CHANGE_EVENT, (event1, param1) -> onSlideChange(event1));
+    $(this).on(SLIDE_ENABLED_EVENT, (event, param1) -> fireEvent(new SlideEnabledEvent(event)));
+    $(this).on(SLIDE_DISABLED_EVENT, (event, param1) -> fireEvent(new SlideDisabledEvent(event)));
+  }
 
   /**
    * Unbinds the slider events.
-   *
-   * @param e
    */
-  private native void unbindSliderEvents(Element e) /*-{
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_START_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_STOP_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_CHANGE_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_ENABLED_EVENT);
-    $wnd.jQuery(e).off(@org.gwtbootstrap3.extras.slider.client.ui.base.event.HasAllSlideHandlers::SLIDE_DISABLED_EVENT);
-  }-*/;
+  private void unbindSliderEvents() {
+    $(this).off(SLIDE_EVENT);
+    $(this).off(SLIDE_START_EVENT);
+    $(this).off(SLIDE_STOP_EVENT);
+    $(this).off(SLIDE_CHANGE_EVENT);
+    $(this).off(SLIDE_ENABLED_EVENT);
+    $(this).off(SLIDE_DISABLED_EVENT);
+  }
 
-  private native boolean isEnabled(Element e) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::IS_ENABLED);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::IS_ENABLED);
-  }-*/;
+  private boolean isEnabledCmd() {
+    return sliderCmd(SliderCommand.IS_ENABLED).asBoolean();
+  }
 
-  private native void sliderCommand(Element e, String cmd) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(cmd);
-    else
-      $wnd.jQuery(e).bootstrapSlider(cmd);
-  }-*/;
+  private SliderJQuery sliderCmd(String cmd) {
+    if (isBoostrapSliderNamespaceAvailable()) {
+      return $(this).bootstrapSlider(cmd);
+    } else {
+      return $(this).slider(cmd);
+    }
+  }
 
-  private native Element getElement(Element e) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ELEMENT);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ELEMENT);
-  }-*/;
+  private SliderJQuery sliderCmd(String cmd, Object object) {
+    if (isBoostrapSliderNamespaceAvailable()) {
+      return $(this).bootstrapSlider(cmd, object);
+    } else {
+      return $(this).slider(cmd, object);
+    }
+  }
 
-  private native void setAttribute(Element e, String attr, String value) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-    else
-      $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-  }-*/;
+  private Element getElementCmd() {
+    return sliderCmd(SliderCommand.GET_ELEMENT).cast();
+  }
 
-  private native void setAttribute(Element e, String attr, boolean value) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-    else
-      $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-  }-*/;
+  private void setAttributeCmd(String attr, Object value) {
+    if (isBoostrapSliderNamespaceAvailable()) {
+      $(this).bootstrapSlider(SliderCommand.SET_ATTRIBUTE, attr, value);
+    } else {
+      $(this).slider(SliderCommand.SET_ATTRIBUTE, attr, value);
+    }
+  }
 
-  private native void setAttribute(Element e, String attr, double value) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-    else
-      $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-  }-*/;
+  public <U> U getAttributeCmd(String attr) {
+    return sliderCmd(SliderCommand.GET_ATTRIBUTE, attr).cast();
+  }
 
-  private native void setAttribute(Element e, String attr, JsArrayNumber value) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-    else
-      $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-  }-*/;
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
+  public static class SliderJQuery extends JQuery {
+    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+    public static native SliderJQuery $(Element element);
 
-  private native void setAttribute(Element e, String attr, JsArrayString value) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-    else
-      $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::SET_ATTRIBUTE, attr, value);
-  }-*/;
+    @JsOverlay
+    public static SliderJQuery $(IsWidget widget) {
+      return $(widget.asWidget().getElement());
+    }
 
-  private native String getStringAttribute(Element e, String attr) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-  }-*/;
+    public native SliderJQuery slider(Object obj);
 
-  private native boolean getBooleanAttribute(Element e, String attr) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-  }-*/;
+    public native SliderJQuery slider(String obj, Object att);
 
-  private native double getDoubleAttribute(Element e, String attr) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-  }-*/;
+    public native SliderJQuery slider(Object obj, String att, Object value);
 
-  private native JsArrayNumber getNumberArrayAttribute(Element e, String attr) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-  }-*/;
+    public native SliderJQuery bootstrapSlider(Object obj);
 
-  private native JsArrayString getStringArrayAttribute(Element e, String attr) /*-{
-    if (this.@org.gwtbootstrap3.extras.slider.client.ui.base.SliderBase::isSliderNamespaceAvailable()())
-      return $wnd.jQuery(e).slider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-    return $wnd.jQuery(e).bootstrapSlider(@org.gwtbootstrap3.extras.slider.client.ui.base.SliderCommand::GET_ATTRIBUTE, attr);
-  }-*/;
+    public native SliderJQuery bootstrapSlider(String obj, Object att);
+
+    public native SliderJQuery bootstrapSlider(Object obj, String att, Object value);
+  }
 }

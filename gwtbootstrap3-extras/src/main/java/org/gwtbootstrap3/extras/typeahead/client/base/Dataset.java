@@ -20,6 +20,8 @@ package org.gwtbootstrap3.extras.typeahead.client.base;
  * #L%
  */
 
+import org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead;
+
 /**
  * A Dataset represents a collection of suggestion objects for a Typeahead.
  * A Typeahead is composed of one or more Datasets. When an end-user modifies
@@ -106,7 +108,7 @@ public abstract class Dataset<T> {
    * @param query    the user input
    * @param callback callback for suggestions
    */
-  public abstract void findMatches(String query, SuggestionCallback<T> callback);
+  public abstract void findMatches(String query, Typeahead.CallbackFn<T> callback);
 
   @Override
   public boolean equals(Object o) {

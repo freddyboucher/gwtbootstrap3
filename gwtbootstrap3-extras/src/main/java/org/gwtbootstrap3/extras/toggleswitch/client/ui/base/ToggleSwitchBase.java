@@ -20,6 +20,8 @@ package org.gwtbootstrap3.extras.toggleswitch.client.ui.base;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.toggleswitch.client.ui.base.ToggleSwitchBase.ToggleSwitchJQuery.$;
+
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.InputElement;
 import com.google.gwt.editor.client.IsEditor;
@@ -33,7 +35,13 @@ import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasName;
 import com.google.gwt.user.client.ui.HasValue;
 import com.google.gwt.user.client.ui.HasVisibility;
+import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.Widget;
+import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.Icon;
 import org.gwtbootstrap3.client.ui.base.HasId;
 import org.gwtbootstrap3.client.ui.base.HasReadOnly;
@@ -360,41 +368,56 @@ public class ToggleSwitchBase extends Widget
     }
   }
 
-  private native void switchInit(Element e) /*-{
-    $wnd.jQuery(e).bootstrapSwitch();
+  private void switchInit(Element e) {
+    $(e).bootstrapSwitch();
+    $(e).on("switchChange.bootstrapSwitch", (event, param1) -> onChange(param1.asBoolean()));
+  }
 
-    var me = this;
-    $wnd.jQuery(e).on('switchChange.bootstrapSwitch', function (em, state) {
-      me.@org.gwtbootstrap3.extras.toggleswitch.client.ui.base.ToggleSwitchBase::onChange(Z)(state);
-    });
-  }-*/;
+  private void switchDestroy(Element e) {
+    $(e).off("switchChange.bootstrapSwitch");
+    $(e).bootstrapSwitch("destroy");
+  }
 
-  private native void switchDestroy(Element e) /*-{
-    $wnd.jQuery(e).off('switchChange.bootstrapSwitch');
-    $wnd.jQuery(e).bootstrapSwitch('destroy');
-  }-*/;
+  private void switchCmd(Element e, String cmd, String value) {
+    $(e).bootstrapSwitch(cmd, value);
+  }
 
-  private native void switchCmd(Element e, String cmd, String value) /*-{
-    $wnd.jQuery(e).bootstrapSwitch(cmd, value);
-  }-*/;
+  private void switchCmd(Element e, String cmd, boolean value) {
+    $(e).bootstrapSwitch(cmd, value);
+  }
 
-  private native void switchCmd(Element e, String cmd, boolean value) /*-{
-    $wnd.jQuery(e).bootstrapSwitch(cmd, value);
-  }-*/;
+  private String getCommandStringValue(Element e, String cmd) {
+    return $(e).bootstrapSwitch(cmd).asString();
+  }
 
-  private native String getCommandStringValue(Element e, String cmd) /*-{
-    return $wnd.jQuery(e).bootstrapSwitch(cmd);
-  }-*/;
+  private boolean getCommandBooleanValue(Element e, String cmd) {
+    return $(e).bootstrapSwitch(cmd).asBoolean();
+  }
 
-  private native boolean getCommandBooleanValue(Element e, String cmd) /*-{
-    return $wnd.jQuery(e).bootstrapSwitch(cmd);
-  }-*/;
+  private void switchState(Element e, boolean value, boolean skip) {
+    $(e).bootstrapSwitch("state", value, skip);
+  }
 
-  private native void switchState(Element e, boolean value, boolean skip) /*-{
-    $wnd.jQuery(e).bootstrapSwitch('state', value, skip);
-  }-*/;
+  private boolean switchState(Element e) {
+    return $(e).bootstrapSwitch("state").asBoolean();
+  }
 
-  private native boolean switchState(Element e) /*-{
-    return $wnd.jQuery(e).bootstrapSwitch('state');
-  }-*/;
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
+  public static class ToggleSwitchJQuery extends JQuery {
+    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+    public static native ToggleSwitchJQuery $(Element element);
+
+    @JsOverlay
+    public static ToggleSwitchJQuery $(IsWidget widget) {
+      return $(widget.asWidget().getElement());
+    }
+
+    public native ToggleSwitchJQuery bootstrapSwitch();
+
+    public native ToggleSwitchJQuery bootstrapSwitch(String command);
+
+    public native ToggleSwitchJQuery bootstrapSwitch(String command, Object obj);
+
+    public native ToggleSwitchJQuery bootstrapSwitch(String command, Object obj, Object defaultValue);
+  }
 }

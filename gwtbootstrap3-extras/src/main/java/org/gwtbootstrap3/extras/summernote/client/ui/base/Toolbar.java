@@ -20,9 +20,11 @@ package org.gwtbootstrap3.extras.summernote.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.core.client.JsArrayMixed;
-import java.util.ArrayList;
-import java.util.List;
+import elemental2.core.JsArray;
+import java.util.Arrays;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
 
 /**
  * Wrapper for the Summernote WYSIWYG Editor
@@ -31,11 +33,8 @@ import java.util.List;
  *
  * @author Xiaodong Sun
  */
-public class Toolbar {
-
-  private static final String GROUP_PREFIX = "group_";
-  private static int GROUP_INDEX;
-  private List<JsArrayMixed> groups = new ArrayList<>(0);
+@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Array")
+public class Toolbar extends JsArray<JsArray<String>> {
 
   /**
    * Add a new toolbar group with the specified buttons.
@@ -43,13 +42,15 @@ public class Toolbar {
    * @param buttons the toolbar buttons to be added
    * @return {@link Toolbar}
    */
-  public Toolbar addGroup(ToolbarButton... buttons) {
-    groups.add(SummernoteOptions.newToolbarGroup(GROUP_PREFIX + GROUP_INDEX++, buttons));
+  @JsOverlay
+  public final Toolbar addGroup(ToolbarButton... buttons) {
+    JsArray nameJsArray = new JsArray();
+    nameJsArray.push(String.valueOf(getLength()));
+    JsArray<String> array = new JsArray<>();
+    Arrays.stream(buttons).map(ToolbarButton::getId).forEach(array::push);
+    nameJsArray.push(array);
+    push(nameJsArray);
     return this;
-  }
-
-  JsArrayMixed build() {
-    return SummernoteOptions.buildToolbar(groups.toArray(new JsArrayMixed[0]));
   }
 }
 

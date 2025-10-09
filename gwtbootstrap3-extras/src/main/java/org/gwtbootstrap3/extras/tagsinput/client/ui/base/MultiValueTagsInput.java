@@ -20,6 +20,8 @@ package org.gwtbootstrap3.extras.tagsinput.client.ui.base;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputBase.TagsInputJQuery.$;
+
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.SelectElement;
@@ -32,6 +34,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import jsinterop.base.JsArrayLike;
 import org.gwtbootstrap3.extras.typeahead.client.base.CollectionDataset;
 import org.gwtbootstrap3.extras.typeahead.client.base.Dataset;
 
@@ -91,7 +94,7 @@ public class MultiValueTagsInput<T> extends TagsInputBase<T> implements HasValue
    */
   public List<String> getValue() {
     if (isAttached()) {
-      return toMultiValue(getValue(getElement()));
+      return $(this).val().<JsArrayLike<String>>cast().asList();
     } else {
       return new ArrayList<>();
     }

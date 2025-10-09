@@ -18,8 +18,7 @@
   #L%
   -->
 <module>
-  <inherits name="com.google.gwt.user.User"/>
-  <inherits name="org.gwtbootstrap3.extras.animate.AnimateNoResources"/>
   <inherits name="org.gwtbootstrap3.GwtBootstrap3Base"/>
+  <inherits name="org.gwtbootstrap3.extras.animate.AnimateNoResources"/>
   <source path="client"/>
 </module>

@@ -19,7 +19,7 @@
   -->
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:b="urn:import:org.gwtbootstrap3.client.ui"
     xmlns:b.html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:b.gwt="urn:import:org.gwtbootstrap3.client.ui.gwt"
-    xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
+    xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui" xmlns:fullcalendar="urn:import:org.gwtbootstrap3.extras.fullcalendar.client.ui">
 
   <ui:style>
     .danger {
@@ -43,10 +43,10 @@
 
       <b:BlockQuote>
         <b.html:Strong>Original Library Link:</b.html:Strong>
-        <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="http://arshaw.com/fullcalendar/">FullCalendar
+        <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="https://fullcalendar.io/">FullCalendar
         </b:Anchor>
         <b.html:Br/>
-        <b.html:Strong>Current Version Supported: 2.3.1</b.html:Strong>
+        <b.html:Strong>Current Version Supported: 6.1.19</b.html:Strong>
       </b:BlockQuote>
 
       <b:BlockQuote addStyleNames="{style.danger}">
@@ -73,170 +73,27 @@
         <b.html:Paragraph>
           To see the most simple example, create a FullCalendar with only the minimal parameters:
         </b.html:Paragraph>
+        <b:Heading size="H4" text="Java"/>
         <d:PrettyPre addStyleNames="lang-java">
-          ...\n
-          FullCalendar fc = new FullCalendar("some_unique_id",ViewOption.agendaWeek,false);\n
-          fc.addLoadHandler(new LoadHandler() {\n
-
-          @Override\n
-          public void onLoad(LoadEvent event) {\n
-          addEvents();//example code below...\n
-          }\n
-          });\n
-          ...\n
-          someContainerWidget.add(fc);\n
-          ...\n
-          ...\n
-          //add some events to the calendar manually/randomly...\n
-          protected void addEvents() {\n
-          for (int i = 0; i 15; i++) {\n
-          Event calEvent = new Event("id:" + i, "This is Event: " + i);\n
-          int day = Random.nextInt(10);\n
-          Date start = new Date();\n
-          CalendarUtil.addDaysToDate(start, -1 * day);\n
-          calEvent.setStart(start);\n
-
-          if( i % 3 == 0 ){\n
-          calEvent.setAllDay(true);\n
-          }else{\n
-          Date d = new Date(start.getTime());\n
-          d.setHours(d.getHours() + 1);
-          calEvent.setEnd(d);\n
-          }\n
-          fc.addEvent(calEvent);\n
-          }\n
-          }\n
+          \s\sFullCalendar calendar = new FullCalendar(new Option());
         </d:PrettyPre>
       </b:BlockQuote>
 
       <b:Panel>
         <b:PanelHeader>
-          <b:Heading size="H3" text="Configuring and Event Handling"/>
+          <b:Heading size="H3" text="Basic Calendar"/>
         </b:PanelHeader>
         <b:PanelBody>
-          <b:Button type="PRIMARY" icon="PLAY" ui:field="configuring">Run Example</b:Button>
-          <b.html:Br/>
-          <b.gwt:FlowPanel ui:field="configuringPanel"></b.gwt:FlowPanel>
+          <fullcalendar:FullCalendar ui:field="basicCalendar"/>
         </b:PanelBody>
         <b:PanelFooter>
+          <b:Heading size="H4" text="Java"/>
           <d:PrettyPre addStyleNames="lang-java">
-            ...\n
-            CalendarConfig config = new CalendarConfig();\n
-            ClickAndHoverConfig clickHover = new ClickAndHoverConfig(new ClickAndHoverEventCallback() {\n
-
-            @Override\n
-            public void eventMouseover(JavaScriptObject calendarEvent,NativeEvent event, JavaScriptObject viewObject) {\n
-            }\n
-
-            @Override\n
-            public void eventMouseout(JavaScriptObject calendarEvent,NativeEvent event, JavaScriptObject viewObject) {\n
-            }\n
-
-            @Override\n
-            public void eventClick(JavaScriptObject calendarEvent, NativeEvent event,JavaScriptObject viewObject) {\n
-            Event calEvent = new Event(calendarEvent);\n
-            System.out.println("id " + calEvent.getId() + " start: " + calEvent.getStart() + " end: " + calEvent.getEnd() + " all day: " + calEvent.isAllDay());\n
-            if (Window.confirm("Delete '" + calEvent.getTitle() + "'?"))
-            configuringCalendar.removeEvent(calEvent.getId());\n
-            Window.alert(calEvent.getTitle());\n
-            }\n
-
-            @Override\n
-            public void dayClick(JavaScriptObject moment, NativeEvent event,JavaScriptObject viewObject) {\n
-            }\n
-            });\n
-
-            config.setClickHoverConfig(clickHover);\n
-            SelectConfig selectConfig = new SelectConfig(new SelectEventCallback() {\n
-            \n
-            \s@Override\n
-            \spublic void select(JavaScriptObject start, JavaScriptObject end, NativeEvent event, JavaScriptObject viewObject) {\n
-            \s\sEvent tempEvent = new Event("" + System.currentTimeMillis(), "New event");\n
-            \s\stempEvent.setStart(start);\n
-            \s\stempEvent.setEnd(end);\n
-            \s\sif (tempEvent.getEnd().getHours() == tempEvent.getStart().getHours() &amp;&amp; tempEvent.getEnd().getMinutes() == tempEvent.getStart().getMinutes())\n
-            \s\s\stempEvent.setAllDay(true);\n
-            \s\sif (Window.confirm("Create event?")) {\n
-            \s\s\sconfiguringCalendar.unselect();\n
-            \s\sconfiguringCalendar.addEvent(tempEvent);\n
-            \s\s}\n
-            \s}\n
-            \n
-            \s@Override\n
-            \spublic void unselect(JavaScriptObject viewObject, NativeEvent event) {\n
-            \s\s// System.out.println("unselect");\n
-            \s}\n
-            });\n
-            config.setSelectConfig(selectConfig);\n
-            DragAndResizeConfig dr = new DragAndResizeConfig(new DragAndResizeCallback() {\n
-
-            @Override\n
-            public void eventResizeStop(JavaScriptObject calendarEvent,NativeEvent nativeEvent) {\n
-            //System.out.println("eventResizeStop");\n
-            }
-
-            @Override\n
-            public void eventResizeStart(JavaScriptObject calendarEvent,NativeEvent nativeEvent) {
-            //System.out.println("eventResizeStart");\n
-            }
-
-            @Override\n
-            public void eventResize(JavaScriptObject calendarEvent, JavaScriptObject revertFunction,NativeEvent nativeEvent) {\n
-            //System.out.println("eventResize");\n
-            }\n
-
-            @Override\n
-            public void eventDrop(JavaScriptObject calendarEvent, JavaScriptObject revertFunction,NativeEvent nativeEvent) {\n
-            //System.out.println("eventDrop");\n
-            Event evt = new Event(calendarEvent);\n
-            System.out.println("eventDrop: " + evt.getStartFromYearMonthDay());\n
-            }\n
-
-            @Override\n
-            public void eventDragStop(JavaScriptObject calendarEvent,NativeEvent nativeEvent) {\n
-            //System.out.println("eventDragStop");\n
-            }
-
-            @Override\n
-            public void eventDragStart(JavaScriptObject calendarEvent,NativeEvent nativeEvent) {\n
-            //System.out.println("eventDragStart");\n
-            }\n
-            });\n
-            config.setDragResizeConfig(dr);\n
-            GeneralDisplay gd = new GeneralDisplay();\n
-            config.setGeneralDisplay(gd);\n
-
-            FullCalendar fc = new FullCalendar("some_unique_id",ViewOption.agendaWeek,config,true);\n
-            fc.addLoadHandler(new LoadHandler() {\n
-
-            @Override\n
-            public void onLoad(LoadEvent event) {\n
-            addEvents();//see code below\n
-            }\n
-            });\n
-            ...\n
-            someContainerWidget.add(fc);\n
-            ...\n
-            //add some events to the calendar manually/randomly...\n
-            protected void addEvents() {\n
-            for (int i = 0; i 15; i++) {\n
-            Event calEvent = new Event("id:" + i, "This is Event: " + i);\n
-            int day = Random.nextInt(10);\n
-            Date start = new Date();\n
-            CalendarUtil.addDaysToDate(start, -1 * day);\n
-            calEvent.setStart(start);\n
-
-            if( i % 3 == 0 ){\n
-            calEvent.setAllDay(true);\n
-            }else{\n
-            Date d = new Date(start.getTime());\n
-            d.setHours(d.getHours() + 1);\n
-            calEvent.setEnd(d);\n
-            }\n
-            fc.addEvent(calEvent);\n
-            }\n
-            }\n
+            \s\sOption option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarSelectable));\n
+            \s\sbasicCalendar = new FullCalendar(option);
           </d:PrettyPre>
+          <b:Heading size="H4" text="Javascript"/>
+          <d:PrettyPre addStyleNames="lang-javascript" ui:field="basicJs"/>
         </b:PanelFooter>
       </b:Panel>
 
@@ -245,17 +102,33 @@
           <b:Heading size="H3" text="Localization"/>
         </b:PanelHeader>
         <b:PanelBody>
-          <b:Button type="PRIMARY" icon="PLAY" ui:field="localization">Run Example</b:Button>
-          <b.html:Br/>
-          <b.gwt:FlowPanel ui:field="localizationPanel"></b.gwt:FlowPanel>
+          <fullcalendar:FullCalendar ui:field="localizedCalendar"/>
         </b:PanelBody>
         <b:PanelFooter>
+          <b:Heading size="H4" text="Java"/>
           <d:PrettyPre addStyleNames="lang-java">
-            CalendarConfig config = new CalendarConfig();\n
-            config.setLangauge(Language.Spanish);
-            FullCalendar fc = new FullCalendar("some_unique_id",ViewOption.month,config,true);\n
-            ...\n
-            someContainerWidget.add(fc);\n
+            \s\sOption option = new Option();\n
+            \s\soption.set(&quot;locale&quot;, &quot;fr&quot;);\n
+            \s\soption.set(&quot;selectable&quot;, true);\n
+            \s\soption.setSelect(select -&gt; {\n
+            \s\s\sString prompt = DomGlobal.window.prompt(&quot;Event Title:&quot;);\n
+            \s\s\sFullCalendar.Calendar calendar = select.getAsAny(&quot;view&quot;).asPropertyMap().getAsAny(&quot;calendar&quot;).cast();\n
+            \s\s\sif (prompt != null) {\n
+            \s\s\s\sEvent event = new Event();\n
+            \s\s\s\sevent.title = prompt;\n
+            \s\s\s\sevent.start = select.getAsAny(&quot;start&quot;).cast();\n
+            \s\s\s\sevent.end = select.getAsAny(&quot;end&quot;).cast();\n
+            \s\s\s\sevent.allDay = select.getAsAny(&quot;allDay&quot;).cast();\n
+            \s\s\s\scalendar.addEvent(event);\n
+            \s\s\s}\n
+            \s\s\scalendar.unselect();\n
+            \s\s});\n
+            \s\soption.setEventClick(eventClickInfo -&gt; {\n
+            \s\s\sif (DomGlobal.confirm(&quot;Are you sure you want to delete this event?&quot;)) {\n
+            \s\s\s\seventClickInfo.getAsAny(&quot;event&quot;).&lt;Event&gt;cast().remove();\n
+            \s\s\s}\n
+            \s\s});\n
+            \s\slocalizedCalendar = new FullCalendar(option);
           </d:PrettyPre>
         </b:PanelFooter>
       </b:Panel>
@@ -265,41 +138,34 @@
           <b:Heading size="H3" text="Background events"/>
         </b:PanelHeader>
         <b:PanelBody>
-          <b:Button type="PRIMARY" icon="PLAY" ui:field="backgroundEvents">Run Example</b:Button>
-          <b.html:Br/>
-          <b.gwt:FlowPanel ui:field="backgroundEventsPanel"></b.gwt:FlowPanel>
+          <fullcalendar:FullCalendar ui:field="backgroundEventsCalendar"/>
         </b:PanelBody>
         <b:PanelFooter>
+          <b:Heading size="H4" text="Java"/>
           <d:PrettyPre addStyleNames="lang-java">
-            Event lunch = new Event("some_event_id", "Business lunch");\n
-            ...\n
-            lunch.setConstraint("businessHours");\n
-            fc.addEvent(lunch);\n
-            ...\n
-            \n
-            Event available = new Event("availableForMeeting", "");\n
-            ...\n
-            available.setRendering("background");\n
-            available.setBackgroundColor("#8FDF82");\n
-            fc.addEvent(available);\n
-            ...\n
-            \n
-            Event meeting = new Event("some_event_id", "Meeting");\n
-            ...\n
-            meeting.setConstraint("availableForMeeting");\n
-            meeting.setBackgroundColor("#257e4a");\n
-            fc.addEvent(meeting);\n
-            ...\n
-            \n
-            Event blocked = new Event("some_event_id", "");\n
-            ...\n
-            blocked.setAllDay(true);\n
-            blocked.setOverlap(false);\n
-            blocked.setRendering("background");\n
-            blocked.setBackgroundColor("#ff9f89");\n
-            fc.addEvent(blocked);
-            ...\n
+            \s\sOption option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarBackgroundEvents));\n
+            \s\sbackgroundEventsCalendar = new FullCalendar(option);
           </d:PrettyPre>
+          <b:Heading size="H4" text="Javascript"/>
+          <d:PrettyPre addStyleNames="lang-javascript" ui:field="backgroundEventsJs"/>
+        </b:PanelFooter>
+      </b:Panel>
+
+      <b:Panel>
+        <b:PanelHeader>
+          <b:Heading size="H3" text="Multimonth View"/>
+        </b:PanelHeader>
+        <b:PanelBody>
+          <fullcalendar:FullCalendar ui:field="multimonthViewCalendar"/>
+        </b:PanelBody>
+        <b:PanelFooter>
+          <b:Heading size="H4" text="Java"/>
+          <d:PrettyPre addStyleNames="lang-java">
+            \s\sOption option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarBackgroundEvents));\n
+            \s\sbackgroundEventsCalendar = new FullCalendar(option);
+          </d:PrettyPre>
+          <b:Heading size="H4" text="Javascript"/>
+          <d:PrettyPre addStyleNames="lang-javascript" ui:field="multimonthViewJs"/>
         </b:PanelFooter>
       </b:Panel>
 

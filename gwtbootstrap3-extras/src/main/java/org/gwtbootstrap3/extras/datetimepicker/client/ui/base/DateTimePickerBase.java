@@ -20,7 +20,10 @@ package org.gwtbootstrap3.extras.datetimepicker.client.ui.base;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase.DateTimePickerJQuery.$;
+
 import com.google.gwt.core.client.ScriptInjector;
+import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.editor.client.EditorError;
 import com.google.gwt.editor.client.HasEditorErrors;
@@ -29,21 +32,29 @@ import com.google.gwt.event.dom.client.BlurEvent;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.logical.shared.ValueChangeHandler;
 import com.google.gwt.event.shared.HandlerRegistration;
-import com.google.gwt.i18n.client.DateTimeFormat;
-import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasName;
 import com.google.gwt.user.client.ui.HasValue;
 import com.google.gwt.user.client.ui.HasVisibility;
+import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.Widget;
+import elemental2.core.JsDate;
+import elemental2.dom.Event;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import jsinterop.annotations.JsMethod;
+import jsinterop.annotations.JsOverlay;
+import jsinterop.annotations.JsPackage;
+import jsinterop.annotations.JsType;
+import jsinterop.base.JsPropertyMap;
 import org.gwtbootstrap3.client.shared.event.HideEvent;
 import org.gwtbootstrap3.client.shared.event.HideHandler;
 import org.gwtbootstrap3.client.shared.event.ShowEvent;
 import org.gwtbootstrap3.client.shared.event.ShowHandler;
+import org.gwtbootstrap3.client.shared.js.JQuery;
+import org.gwtbootstrap3.client.shared.js.JsDateHelper;
 import org.gwtbootstrap3.client.ui.TextBox;
 import org.gwtbootstrap3.client.ui.base.HasId;
 import org.gwtbootstrap3.client.ui.base.HasPlaceholder;
@@ -108,40 +119,7 @@ public class DateTimePickerBase extends Widget
                    HasDateTimePickerHandlers, HasLanguage, HasName, HasValue<Date>, HasPosition, LeafValueEditor<Date>,
                    HasEditorErrors<Date>, HasErrorHandler, HasValidators<Date>, HasBlankValidator<Date>, HasSize<InputSize> {
 
-  static class DatePickerValidatorMixin extends BlankValidatorMixin<DateTimePickerBase, Date> {
-
-    private boolean showing;
-
-    public void setShowing(boolean showing) {
-      this.showing = showing;
-    }
-
-    public DatePickerValidatorMixin(DateTimePickerBase inputWidget, ErrorHandler errorHandler) {
-      super(inputWidget, errorHandler);
-    }
-
-    @Override
-    protected com.google.web.bindery.event.shared.HandlerRegistration setupBlurValidation() {
-      return getInputWidget().addDomHandler(event -> getInputWidget().validate(!showing && getValidateOnBlur()), BlurEvent.getType());
-    }
-  }
-
-  // Check http://www.gwtproject.org/javadoc/latest/com/google/gwt/i18n/client/DateTimeFormat.html
-  // for more information on syntax
-  private static final Map<Character, Character> DATE_TIME_FORMAT_MAP = new HashMap<>();
-
-  static {
-    DATE_TIME_FORMAT_MAP.put('h', 'H'); // 12/24 hours
-    DATE_TIME_FORMAT_MAP.put('H', 'h'); // 12/24 hours
-    DATE_TIME_FORMAT_MAP.put('m', 'M'); // months
-    DATE_TIME_FORMAT_MAP.put('i', 'm'); // minutes
-    DATE_TIME_FORMAT_MAP.put('p', 'a'); // meridian
-    DATE_TIME_FORMAT_MAP.put('P', 'a'); // meridian
-  }
-
   private final TextBox textBox;
-  private DateTimeFormat dateTimeFormat;
-  private final DateTimeFormat startEndDateFormat = DateTimeFormat.getFormat("yyyy-MM-dd");
   private LeafValueEditor<Date> editor;
   private final ErrorHandlerMixin<Date> errorHandlerMixin = new ErrorHandlerMixin<>(this);
   private final DatePickerValidatorMixin validatorMixin = new DatePickerValidatorMixin(this, errorHandlerMixin.getErrorHandler());
@@ -170,8 +148,11 @@ public class DateTimePickerBase extends Widget
 
   public DateTimePickerBase() {
     textBox = new TextBox();
+    textBox.setId(Document.get().createUniqueId());
     setElement((Element) textBox.getElement());
-    setFormat(format);
+    $(this).datetimepicker(createOptions()).on("show", (e, param1) -> onShow(e)).on("hide", (e1, param1) -> onHide(e1))
+        .on("changeDate", (e2, param1) -> onChangeDate(e2)).on("changeYear", (e3, param1) -> onChangeYear(e3))
+        .on("changeMonth", (e4, param1) -> onChangeMonth(e4)).on("outOfRange", (e5, param1) -> onOutOfRange(e5));
   }
 
   public TextBox getTextBox() {
@@ -278,8 +259,9 @@ public class DateTimePickerBase extends Widget
     this.language = language;
 
     // Inject the JS for the language
-    if (language.getJs() != null) {
+    if (language.getJs() != null && !language.isInjected()) {
       ScriptInjector.fromString(language.getJs().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+      language.setInjected(true);
     }
   }
 
@@ -307,25 +289,12 @@ public class DateTimePickerBase extends Widget
     return position;
   }
 
-  /**
-   * Call this whenever changing any settings: minView, startView, format, etc. If you are changing
-   * format and date value, the updates must take in such order:
-   * <p/>
-   * 1. DateTimePicker.reload()
-   * 2. DateTimePicker.setValue(newDate); // Date newDate.
-   * <p/>
-   * Otherwise date value is not updated.
-   */
-  public void reload() {
-    configure();
-  }
-
   public void show() {
-    show(getElement());
+    executeCmd("show");
   }
 
   public void hide() {
-    hide(getElement());
+    executeCmd("hide");
   }
 
   /**
@@ -442,7 +411,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setDaysOfWeekDisabled(DateTimePickerDayOfWeek... daysOfWeekDisabled) {
-    setDaysOfWeekDisabled(getElement(), toDaysOfWeekDisabledString(daysOfWeekDisabled));
+    $(this).datetimepicker("setDaysOfWeekDisabled", toDaysOfWeekDisabledString(daysOfWeekDisabled));
   }
 
   /**
@@ -450,8 +419,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setEndDate(Date endDate) {
-    // Has to be in the format YYYY-MM-DD
-    setEndDate(startEndDateFormat.format(endDate));
+    $(this).datetimepicker("setEndDate", JsDateHelper.create(endDate));
   }
 
   /**
@@ -459,8 +427,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setEndDate(String endDate) {
-    // Has to be in the format YYYY-MM-DD
-    setEndDate(getElement(), endDate);
+    $(this).datetimepicker("setEndDate", endDate);
   }
 
   /**
@@ -468,7 +435,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void clearEndDate() {
-    setStartDate(getElement(), null);
+    setEndDate((String) null);
   }
 
   /**
@@ -553,8 +520,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setStartDate(Date startDate) {
-    // Has to be in the format YYYY-MM-DD
-    setStartDate(startEndDateFormat.format(startDate));
+    $(this).datetimepicker("setStartDate", JsDateHelper.create(startDate));
   }
 
   /**
@@ -562,8 +528,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setStartDate(String startDate) {
-    // Has to be in the format YYYY-MM-DD
-    setStartDate(getElement(), startDate);
+    $(this).datetimepicker("setStartDate", startDate);
   }
 
   /**
@@ -571,7 +536,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void clearStartDate() {
-    setStartDate(getElement(), null);
+    setStartDate((String) null);
   }
 
   /**
@@ -651,17 +616,7 @@ public class DateTimePickerBase extends Widget
    * @param format date time format in GWT notation
    */
   public void setGWTFormat(String format) {
-    this.format = toBootstrapDateFormat(format);
-
-    // Get the old value
-    Date oldValue = getValue();
-
-    // Make the new DateTimeFormat
-    dateTimeFormat = DateTimeFormat.getFormat(format);
-
-    if (oldValue != null) {
-      setValue(oldValue);
-    }
+    setFormat(toBootstrapDateFormat(format));
   }
 
   /**
@@ -669,28 +624,12 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setFormat(String format) {
-    this.format = format;
-
-    // Get the old value
     Date oldValue = getValue();
-
-    // Make the new DateTimeFormat
-    setDateTimeFormat(format);
-
+    this.format = format;
+    applyOptions();
     if (oldValue != null) {
       setValue(oldValue);
     }
-  }
-
-  private void setDateTimeFormat(String format) {
-    StringBuilder fb = new StringBuilder(format);
-    for (int i = 0; i < fb.length(); i++) {
-      if (DATE_TIME_FORMAT_MAP.containsKey(fb.charAt(i))) {
-        fb.setCharAt(i, DATE_TIME_FORMAT_MAP.get(fb.charAt(i)));
-      }
-    }
-
-    dateTimeFormat = DateTimeFormat.getFormat(fb.toString());
   }
 
   /**
@@ -710,11 +649,11 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public Date getValue() {
-    try {
-      return dateTimeFormat != null && textBox.getValue() != null ? dateTimeFormat.parse(textBox.getValue()) : null;
-    } catch (Exception e) {
+    if (textBox.getText().isEmpty()) {
       return null;
     }
+    JsDate jsDate = $(this).datetimepicker("getDate").cast();
+    return jsDate != null ? new Date((long) jsDate.getTime()) : null;
   }
 
   public String getBaseValue() {
@@ -744,140 +683,72 @@ public class DateTimePickerBase extends Widget
   @Override
   public void setValue(Date value, boolean fireEvents) {
     errorHandlerMixin.clearErrors();
-    textBox.setValue(value != null ? dateTimeFormat.format(value) : null);
-    update(textBox.getElement());
+    $(this).datetimepicker("update", JsDateHelper.create(value));
 
     if (fireEvents) {
       ValueChangeEvent.fire(this, value);
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   protected void onLoad() {
     super.onLoad();
-    configure();
+    applyOptions();
   }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  protected void onUnload() {
-    super.onUnload();
-    remove(getElement());
+  public void remove() {
+    executeCmd("remove");
   }
 
-  protected void configure() {
-    getElement().setAttribute("data-date-format", format);
-
+  public void applyOptions() {
     // If configuring not for the first time, datetimepicker must be removed first.
-    remove(getElement());
-
-    configure(getElement(), format, formatViewType.getValue(), weekStart.getValue(), toDaysOfWeekDisabledString(daysOfWeekDisabled),
-        autoClose, startView.getValue(), minView.getValue(), maxView.getValue(), showTodayButton, showClearButton, highlightToday,
-        keyboardNavigation, forceParse, minuteStep, viewSelect.getValue(), showMeridian, language.getCode(), position.getPosition());
+    remove();
+    $(this).datetimepicker(createOptions());
   }
 
-  protected void execute(String cmd) {
-    execute(getElement(), cmd);
+  protected JsPropertyMap createOptions() {
+    JsPropertyMap options = JsPropertyMap.of();
+    options.set("format", format);
+    options.set("formatViewType", formatViewType.getValue());
+    options.set("language", language.getCode());
+    options.set("weekStart", weekStart.getValue());
+    options.set("daysOfWeekDisabled", toDaysOfWeekDisabledString(daysOfWeekDisabled));
+    options.set("autoclose", autoClose);
+    options.set("startView", startView.getValue());
+    options.set("minView", minView.getValue());
+    options.set("maxView", maxView.getValue());
+    options.set("todayBtn", showTodayButton);
+    options.set("clearBtn", showClearButton);
+    options.set("todayHighlight", highlightToday);
+    options.set("keyboardNavigation", keyboardNavigation);
+    options.set("forceParse", forceParse);
+    options.set("minuteStep", minuteStep);
+    options.set("showMeridian", showMeridian);
+    options.set("pickerPosition", position.getPosition());
+    return options;
   }
 
-  private native void execute(Element e, String cmd) /*-{
-    $wnd.jQuery(e).datetimepicker(cmd);
-  }-*/;
+  public void destroy() {
+    remove();
+    $(this).off("show");
+    $(this).off("hide");
+    $(this).off("changeDate");
+    $(this).off("changeYear");
+    $(this).off("changeMonth");
+    $(this).off("outOfRange");
+  }
 
-  private native void remove(Element e) /*-{
-    $wnd.jQuery(e).datetimepicker('remove');
-  }-*/;
-
-  private native void show(Element e) /*-{
-    $wnd.jQuery(e).datetimepicker('show');
-  }-*/;
-
-  private native void hide(Element e) /*-{
-    $wnd.jQuery(e).datetimepicker('hide');
-  }-*/;
-
-  private native void update(Element e) /*-{
-    $wnd.jQuery(e).datetimepicker('update');
-  }-*/;
-
-  private native void setStartDate(Element e, String startDate) /*-{
-    $wnd.jQuery(e).datetimepicker('setStartDate', startDate);
-  }-*/;
-
-  private native void setEndDate(Element e, String endDate) /*-{
-    $wnd.jQuery(e).datetimepicker('setEndDate', endDate);
-  }-*/;
-
-  private native void setDaysOfWeekDisabled(Element e, String daysOfWeekDisabled) /*-{
-    $wnd.jQuery(e).datetimepicker('setDaysOfWeekDisabled', daysOfWeekDisabled);
-  }-*/;
-
-  protected native void configure(Element e, String format, String formatViewType, int weekStart, String daysOfWeekDisabled,
-                                  boolean autoClose, int startView, int minView, int maxView, boolean todayBtn, boolean clearBtn,
-                                  boolean highlightToday, boolean keyboardNavigation, boolean forceParse, int minuteStep, int viewSelect,
-                                  boolean showMeridian, String language, String position) /*-{
-    var that = this;
-    $wnd.jQuery(e).datetimepicker({
-      format: format,
-      formatViewType: formatViewType,
-      language: language,
-      weekStart: weekStart,
-      daysOfWeekDisabled: daysOfWeekDisabled,
-      autoclose: autoClose,
-      startView: startView,
-      minView: minView,
-      maxView: maxView,
-      todayBtn: todayBtn,
-      clearBtn: clearBtn,
-      todayHighlight: highlightToday,
-      keyboardNavigation: keyboardNavigation,
-      forceParse: forceParse,
-      minuteStep: minuteStep,
-      showMeridian: showMeridian,
-      pickerPosition: position
-    })
-        .on('show', function (e) {
-          that.@org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase::onShow(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on("hide", function (e) {
-          that.@org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase::onHide(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on("changeDate", function (e) {
-          that.@org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase::onChangeDate(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on("changeYear", function (e) {
-          that.@org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase::onChangeYear(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on("changeMonth", function (e) {
-          that.@org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase::onChangeMonth(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on("outOfRange", function (e) {
-          that.@org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase::onOutOfRange(Lcom/google/gwt/user/client/Event;)(e);
-        });
-  }-*/;
+  protected void executeCmd(String cmd) {
+    $(this).datetimepicker(cmd);
+  }
 
   protected String toDaysOfWeekDisabledString(DateTimePickerDayOfWeek... dateTimePickerDayOfWeeks) {
     daysOfWeekDisabled = dateTimePickerDayOfWeeks;
-
-    StringBuilder builder = new StringBuilder();
-
     if (dateTimePickerDayOfWeeks != null) {
-      int i = 0;
-      for (DateTimePickerDayOfWeek dayOfWeek : dateTimePickerDayOfWeeks) {
-        builder.append(dayOfWeek.getValue());
-
-        i++;
-        if (i < dateTimePickerDayOfWeeks.length) {
-          builder.append(",");
-        }
-      }
+      return Stream.of(dateTimePickerDayOfWeeks).map(DateTimePickerDayOfWeek::getValue).map(String::valueOf)
+                 .collect(Collectors.joining(","));
     }
-    return builder.toString();
+    return "";
   }
 
   /**
@@ -948,7 +819,7 @@ public class DateTimePickerBase extends Widget
    * {@inheritDoc}
    */
   @Override
-  public void setValidators(@SuppressWarnings("unchecked") Validator<Date>... validators) {
+  public void setValidators(Validator<Date>... validators) {
     validatorMixin.setValidators(validators);
   }
 
@@ -1017,5 +888,40 @@ public class DateTimePickerBase extends Widget
   @Override
   public InputSize getSize() {
     return textBox.getSize();
+  }
+
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
+  public static class DateTimePickerJQuery extends JQuery {
+    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
+    public static native DateTimePickerJQuery $(Element element);
+
+    @JsOverlay
+    public static DateTimePickerJQuery $(IsWidget widget) {
+      return $(widget.asWidget().getElement());
+    }
+
+    public native DateTimePickerJQuery datetimepicker(String cmd);
+
+    public native DateTimePickerJQuery datetimepicker(Object cmd);
+
+    public native DateTimePickerJQuery datetimepicker(String cmd, Object value);
+  }
+
+  static class DatePickerValidatorMixin extends BlankValidatorMixin<DateTimePickerBase, Date> {
+
+    private boolean showing;
+
+    public void setShowing(boolean showing) {
+      this.showing = showing;
+    }
+
+    public DatePickerValidatorMixin(DateTimePickerBase inputWidget, ErrorHandler errorHandler) {
+      super(inputWidget, errorHandler);
+    }
+
+    @Override
+    protected com.google.web.bindery.event.shared.HandlerRegistration setupBlurValidation() {
+      return getInputWidget().addDomHandler(event -> getInputWidget().validate(!showing && getValidateOnBlur()), BlurEvent.getType());
+    }
   }
 }

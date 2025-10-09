@@ -19,8 +19,6 @@
   -->
 <module>
   <public path="resource">
-    <include name="css/*.css"/>
-    <include name="js/*.js"/>
-    <include name="fonts/*"/>
+    <exclude name="css/fontawesome-enum-helper.js"/>
   </public>
 </module>

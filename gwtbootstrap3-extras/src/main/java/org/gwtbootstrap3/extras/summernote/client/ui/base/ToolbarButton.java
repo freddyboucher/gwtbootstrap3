@@ -35,9 +35,12 @@ public enum ToolbarButton {
   HR("hr"),
 
   /* Font Style */
-  FONT_NAME("fontname"),
-  FONT_SIZE("fontsize"),
+  FONTNAME("fontname"),
+  FONTSIZE("fontsize"),
+  FONTSIZEUNIT("fontsizeunit"),
   COLOR("color"),
+  FORECOLOR("forecolor"),
+  BACKCOLOR("backcolor"),
   BOLD("bold"),
   ITALIC("italic"),
   UNDERLINE("underline"),
@@ -54,7 +57,7 @@ public enum ToolbarButton {
   HEIGHT("height"),
 
   /* Misc */
-  FULL_SCREEN("fullscreen"),
+  FULLSCREEN("fullscreen"),
   CODE_VIEW("codeview"),
   UNDO("undo"),
   REDO("redo"),
@@ -67,10 +70,6 @@ public enum ToolbarButton {
     this.id = id;
   }
 
-  /**
-   *
-   * @return
-   */
   public String getId() {
     return id;
   }

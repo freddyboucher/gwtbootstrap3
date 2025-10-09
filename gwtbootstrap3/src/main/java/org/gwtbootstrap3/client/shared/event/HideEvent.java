@@ -20,15 +20,15 @@ package org.gwtbootstrap3.client.shared.event;
  * #L%
  */
 
-import com.google.gwt.dom.client.NativeEvent;
 import com.google.gwt.event.shared.GwtEvent;
+import elemental2.dom.Event;
 
 /**
  * @author Joshua Godi
  */
 public class HideEvent extends GwtEvent<HideHandler> {
   private static final Type<HideHandler> TYPE = new Type<>();
-  private final NativeEvent nativeEvent;
+  private final Event nativeEvent;
 
   public static Type<HideHandler> getType() {
     return TYPE;
@@ -38,7 +38,7 @@ public class HideEvent extends GwtEvent<HideHandler> {
     this(null);
   }
 
-  public HideEvent(NativeEvent nativeEvent) {
+  public HideEvent(Event nativeEvent) {
     this.nativeEvent = nativeEvent;
   }
 

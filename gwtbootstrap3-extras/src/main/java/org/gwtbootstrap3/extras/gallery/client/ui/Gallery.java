@@ -20,12 +20,14 @@ package org.gwtbootstrap3.extras.gallery.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
+
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.event.shared.HandlerRegistration;
-import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.Widget;
+import elemental2.dom.Event;
 import org.gwtbootstrap3.client.ui.Anchor;
 import org.gwtbootstrap3.client.ui.Heading;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
@@ -332,48 +334,20 @@ public class Gallery extends ComplexWidget {
     }
   }
 
-  private native void configure(Element e) /*-{
-    var that = this;
-    $wnd.jQuery(e)
-        .on('open', function (e) {
-          // Callback function executed when the Gallery is initialized.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onOpen(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on('opened', function (e) {
-          // Callback function executed when the Gallery has been initialized
-          // and the initialization transition has been completed.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onOpened(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on('close', function (e) {
-          // Callback function executed when the Gallery is about to be closed.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onClose(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on('closed', function (e) {
-          // Callback function executed when the Gallery has been closed
-          // and the closing transition has been completed.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onClosed(Lcom/google/gwt/user/client/Event;)(e);
-        })
-        .on('slide', function (e, index, slide) {
-          // Callback function executed on slide change.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onSlide(*)(e, index);
-        })
-        .on('slideend', function (e, index, slide) {
-          // Callback function executed after the slide change transition.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onSlideEnd(*)(e, index);
-        })
-        .on('slidecomplete', function (e, index, slide) {
-          // Callback function executed on slide content load.
-          that.@org.gwtbootstrap3.extras.gallery.client.ui.Gallery::onSlideComplete(*)(e, index);
-        });
-  }-*/;
+  private void configure(Element e) {
+    $(e).on("open", (event, param1) -> onOpen(event)).on("opened", (event, param1) -> onOpened(event))
+        .on("close", (event, param1) -> onClose(event)).on("closed", (event, param1) -> onClosed(event))
+        .on("slide", (event, param1) -> onSlide(event, param1.asInt())).on("slideend", (event, param1) -> onSlideEnd(event, param1.asInt()))
+        .on("slidecomplete", (event, param1) -> onSlideComplete(event, param1.asInt()));
+  }
 
-  private native void destroy(Element e) /*-{
-    $wnd.jQuery(e).off('open');
-    $wnd.jQuery(e).off('opened');
-    $wnd.jQuery(e).off('close');
-    $wnd.jQuery(e).off('closed');
-    $wnd.jQuery(e).off('slide');
-    $wnd.jQuery(e).off('slideend');
-    $wnd.jQuery(e).off('slidecomplete');
-  }-*/;
+  private void destroy(Element e) {
+    $(e).off("open");
+    $(e).off("opened");
+    $(e).off("close");
+    $(e).off("closed");
+    $(e).off("slide");
+    $(e).off("slideend");
+    $(e).off("slidecomplete");
+  }
 }

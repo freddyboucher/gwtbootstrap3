@@ -20,6 +20,8 @@ package org.gwtbootstrap3.extras.tagsinput.client.ui.base;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputBase.TagsInputJQuery.$;
+
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.InputElement;
@@ -88,7 +90,7 @@ public class SingleValueTagsInput<T> extends TagsInputBase<T> implements HasValu
    */
   public String getValue() {
     if (isAttached()) {
-      return getValue(getElement()).toString();
+      return $(this).val().asString();
     } else {
       return null;
     }

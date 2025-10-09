@@ -20,11 +20,16 @@ package org.gwtbootstrap3.extras.animate.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.client.shared.js.JQuery.$;
+
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.StyleInjector;
 import com.google.gwt.user.client.ui.UIObject;
 import java.util.ArrayList;
+import jsinterop.base.Js;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.extras.animate.client.ui.constants.Animation;
 
 /**
@@ -283,24 +288,12 @@ public class Animate {
    */
   public static final <T extends UIObject> void removeAnimationOnEnd(T widget, String animation) {
     if (widget != null && animation != null) {
-      removeAnimationOnEnd(widget.getElement(), animation);
+      Element element = widget.getElement();
+      $(element).one("webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend", JsPropertyMap.of("elem", element),
+          (event, param1) -> ((JQuery) Js.asPropertyMap(event).getAsAny("data").asPropertyMap().getAsAny("elem").cast()).removeClass(
+              animation));
     }
   }
-
-  /**
-   * Removes custom animation class on animation end.
-   *
-   * @param element   Element to remove style from.
-   * @param animation Animation CSS class to remove.
-   */
-  private static native void removeAnimationOnEnd(Element element, String animation) /*-{
-
-    var elem = $wnd.jQuery(element);
-    elem.one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', {elem: elem}, function (event) {
-      event.data.elem.removeClass(animation);
-    });
-
-  }-*/;
 
   /**
    * Removes custom animation class and stops animation.
@@ -320,9 +313,9 @@ public class Animate {
    * @param element   Element to remove style from.
    * @param animation Animation CSS class to remove.
    */
-  private static native void stopAnimation(Element element, String animation) /*-{
-    $wnd.jQuery(element).removeClass(animation);
-  }-*/;
+  private static void stopAnimation(Element element, String animation) {
+    $(element).removeClass(animation);
+  }
 
   /**
    * Helper method, which returns unique class name for combination of animation and it's settings.

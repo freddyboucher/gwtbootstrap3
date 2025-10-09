@@ -20,11 +20,14 @@ package org.gwtbootstrap3.extras.typeahead.client.base;
  * #L%
  */
 
+import jsinterop.annotations.JsFunction;
+
 /**
  * A template for rendering components of a Dataset.
  *
  * @author Florian Kremser <florian.kremser@sage.com>
  */
+@JsFunction
 public interface Template {
   String render();
 }

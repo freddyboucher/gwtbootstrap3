@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.typeahead.client.events;
  */
 
 import com.google.gwt.event.shared.GwtEvent;
-import com.google.gwt.user.client.Event;
+import elemental2.dom.Event;
 import org.gwtbootstrap3.extras.typeahead.client.base.Suggestion;
 import org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead;
 

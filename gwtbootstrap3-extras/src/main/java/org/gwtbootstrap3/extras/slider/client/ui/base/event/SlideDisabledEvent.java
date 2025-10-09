@@ -21,36 +21,22 @@ package org.gwtbootstrap3.extras.slider.client.ui.base.event;
  */
 
 import com.google.gwt.event.shared.GwtEvent;
+import elemental2.dom.Event;
+import javax.annotation.Nonnull;
 
 /**
  * The slide disabled event is fired when the slider is disabled.
  */
 public class SlideDisabledEvent extends GwtEvent<SlideDisabledHandler> {
 
-  private static Type<SlideDisabledHandler> TYPE;
+  private static final Type<SlideDisabledHandler> TYPE = new Type<>();
+  private final Event nativeEvent;
 
-  /**
-   * Fires a slide disabled event on all registered handlers in the handler
-   * manager. If no such handlers exist, this method will do nothing.
-   *
-   * @param source the source of the handlers
-   */
-  public static void fire(HasSlideDisabledHandlers source) {
-    if (TYPE != null) {
-      SlideDisabledEvent event = new SlideDisabledEvent();
-      source.fireEvent(event);
-    }
+  public SlideDisabledEvent(@Nonnull Event nativeEvent) {
+    this.nativeEvent = nativeEvent;
   }
 
-  /**
-   * Gets the type associated with this event.
-   *
-   * @return returns the handler type
-   */
   public static Type<SlideDisabledHandler> getType() {
-    if (TYPE == null) {
-      TYPE = new Type<>();
-    }
     return TYPE;
   }
 
@@ -62,11 +48,5 @@ public class SlideDisabledEvent extends GwtEvent<SlideDisabledHandler> {
   @Override
   protected void dispatch(SlideDisabledHandler handler) {
     handler.onSlideDisabled(this);
-  }
-
-  /**
-   * Creates a slide disabled event.
-   */
-  protected SlideDisabledEvent() {
   }
 }

@@ -21,36 +21,22 @@ package org.gwtbootstrap3.extras.slider.client.ui.base.event;
  */
 
 import com.google.gwt.event.shared.GwtEvent;
+import elemental2.dom.Event;
+import javax.annotation.Nonnull;
 
 /**
  * The slide enabled event is fired when the slider is enabled.
  */
 public class SlideEnabledEvent extends GwtEvent<SlideEnabledHandler> {
 
-  private static Type<SlideEnabledHandler> TYPE;
+  private static final Type<SlideEnabledHandler> TYPE = new Type<>();
+  private final Event nativeEvent;
 
-  /**
-   * Fires a slide enabled event on all registered handlers in the handler
-   * manager. If no such handlers exist, this method will do nothing.
-   *
-   * @param source the source of the handlers
-   */
-  public static void fire(HasSlideEnabledHandlers source) {
-    if (TYPE != null) {
-      SlideEnabledEvent event = new SlideEnabledEvent();
-      source.fireEvent(event);
-    }
+  public SlideEnabledEvent(@Nonnull Event nativeEvent) {
+    this.nativeEvent = nativeEvent;
   }
 
-  /**
-   * Gets the type associated with this event.
-   *
-   * @return returns the handler type
-   */
   public static Type<SlideEnabledHandler> getType() {
-    if (TYPE == null) {
-      TYPE = new Type<>();
-    }
     return TYPE;
   }
 
@@ -62,11 +48,5 @@ public class SlideEnabledEvent extends GwtEvent<SlideEnabledHandler> {
   @Override
   protected void dispatch(SlideEnabledHandler handler) {
     handler.onSlideEnabled(this);
-  }
-
-  /**
-   * Creates a slide enabled event.
-   */
-  protected SlideEnabledEvent() {
   }
 }

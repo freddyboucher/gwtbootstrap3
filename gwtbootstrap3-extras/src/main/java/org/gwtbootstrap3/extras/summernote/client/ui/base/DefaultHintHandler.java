@@ -20,9 +20,8 @@ package org.gwtbootstrap3.extras.summernote.client.ui.base;
  * #L%
  */
 
-import com.google.gwt.dom.client.Document;
-import com.google.gwt.dom.client.Node;
-import org.gwtbootstrap3.client.ui.html.Text;
+import elemental2.dom.Node;
+import elemental2.dom.Text;
 
 /**
  * This hint handler provides a default implementation of
@@ -39,7 +38,6 @@ public abstract class DefaultHintHandler implements HintHandler {
 
   @Override
   public Node getContent(String item) {
-    new Text(item);
-    return Document.get().createTextNode(item);
+    return new Text(item);
   }
 }

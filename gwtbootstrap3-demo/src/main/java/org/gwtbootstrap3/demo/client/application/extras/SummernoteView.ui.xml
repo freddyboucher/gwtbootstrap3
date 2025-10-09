@@ -64,7 +64,7 @@
         <b:Anchor target="_blank" addStyleNames="{style.spacing2}" href="http://summernote.org/">Summernote
         </b:Anchor>
         <b.html:Br/>
-        <b.html:Strong>Current Version Supported: 0.8.2</b.html:Strong>
+        <b.html:Strong>Current Version Supported: 0.9.1</b.html:Strong>
       </b:BlockQuote>
 
       <b:BlockQuote addStyleNames="{style.danger}">
@@ -298,33 +298,56 @@
             </b:Anchor>
           </b:Alert>
           <d:PrettyPre addStyleNames="lang-java">
-            final JSONObject emojiUrls = JSONParser.parseStrict(emojiUrlsText).isObject();\n
-            hintEmoji.setHint(":([\\-+\\w]+)$", new DefaultHintHandler() {\n
+            \s// Hint for emoji\n
+            \sRequestBuilder requestBuilder = new RequestBuilder(RequestBuilder.GET, &quot;https://api.github.com/emojis&quot;);\n
+            \srequestBuilder.setCallback(new RequestCallback() {\n
+            \n
             \s\s@Override\n
-            \s\spublic String[] onSearch(String keyword) {\n
-            \s\s\s\sList&lt;String&gt; result = new ArrayList&lt;&gt;(0);\n
-            \s\s\s\sfor (String key : emojiUrls.keySet()) {\n
-            \s\s\s\s\s\sif (key.indexOf(keyword) == 0)\n
-            \s\s\s\s\s\s\s\s\s\sresult.add(key);\n
+            \s\spublic void onResponseReceived(Request request, Response response) {\n
+            \s\s\sString text = response.getText();\n
+            \s\s\sJSONObject emojiUrls = JSONParser.parseStrict(text).isObject();\n
+            \s\s\sGWT.log(&quot;Found &quot; + emojiUrls.size() + &quot; emojis&quot;);\n
+            \s\s\shintEmoji.setHint(&quot;:([\\-+\\w]+)$&quot;, new DefaultHintHandler() {\n
+            \n
+            \s\s\s\s@Override\n
+            \s\s\s\spublic JsArrayLike&lt;String&gt; onSearch(String keyword) {\n
+            \s\s\s\s\sJsArray&lt;String&gt; result = new JsArray&lt;&gt;();\n
+            \s\s\s\s\sfor (String key : emojiUrls.keySet()) {\n
+            \s\s\s\s\s\sif (key.indexOf(keyword) == 0) {\n
+            \s\s\s\s\s\s\sresult.push(key);\n
+            \s\s\s\s\s\s}\n
+            \s\s\s\s\s}\n
+            \s\s\s\s\sreturn result;\n
             \s\s\s\s}\n
-            \s\s\s\sreturn result.toArray(new String[0]);\n
-            \s\s}\n\n
-
-            \s\s@Override\n
-            \s\spublic String getTemplate(String item) {\n
-            \s\s\s\sString url = emojiUrls.get(item).isString().stringValue();\n
-            \s\s\s\sreturn "&lt;img src=\"" + url + "\" style=\"width:20px\"/&gt; :" + item + ":";\n
-            \s\s}\n\n
-
-            \s\s@Override\n
-            \s\spublic Node getContent(String item) {\n
-            \s\s\s\sString url = emojiUrls.get(item).isString().stringValue();\n
-            \s\s\s\sImageElement img = Document.get().createImageElement();\n
-            \s\s\s\simg.setSrc(url);\n
-            \s\s\s\simg.getStyle().setWidth(20, Unit.PX);\n
-            \s\s\s\sreturn img;\n
+            \n
+            \s\s\s\s@Override\n
+            \s\s\s\spublic String getTemplate(String item) {\n
+            \s\s\s\s\sHtmlDivBuilder divBuilder = HtmlBuilderFactory.get().createDivBuilder();\n
+            \s\s\s\s\sImageBuilder imageBuilder = divBuilder.startImage();\n
+            \s\s\s\s\simageBuilder.src(emojiUrls.get(item).isString().stringValue()).style().width(20, Unit.PX);\n
+            \s\s\s\s\simageBuilder.end();\n
+            \s\s\s\s\sSpanBuilder spanBuilder = divBuilder.startSpan();\n
+            \s\s\s\s\sspanBuilder.style().marginLeft(10, Unit.PX).endStyle();\n
+            \s\s\s\s\sspanBuilder.text(item).end();\n
+            \s\s\s\s\sreturn divBuilder.asSafeHtml().asString();\n
+            \s\s\s\s}\n
+            \n
+            \s\s\s\s@Override\n
+            \s\s\s\spublic Node getContent(String item) {\n
+            \s\s\s\s\sImage image = new Image();\n
+            \s\s\s\s\simage.src = emojiUrls.get(item).isString().stringValue();\n
+            \s\s\s\s\simage.width = 20;\n
+            \s\s\s\s\sreturn image;\n
+            \s\s\s\s}\n
+            \s\s\s});\n
+            \s\s\shintEmoji.reconfigure();\n
             \s\s}\n
-            });\n
+            \n
+            \s\s@Override\n
+            \s\spublic void onError(Request request, Throwable exception) {\n
+            \s\s\sGWT.log(&quot;Error while requesting emojis&quot;, exception);\n
+            \s\s}\n
+            \s});
           </d:PrettyPre>
         </b:PanelFooter>
       </b:Panel>

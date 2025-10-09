@@ -20,12 +20,15 @@ package org.gwtbootstrap3.extras.bootbox.client.callback;
  * #L%
  */
 
+import jsinterop.annotations.JsFunction;
+
 /**
  * Confirm callback according to the result.
  *
  * @author Xiaodong Sun
  */
-public interface ConfirmCallback extends Callback {
+@JsFunction
+public interface ConfirmCallback {
 
   /**
    * Callback according to the result.
@@ -34,10 +37,4 @@ public interface ConfirmCallback extends Callback {
    *               or <code>false</code> if the user presses the cancel button
    */
   void callback(boolean result);
-
-  /**
-   * Default {@link ConfirmCallback} does nothing.
-   */
-  ConfirmCallback DEFAULT_CONFIRM_CALLBACK = result -> {
-  };
 }

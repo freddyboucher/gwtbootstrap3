@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.datepicker.client.ui.base.events;
  */
 
 import com.google.gwt.event.shared.GwtEvent;
-import com.google.gwt.user.client.Event;
+import elemental2.dom.Event;
 
 /**
  * @author Joshua Godi

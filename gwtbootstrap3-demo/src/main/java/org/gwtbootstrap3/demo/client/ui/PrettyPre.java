@@ -37,10 +37,6 @@ public class PrettyPre extends Pre {
     super.onLoad();
 
     // When the widget loads, force the styling of pretty print
-    prettyPrint();
+    PrettyPrint.prettyPrint();
   }
-
-  private native void prettyPrint() /*-{
-    $wnd.prettyPrint();
-  }-*/;
 }
