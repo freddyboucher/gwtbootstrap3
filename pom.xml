@@ -95,7 +95,7 @@
           <artifactId>gwt-maven-plugin</artifactId>
           <version>${gwt-maven-plugin.version}</version>
           <configuration>
-            <sourceLevel>1.8</sourceLevel>
+            <sourceLevel>${java.version}</sourceLevel>
             <extraJvmArgs>-Xmx1G</extraJvmArgs>
             <failOnError>true</failOnError>
           </configuration>
@@ -107,7 +107,7 @@
           <version>1.1.0</version>
           <inherited>true</inherited>
           <configuration>
-            <sourceLevel>1.8</sourceLevel>
+            <sourceLevel>${java.version}</sourceLevel>
           </configuration>
         </plugin>
       </plugins>

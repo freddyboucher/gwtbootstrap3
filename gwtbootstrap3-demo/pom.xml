@@ -14,6 +14,8 @@
   <packaging>war</packaging>
 
   <properties>
+    <java.version>17</java.version>
+    <maven.compiler.release>${java.version}</maven.compiler.release>
     <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
     <validation.version>1.0.0.GA</validation.version>
     <hibernate-validator.version>4.1.0.Final</hibernate-validator.version>

@@ -78,8 +78,7 @@ public class SliderView extends Composite {
     });
 
     rangeFormatterExample.setFormatter(any -> {
-      if (any instanceof Range) {
-        Range range = (Range) any;
+      if (any instanceof Range range) {
         return "Range: [" + range.getMinValue() + ", " + range.getMaxValue() + "]";
       }
       return null;

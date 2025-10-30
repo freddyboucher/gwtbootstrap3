@@ -167,7 +167,7 @@ public class TagsInputView extends Composite {
     List<Item> suggestions = new ArrayList<>();
     suggestions.add(new Item("Belgrade", 4));
     suggestions.add(new Item("Athens", 5));
-    CollectionDataset<Item> dataset = new CollectionDataset<Item>(suggestions) {
+    CollectionDataset<Item> dataset = new CollectionDataset<>(suggestions) {
       @Override
       public String getValue(Item datum) {
         return datum != null ? datum.getText() : "";
@@ -177,23 +177,14 @@ public class TagsInputView extends Composite {
   }
 
   private void createCategoryTagsInput() {
-    categoryTagsInput.setTagClass(item -> {
-      switch (item) {
-        case "Belgrade":
-          return "label label-primary";
-        case "Amsterdam":
-          return "label label-danger label-important";
-        case "Washington":
-          return "label label-success";
-        case "Sydney":
-          return "label label-default";
-        case "Beijing":
-          return "label label-warning";
-        case "Cairo":
-          return "label label-info";
-        default:
-          return "label label-info";
-      }
+    categoryTagsInput.setTagClass(item -> switch (item) {
+      case "Belgrade" -> "label label-primary";
+      case "Amsterdam" -> "label label-danger label-important";
+      case "Washington" -> "label label-success";
+      case "Sydney" -> "label label-default";
+      case "Beijing" -> "label label-warning";
+      case "Cairo" -> "label label-info";
+      default -> "label label-info";
     });
     categoryTagsInput.reconfigure();
 

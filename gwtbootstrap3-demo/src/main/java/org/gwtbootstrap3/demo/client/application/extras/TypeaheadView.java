@@ -110,7 +110,7 @@ public class TypeaheadView extends Composite {
   }
 
   private void createAsyncTypeahead() {
-    asyncTypeahead = new Typeahead<>(new Dataset<Person>() {
+    asyncTypeahead = new Typeahead<>(new Dataset<>() {
       @Override
       public void findMatches(String query, Typeahead.CallbackFn<Person> callback) {
         JsArray<Suggestion<Person>> jsArray = new JsArray<>();

@@ -80,7 +80,7 @@ public class TablesView extends Composite {
 
   private void initTable(AbstractCellTable<TableTestPojo> grid, SimplePager pager, Pagination pagination,
                          ListDataProvider<TableTestPojo> dataProvider) {
-    TextColumn<TableTestPojo> col1 = new TextColumn<TableTestPojo>() {
+    TextColumn<TableTestPojo> col1 = new TextColumn<>() {
 
       @Override
       public String getValue(TableTestPojo object) {
@@ -89,7 +89,7 @@ public class TablesView extends Composite {
     };
     grid.addColumn(col1, "Field 1");
 
-    TextColumn<TableTestPojo> col2 = new TextColumn<TableTestPojo>() {
+    TextColumn<TableTestPojo> col2 = new TextColumn<>() {
 
       @Override
       public String getValue(TableTestPojo object) {
@@ -98,7 +98,7 @@ public class TablesView extends Composite {
     };
     grid.addColumn(col2, "Field 2");
 
-    TextColumn<TableTestPojo> col3 = new TextColumn<TableTestPojo>() {
+    TextColumn<TableTestPojo> col3 = new TextColumn<>() {
 
       @Override
       public String getValue(TableTestPojo object) {
@@ -107,7 +107,7 @@ public class TablesView extends Composite {
     };
     grid.addColumn(col3, "Field 3");
 
-    Column<TableTestPojo, String> col4 = new Column<TableTestPojo, String>(new ButtonCell(ButtonType.PRIMARY, IconType.GITHUB)) {
+    Column<TableTestPojo, String> col4 = new Column<>(new ButtonCell(ButtonType.PRIMARY, IconType.GITHUB)) {
       @Override
       public String getValue(TableTestPojo object) {
         return "Click Me";

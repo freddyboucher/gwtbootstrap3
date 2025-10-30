@@ -103,7 +103,7 @@ public class FormsWithValidationView extends Composite {
       yesNoTextBox.setValidateOnBlur(on);
     });
 
-    yesNoTextBox.addValidator(new org.gwtbootstrap3.client.ui.form.validator.Validator<String>() {
+    yesNoTextBox.addValidator(new org.gwtbootstrap3.client.ui.form.validator.Validator<>() {
 
       @Override
       public int getPriority() {
