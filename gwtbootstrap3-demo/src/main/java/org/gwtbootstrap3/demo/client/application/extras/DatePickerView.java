@@ -20,16 +20,16 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.gwt.user.datepicker.client.CalendarUtil;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import java.util.Date;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.html.Div;
@@ -40,7 +40,8 @@ import org.gwtbootstrap3.extras.datepicker.client.ui.base.constants.DatePickerDa
 /**
  * @author Joshua Godi
  */
-public class DatePickerView extends ViewImpl implements DatePickerPresenter.MyView {
+public class DatePickerView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
   @UiField(provided = true)
   DatePicker eventDatePicker;
   @UiField
@@ -80,12 +81,11 @@ public class DatePickerView extends ViewImpl implements DatePickerPresenter.MyVi
   @UiField
   Button setFormat;
 
-  @Inject
-  DatePickerView(Binder uiBinder) {
+  public DatePickerView() {
     eventDatePicker = new DatePicker();
     eventDatePicker.setValue(new Date());
 
-    initWidget(uiBinder.createAndBindUi(this));
+    initWidget(BINDER.createAndBindUi(this));
 
     eventDatePicker.addChangeDateHandler(evt -> {
       Paragraph logEntry = new Paragraph();

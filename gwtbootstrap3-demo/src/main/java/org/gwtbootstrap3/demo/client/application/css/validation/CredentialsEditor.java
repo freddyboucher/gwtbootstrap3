@@ -25,7 +25,6 @@ import com.google.gwt.editor.client.Editor;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.ui.Composite;
-import com.google.inject.Inject;
 import org.gwtbootstrap3.client.ui.Form;
 import org.gwtbootstrap3.client.ui.Input;
 import org.gwtbootstrap3.client.ui.TextBox;
@@ -49,7 +48,7 @@ public class CredentialsEditor extends Composite implements Editor<Credentials> 
   /**
    * Instantiates a new credentials editor.
    */
-  @Inject
+
   public CredentialsEditor() {
     initWidget(BINDER.createAndBindUi(this));
   }

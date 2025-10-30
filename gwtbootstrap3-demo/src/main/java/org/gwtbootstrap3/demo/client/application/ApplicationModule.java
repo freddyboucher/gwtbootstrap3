@@ -20,194 +20,255 @@ package org.gwtbootstrap3.demo.client.application;
  * #L%
  */
 
-import com.gwtplatform.mvp.client.gin.AbstractPresenterModule;
-import org.gwtbootstrap3.demo.client.application.components.AlertPresenter;
+import com.google.gwt.user.client.History;
+import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.RootPanel;
+import org.gwtbootstrap3.client.ui.Label;
+import org.gwtbootstrap3.client.ui.NavbarCollapse;
 import org.gwtbootstrap3.demo.client.application.components.AlertView;
-import org.gwtbootstrap3.demo.client.application.components.BadgePresenter;
 import org.gwtbootstrap3.demo.client.application.components.BadgeView;
-import org.gwtbootstrap3.demo.client.application.components.BreadcrumbPresenter;
 import org.gwtbootstrap3.demo.client.application.components.BreadcrumbView;
-import org.gwtbootstrap3.demo.client.application.components.ButtonDropdownPresenter;
 import org.gwtbootstrap3.demo.client.application.components.ButtonDropdownView;
-import org.gwtbootstrap3.demo.client.application.components.ButtonGroupPresenter;
 import org.gwtbootstrap3.demo.client.application.components.ButtonGroupView;
-import org.gwtbootstrap3.demo.client.application.components.DropdownPresenter;
 import org.gwtbootstrap3.demo.client.application.components.DropdownView;
-import org.gwtbootstrap3.demo.client.application.components.IconPresenter;
 import org.gwtbootstrap3.demo.client.application.components.IconView;
-import org.gwtbootstrap3.demo.client.application.components.InputGroupPresenter;
 import org.gwtbootstrap3.demo.client.application.components.InputGroupView;
-import org.gwtbootstrap3.demo.client.application.components.JumbotronPresenter;
 import org.gwtbootstrap3.demo.client.application.components.JumbotronView;
-import org.gwtbootstrap3.demo.client.application.components.LabelPresenter;
 import org.gwtbootstrap3.demo.client.application.components.LabelView;
-import org.gwtbootstrap3.demo.client.application.components.ListGroupPresenter;
 import org.gwtbootstrap3.demo.client.application.components.ListGroupView;
-import org.gwtbootstrap3.demo.client.application.components.MediaObjectPresenter;
 import org.gwtbootstrap3.demo.client.application.components.MediaObjectView;
-import org.gwtbootstrap3.demo.client.application.components.NavPresenter;
 import org.gwtbootstrap3.demo.client.application.components.NavView;
-import org.gwtbootstrap3.demo.client.application.components.NavbarPresenter;
 import org.gwtbootstrap3.demo.client.application.components.NavbarView;
-import org.gwtbootstrap3.demo.client.application.components.PageHeaderPresenter;
 import org.gwtbootstrap3.demo.client.application.components.PageHeaderView;
-import org.gwtbootstrap3.demo.client.application.components.PaginationPresenter;
 import org.gwtbootstrap3.demo.client.application.components.PaginationView;
-import org.gwtbootstrap3.demo.client.application.components.PanelPresenter;
 import org.gwtbootstrap3.demo.client.application.components.PanelView;
-import org.gwtbootstrap3.demo.client.application.components.ProgressBarPresenter;
 import org.gwtbootstrap3.demo.client.application.components.ProgressBarView;
-import org.gwtbootstrap3.demo.client.application.components.SuggestBoxPresenter;
 import org.gwtbootstrap3.demo.client.application.components.SuggestBoxView;
-import org.gwtbootstrap3.demo.client.application.components.ThumbnailPresenter;
 import org.gwtbootstrap3.demo.client.application.components.ThumbnailView;
-import org.gwtbootstrap3.demo.client.application.components.WellPresenter;
 import org.gwtbootstrap3.demo.client.application.components.WellView;
-import org.gwtbootstrap3.demo.client.application.css.ButtonsPresenter;
 import org.gwtbootstrap3.demo.client.application.css.ButtonsView;
-import org.gwtbootstrap3.demo.client.application.css.CodePresenter;
 import org.gwtbootstrap3.demo.client.application.css.CodeView;
-import org.gwtbootstrap3.demo.client.application.css.FormsPresenter;
 import org.gwtbootstrap3.demo.client.application.css.FormsView;
-import org.gwtbootstrap3.demo.client.application.css.GridSystemPresenter;
 import org.gwtbootstrap3.demo.client.application.css.GridSystemView;
-import org.gwtbootstrap3.demo.client.application.css.ImagesPresenter;
 import org.gwtbootstrap3.demo.client.application.css.ImagesView;
-import org.gwtbootstrap3.demo.client.application.css.ResponsiveUtilitiesPresenter;
 import org.gwtbootstrap3.demo.client.application.css.ResponsiveUtilitiesView;
-import org.gwtbootstrap3.demo.client.application.css.TablesPresenter;
 import org.gwtbootstrap3.demo.client.application.css.TablesView;
-import org.gwtbootstrap3.demo.client.application.css.TypographyPresenter;
 import org.gwtbootstrap3.demo.client.application.css.TypographyView;
-import org.gwtbootstrap3.demo.client.application.css.validation.FormsWithValidationPresenter;
 import org.gwtbootstrap3.demo.client.application.css.validation.FormsWithValidationView;
-import org.gwtbootstrap3.demo.client.application.extras.AnimatePresenter;
 import org.gwtbootstrap3.demo.client.application.extras.AnimateView;
-import org.gwtbootstrap3.demo.client.application.extras.BootboxJSPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.BootboxJSView;
-import org.gwtbootstrap3.demo.client.application.extras.BootstrapSelectPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.BootstrapSelectView;
-import org.gwtbootstrap3.demo.client.application.extras.CardPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.CardView;
-import org.gwtbootstrap3.demo.client.application.extras.DatePickerPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.DatePickerView;
-import org.gwtbootstrap3.demo.client.application.extras.DateTimePickerPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.DateTimePickerView;
-import org.gwtbootstrap3.demo.client.application.extras.FullCalendarPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.FullCalendarView;
-import org.gwtbootstrap3.demo.client.application.extras.GalleryPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.GalleryView;
-import org.gwtbootstrap3.demo.client.application.extras.NotifyPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.NotifyView;
-import org.gwtbootstrap3.demo.client.application.extras.OfflinePresenter;
 import org.gwtbootstrap3.demo.client.application.extras.OfflineView;
-import org.gwtbootstrap3.demo.client.application.extras.SliderPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.SliderView;
-import org.gwtbootstrap3.demo.client.application.extras.SummernotePresenter;
 import org.gwtbootstrap3.demo.client.application.extras.SummernoteView;
-import org.gwtbootstrap3.demo.client.application.extras.TagsInputPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.TagsInputView;
-import org.gwtbootstrap3.demo.client.application.extras.ToggleSwitchPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.ToggleSwitchView;
-import org.gwtbootstrap3.demo.client.application.extras.TypeaheadPresenter;
 import org.gwtbootstrap3.demo.client.application.extras.TypeaheadView;
-import org.gwtbootstrap3.demo.client.application.general.HomePresenter;
 import org.gwtbootstrap3.demo.client.application.general.HomeView;
-import org.gwtbootstrap3.demo.client.application.general.SetupPresenter;
 import org.gwtbootstrap3.demo.client.application.general.SetupView;
-import org.gwtbootstrap3.demo.client.application.javascript.AffixPresenter;
-import org.gwtbootstrap3.demo.client.application.javascript.AffixView;
-import org.gwtbootstrap3.demo.client.application.javascript.CarouselPresenter;
 import org.gwtbootstrap3.demo.client.application.javascript.CarouselView;
-import org.gwtbootstrap3.demo.client.application.javascript.CollapsePresenter;
 import org.gwtbootstrap3.demo.client.application.javascript.CollapseView;
-import org.gwtbootstrap3.demo.client.application.javascript.ModalPresenter;
 import org.gwtbootstrap3.demo.client.application.javascript.ModalView;
-import org.gwtbootstrap3.demo.client.application.javascript.PopoverPresenter;
 import org.gwtbootstrap3.demo.client.application.javascript.PopoverView;
-import org.gwtbootstrap3.demo.client.application.javascript.TabPresenter;
 import org.gwtbootstrap3.demo.client.application.javascript.TabView;
-import org.gwtbootstrap3.demo.client.application.javascript.TooltipPresenter;
 import org.gwtbootstrap3.demo.client.application.javascript.TooltipView;
+import org.gwtbootstrap3.demo.client.place.NameTokens;
 
-/**
- * @author Joshua Godi
- */
-public class ApplicationModule extends AbstractPresenterModule {
-  @Override
-  protected void configure() {
-    // Main Application View
-    bindPresenter(ApplicationPresenter.class, ApplicationPresenter.MyView.class, ApplicationView.class, ApplicationPresenter.MyProxy.class);
+public class ApplicationModule {
+  private final ApplicationView applicationView;
 
-    // General Views
-    bindPresenter(HomePresenter.class, HomePresenter.MyView.class, HomeView.class, HomePresenter.MyProxy.class);
-    bindPresenter(SetupPresenter.class, SetupPresenter.MyView.class, SetupView.class, SetupPresenter.MyProxy.class);
+  public ApplicationModule() {
+    applicationView = new ApplicationView();
+    History.addValueChangeHandler(event -> handleToken(event.getValue()));
+    handleToken(History.getToken());
+  }
 
-    // CSS Views
-    bindPresenter(GridSystemPresenter.class, GridSystemPresenter.MyView.class, GridSystemView.class, GridSystemPresenter.MyProxy.class);
-    bindPresenter(TypographyPresenter.class, TypographyPresenter.MyView.class, TypographyView.class, TypographyPresenter.MyProxy.class);
-    bindPresenter(CodePresenter.class, CodePresenter.MyView.class, CodeView.class, CodePresenter.MyProxy.class);
-    bindPresenter(TablesPresenter.class, TablesPresenter.MyView.class, TablesView.class, TablesPresenter.MyProxy.class);
-    bindPresenter(FormsPresenter.class, FormsPresenter.MyView.class, FormsView.class, FormsPresenter.MyProxy.class);
-    bindPresenter(FormsWithValidationPresenter.class, FormsWithValidationPresenter.MyView.class, FormsWithValidationView.class,
-        FormsWithValidationPresenter.MyProxy.class);
-    bindPresenter(ButtonsPresenter.class, ButtonsPresenter.MyView.class, ButtonsView.class, ButtonsPresenter.MyProxy.class);
-    bindPresenter(ImagesPresenter.class, ImagesPresenter.MyView.class, ImagesView.class, ImagesPresenter.MyProxy.class);
-    bindPresenter(ResponsiveUtilitiesPresenter.class, ResponsiveUtilitiesPresenter.MyView.class, ResponsiveUtilitiesView.class,
-        ResponsiveUtilitiesPresenter.MyProxy.class);
+  public void setupRootPanel() {
+    RootPanel.get().add(applicationView);
+  }
 
-    // Component Views
-    bindPresenter(AlertPresenter.class, AlertPresenter.MyView.class, AlertView.class, AlertPresenter.MyProxy.class);
-    bindPresenter(BadgePresenter.class, BadgePresenter.MyView.class, BadgeView.class, BadgePresenter.MyProxy.class);
-    bindPresenter(BreadcrumbPresenter.class, BreadcrumbPresenter.MyView.class, BreadcrumbView.class, BreadcrumbPresenter.MyProxy.class);
-    bindPresenter(ButtonDropdownPresenter.class, ButtonDropdownPresenter.MyView.class, ButtonDropdownView.class,
-        ButtonDropdownPresenter.MyProxy.class);
-    bindPresenter(ButtonGroupPresenter.class, ButtonGroupPresenter.MyView.class, ButtonGroupView.class, ButtonGroupPresenter.MyProxy.class);
-    bindPresenter(DropdownPresenter.class, DropdownPresenter.MyView.class, DropdownView.class, DropdownPresenter.MyProxy.class);
-    bindPresenter(IconPresenter.class, IconPresenter.MyView.class, IconView.class, IconPresenter.MyProxy.class);
-    bindPresenter(InputGroupPresenter.class, InputGroupPresenter.MyView.class, InputGroupView.class, InputGroupPresenter.MyProxy.class);
-    bindPresenter(JumbotronPresenter.class, JumbotronPresenter.MyView.class, JumbotronView.class, JumbotronPresenter.MyProxy.class);
-    bindPresenter(LabelPresenter.class, LabelPresenter.MyView.class, LabelView.class, LabelPresenter.MyProxy.class);
-    bindPresenter(ListGroupPresenter.class, ListGroupPresenter.MyView.class, ListGroupView.class, ListGroupPresenter.MyProxy.class);
-    bindPresenter(MediaObjectPresenter.class, MediaObjectPresenter.MyView.class, MediaObjectView.class, MediaObjectPresenter.MyProxy.class);
-    bindPresenter(NavbarPresenter.class, NavbarPresenter.MyView.class, NavbarView.class, NavbarPresenter.MyProxy.class);
-    bindPresenter(NavPresenter.class, NavPresenter.MyView.class, NavView.class, NavPresenter.MyProxy.class);
-    bindPresenter(PageHeaderPresenter.class, PageHeaderPresenter.MyView.class, PageHeaderView.class, PageHeaderPresenter.MyProxy.class);
-    bindPresenter(PaginationPresenter.class, PaginationPresenter.MyView.class, PaginationView.class, PaginationPresenter.MyProxy.class);
-    bindPresenter(PanelPresenter.class, PanelPresenter.MyView.class, PanelView.class, PanelPresenter.MyProxy.class);
-    bindPresenter(ProgressBarPresenter.class, ProgressBarPresenter.MyView.class, ProgressBarView.class, ProgressBarPresenter.MyProxy.class);
-    bindPresenter(SuggestBoxPresenter.class, SuggestBoxPresenter.MyView.class, SuggestBoxView.class, SuggestBoxPresenter.MyProxy.class);
-    bindPresenter(ThumbnailPresenter.class, ThumbnailPresenter.MyView.class, ThumbnailView.class, ThumbnailPresenter.MyProxy.class);
-    bindPresenter(WellPresenter.class, WellPresenter.MyView.class, WellView.class, WellPresenter.MyProxy.class);
+  private void handleToken(String token) {
+    Window.scrollTo(0, 0);
+    // and collapse any nav menus
+    hideNavbarCollapse();
+    switch (token) {
+      case "":
+      case NameTokens.HOME:
+        applicationView.setView(new HomeView());
+        break;
+      case NameTokens.SETUP:
+        applicationView.setView(new SetupView());
+        break;
+      case NameTokens.BUTTONS:
+        applicationView.setView(new ButtonsView());
+        break;
+      case NameTokens.CODE:
+        applicationView.setView(new CodeView());
+        break;
+      case NameTokens.FORMS:
+        applicationView.setView(new FormsView());
+        break;
+      case NameTokens.FORMS_WITH_VALIDATION:
+        applicationView.setView(new FormsWithValidationView());
+        break;
+      case NameTokens.GRID_SYSTEM:
+        applicationView.setView(new GridSystemView());
+        break;
+      case NameTokens.IMAGES:
+        applicationView.setView(new ImagesView());
+        break;
+      case NameTokens.RESPONSIVE_UTILITIES:
+        applicationView.setView(new ResponsiveUtilitiesView());
+        break;
+      case NameTokens.TABLES:
+        applicationView.setView(new TablesView());
+        break;
+      case NameTokens.TYPOGRAPHY:
+        applicationView.setView(new TypographyView());
+        break;
+      case NameTokens.ALERTS:
+        applicationView.setView(new AlertView());
+        break;
+      case NameTokens.BADGES:
+        applicationView.setView(new BadgeView());
+        break;
+      case NameTokens.BREADCRUMBS:
+        applicationView.setView(new BreadcrumbView());
+        break;
+      case NameTokens.BUTTON_DROPDOWNS:
+        applicationView.setView(new ButtonDropdownView());
+        break;
+      case NameTokens.BUTTON_GROUPS:
+        applicationView.setView(new ButtonGroupView());
+        break;
+      case NameTokens.DROPDOWNS:
+        applicationView.setView(new DropdownView());
+        break;
+      case NameTokens.ICONS:
+        applicationView.setView(new IconView());
+        break;
+      case NameTokens.INPUT_GROUPS:
+        applicationView.setView(new InputGroupView());
+        break;
+      case NameTokens.JUMBOTRON:
+        applicationView.setView(new JumbotronView());
+        break;
+      case NameTokens.LABELS:
+        applicationView.setView(new LabelView());
+        break;
+      case NameTokens.LIST_GROUP:
+        applicationView.setView(new ListGroupView());
+        break;
+      case NameTokens.MEDIA_OBJECTS:
+        applicationView.setView(new MediaObjectView());
+        break;
+      case NameTokens.NAVBAR:
+        applicationView.setView(new NavbarView());
+        break;
+      case NameTokens.NAVS:
+        applicationView.setView(new NavView());
+        break;
+      case NameTokens.PAGE_HEADER:
+        applicationView.setView(new PageHeaderView());
+        break;
+      case NameTokens.PAGINATION:
+        applicationView.setView(new PaginationView());
+        break;
+      case NameTokens.PANELS:
+        applicationView.setView(new PanelView());
+        break;
+      case NameTokens.PROGRESS_BARS:
+        applicationView.setView(new ProgressBarView());
+        break;
+      case NameTokens.SUGGEST_BOX:
+        applicationView.setView(new SuggestBoxView());
+        break;
+      case NameTokens.THUMBNAILS:
+        applicationView.setView(new ThumbnailView());
+        break;
+      case NameTokens.WELLS:
+        applicationView.setView(new WellView());
+        break;
+      case NameTokens.CAROUSEL:
+        applicationView.setView(new CarouselView());
+        break;
+      case NameTokens.COLLAPSE:
+        applicationView.setView(new CollapseView());
+        break;
+      case NameTokens.MODALS:
+        applicationView.setView(new ModalView());
+        break;
+      case NameTokens.POPOVER:
+        applicationView.setView(new PopoverView());
+        break;
+      case NameTokens.TABS:
+        applicationView.setView(new TabView());
+        break;
+      case NameTokens.TOOLTIPS:
+        applicationView.setView(new TooltipView());
+        break;
+      case NameTokens.ANIMATE:
+        applicationView.setView(new AnimateView());
+        break;
+      case NameTokens.BOOTBOX:
+        applicationView.setView(new BootboxJSView());
+        break;
+      case NameTokens.CARD:
+        applicationView.setView(new CardView());
+        break;
+      case NameTokens.DATE_PICKER:
+        applicationView.setView(new DatePickerView());
+        break;
+      case NameTokens.DATETIME_PICKER:
+        applicationView.setView(new DateTimePickerView());
+        break;
+      case NameTokens.FULL_CALENDAR:
+        applicationView.setView(new FullCalendarView());
+        break;
+      case NameTokens.GALLERY:
+        applicationView.setView(new GalleryView());
+        break;
+      case NameTokens.TAGSINPUT:
+        applicationView.setView(new TagsInputView());
+        break;
+      case NameTokens.NOTIFY:
+        applicationView.setView(new NotifyView());
+        break;
+      case NameTokens.SELECT:
+        applicationView.setView(new BootstrapSelectView());
+        break;
+      case NameTokens.SLIDER:
+        applicationView.setView(new SliderView());
+        break;
+      case NameTokens.SUMMERNOTE:
+        applicationView.setView(new SummernoteView());
+        break;
+      case NameTokens.TOGGLESWITCH:
+        applicationView.setView(new ToggleSwitchView());
+        break;
+      case NameTokens.TYPEAHEAD:
+        applicationView.setView(new TypeaheadView());
+        break;
+      case NameTokens.OFFLINE:
+        applicationView.setView(new OfflineView());
+        break;
+      default:
+        applicationView.setView(new Label("404"));
+        break;
+    }
+  }
 
-    // JavaScript Views
-    bindPresenter(AffixPresenter.class, AffixPresenter.MyView.class, AffixView.class, AffixPresenter.MyProxy.class);
-    bindPresenter(CarouselPresenter.class, CarouselPresenter.MyView.class, CarouselView.class, CarouselPresenter.MyProxy.class);
-    bindPresenter(CollapsePresenter.class, CollapsePresenter.MyView.class, CollapseView.class, CollapsePresenter.MyProxy.class);
-    bindPresenter(ModalPresenter.class, ModalPresenter.MyView.class, ModalView.class, ModalPresenter.MyProxy.class);
-    bindPresenter(PopoverPresenter.class, PopoverPresenter.MyView.class, PopoverView.class, PopoverPresenter.MyProxy.class);
-    bindPresenter(TooltipPresenter.class, TooltipPresenter.MyView.class, TooltipView.class, TooltipPresenter.MyProxy.class);
-    bindPresenter(TabPresenter.class, TabPresenter.MyView.class, TabView.class, TabPresenter.MyProxy.class);
-
-    // Extra Views
-    bindPresenter(DateTimePickerPresenter.class, DateTimePickerPresenter.MyView.class, DateTimePickerView.class,
-        DateTimePickerPresenter.MyProxy.class);
-    bindPresenter(DatePickerPresenter.class, DatePickerPresenter.MyView.class, DatePickerView.class, DatePickerPresenter.MyProxy.class);
-    bindPresenter(BootboxJSPresenter.class, BootboxJSPresenter.MyView.class, BootboxJSView.class, BootboxJSPresenter.MyProxy.class);
-    bindPresenter(CardPresenter.class, CardPresenter.MyView.class, CardView.class, CardPresenter.MyProxy.class);
-    bindPresenter(SliderPresenter.class, SliderPresenter.MyView.class, SliderView.class, SliderPresenter.MyProxy.class);
-    bindPresenter(SummernotePresenter.class, SummernotePresenter.MyView.class, SummernoteView.class, SummernotePresenter.MyProxy.class);
-    bindPresenter(BootstrapSelectPresenter.class, BootstrapSelectPresenter.MyView.class, BootstrapSelectView.class,
-        BootstrapSelectPresenter.MyProxy.class);
-    bindPresenter(ToggleSwitchPresenter.class, ToggleSwitchPresenter.MyView.class, ToggleSwitchView.class,
-        ToggleSwitchPresenter.MyProxy.class);
-    bindPresenter(TypeaheadPresenter.class, TypeaheadPresenter.MyView.class, TypeaheadView.class, TypeaheadPresenter.MyProxy.class);
-    bindPresenter(OfflinePresenter.class, OfflinePresenter.MyView.class, OfflineView.class, OfflinePresenter.MyProxy.class);
-    bindPresenter(NotifyPresenter.class, NotifyPresenter.MyView.class, NotifyView.class, NotifyPresenter.MyProxy.class);
-    bindPresenter(FullCalendarPresenter.class, FullCalendarPresenter.MyView.class, FullCalendarView.class,
-        FullCalendarPresenter.MyProxy.class);
-    bindPresenter(AnimatePresenter.class, AnimatePresenter.MyView.class, AnimateView.class, AnimatePresenter.MyProxy.class);
-    bindPresenter(GalleryPresenter.class, GalleryPresenter.MyView.class, GalleryView.class, GalleryPresenter.MyProxy.class);
-    bindPresenter(TagsInputPresenter.class, TagsInputPresenter.MyView.class, TagsInputView.class, TagsInputPresenter.MyProxy.class);
+  private void hideNavbarCollapse() {
+    NavbarCollapse navbarCollapse = applicationView.getNavbarCollapse();
+    String ariaExpanded = navbarCollapse.getElement().getAttribute("aria-expanded");
+    if (Boolean.parseBoolean(ariaExpanded)) {
+      navbarCollapse.toggle();
+    }
   }
 }

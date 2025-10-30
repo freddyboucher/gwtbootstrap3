@@ -20,17 +20,18 @@ package org.gwtbootstrap3.demo.client.application.general;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 
-public class SetupView extends ViewImpl implements SetupPresenter.MyView {
+public class SetupView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
+
   interface Binder extends UiBinder<Widget, SetupView> {
   }
 
-  @Inject
-  SetupView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public SetupView() {
+    initWidget(BINDER.createAndBindUi(this));
   }
 }

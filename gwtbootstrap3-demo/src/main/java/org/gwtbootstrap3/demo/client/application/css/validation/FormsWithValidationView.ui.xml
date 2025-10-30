@@ -245,7 +245,7 @@ public class CredentialsEditor extends Composite implements Editor<Credentials> 
 \s\sprotected Input password;\n\n
 \s\s@UiField\n
 \s\sprotected TextBox username;\n\n
-\s\s@Inject\n
+\s\s\n
 \s\spublic CredentialsEditor() {\n
 \s\sinitWidget(BINDER.createAndBindUi(this));\n
 \s\s}\n\n
@@ -269,7 +269,8 @@ public class CredentialsEditor extends Composite implements Editor<Credentials> 
                     ]]></d:PrettyPre>
           <b:Heading size="H5" text="Create and use the driver:"/>
           <d:PrettyPre addStyleNames="lang-java"><![CDATA[
-public class FormsWithValidationView extends ViewImpl implements FormsWithValidationPresenter.MyView {\n\n
+public class FormsWithValidationView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);\n\n
 \s\sinterface Binder extends UiBinder<Widget, FormsWithValidationView> {\n
 \s\s}\n\n
 \s\sinterface CredentialDriver extends SimpleBeanEditorDriver<Credentials, CredentialsEditor> {\n
@@ -281,9 +282,9 @@ public class FormsWithValidationView extends ViewImpl implements FormsWithValida
 \s\s@Ignore\n
 \s\s@UiField\n
 \s\sprotected DivElement result;\n\n
-\s\s@Inject\n
+\s\s\n
 \s\sFormsWithValidationView(final Binder uiBinder, CredentialsEditor editor) {\n
-\s\s\s\sinitWidget(uiBinder.createAndBindUi(this));\n
+\s\s\s\sinitWidget(BINDER.createAndBindUi(this));\n
 \s\s\s\sbody.add(editor);\n
 \s\s\s\sDRIVER.initialize(editor);\n
 \s\s}\n\n

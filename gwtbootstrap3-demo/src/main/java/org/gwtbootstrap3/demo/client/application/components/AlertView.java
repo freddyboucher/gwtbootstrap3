@@ -20,27 +20,28 @@ package org.gwtbootstrap3.demo.client.application.components;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import org.gwtbootstrap3.client.ui.Alert;
 
 /**
  * @author Joshua Godi
  */
-public class AlertView extends ViewImpl implements AlertPresenter.MyView {
+public class AlertView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
+
   interface Binder extends UiBinder<Widget, AlertView> {
   }
 
   @UiField
   Alert dismissibleAlert;
 
-  @Inject
-  AlertView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public AlertView() {
+    initWidget(BINDER.createAndBindUi(this));
 
     // Add mock handlers
     dismissibleAlert.addCloseHandler(evt -> Window.alert("CLOSE FIRED"));

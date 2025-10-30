@@ -20,19 +20,20 @@ package org.gwtbootstrap3.demo.client.application.components;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.MultiWordSuggestOracle;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import java.util.Arrays;
 import org.gwtbootstrap3.client.ui.SuggestBox;
 
 /**
  * @author Steven Jardine
  */
-public class SuggestBoxView extends ViewImpl implements SuggestBoxPresenter.MyView {
+public class SuggestBoxView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   interface Binder extends UiBinder<Widget, SuggestBoxView> {
   }
@@ -75,8 +76,7 @@ public class SuggestBoxView extends ViewImpl implements SuggestBoxPresenter.MyVi
   @UiField(provided = true)
   protected SuggestBox country2;
 
-  @Inject
-  public SuggestBoxView(Binder uiBinder) {
+  public SuggestBoxView() {
     MultiWordSuggestOracle oracle = new MultiWordSuggestOracle();
     oracle.addAll(Arrays.asList(COUNTRIES));
     country = new SuggestBox(oracle);
@@ -85,6 +85,6 @@ public class SuggestBoxView extends ViewImpl implements SuggestBoxPresenter.MyVi
     oracle2.addAll(Arrays.asList(COUNTRIES));
     country2 = new SuggestBox(oracle2);
 
-    initWidget(uiBinder.createAndBindUi(this));
+    initWidget(BINDER.createAndBindUi(this));
   }
 }

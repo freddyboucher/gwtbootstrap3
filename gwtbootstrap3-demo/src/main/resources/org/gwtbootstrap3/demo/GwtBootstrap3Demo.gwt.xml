@@ -19,8 +19,7 @@
   -->
 <module rename-to="GwtBootstrap3Demo">
   <inherits name="com.google.gwt.uibinder.UiBinder"/>
-  <inherits name="com.google.gwt.inject.Inject"/>
-  <inherits name="com.arcbees.analytics.Analytics"/>
+  <inherits name="com.google.gwt.json.JSON"/>
 
   <!-- Validation and locale dependencies. -->
   <inherits name="com.google.gwt.i18n.I18N"/>
@@ -50,7 +49,6 @@
   <inherits name="org.gwtbootstrap3.extras.animate.Animate"/>
   <inherits name="org.gwtbootstrap3.extras.fullcalendar.FullCalendar"/>
   <inherits name="org.gwtbootstrap3.extras.gallery.Gallery"/>
-  <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
   <inherits name="org.gwtbootstrap3.extras.tagsinput.TagsInput"/>
 
   <inherits name='org.gwtbootstrap3.extras.cachemanifest.Offline'/>
@@ -63,9 +61,6 @@
 
   <!-- Specify the paths for translatable code -->
   <source path="client"/>
-
-  <!-- GWT Modules -->
-  <set-configuration-property name="gin.ginjector.modules" value="org.gwtbootstrap3.demo.client.gin.DemoModule"/>
 
   <inherits name="org.gwtbootstrap3.demo.client.Resources"/>
 

@@ -39,10 +39,9 @@ import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import elemental2.core.JsArray;
 import elemental2.dom.Image;
 import elemental2.dom.Node;
@@ -64,7 +63,8 @@ import org.gwtbootstrap3.extras.summernote.client.ui.base.ToolbarButton;
  * @author godi
  * @author Xiaodong Sun
  */
-public class SummernoteView extends ViewImpl implements SummernotePresenter.MyView {
+public class SummernoteView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
   Summernote customToolbar;
@@ -135,10 +135,9 @@ public class SummernoteView extends ViewImpl implements SummernotePresenter.MyVi
   interface Binder extends UiBinder<Widget, SummernoteView> {
   }
 
-  @Inject
-  SummernoteView(Binder uiBinder) {
+  public SummernoteView() {
 
-    initWidget(uiBinder.createAndBindUi(this));
+    initWidget(BINDER.createAndBindUi(this));
 
     // Hint for words
     hintWords.setHint("\\b(\\w{1,})$", new DefaultHintHandler() {

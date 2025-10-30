@@ -20,20 +20,21 @@ package org.gwtbootstrap3.demo.client.application.css;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Timer;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import org.gwtbootstrap3.client.ui.Button;
 
 /**
  * @author Joshua Godi
  */
-public class ButtonsView extends ViewImpl implements ButtonsPresenter.MyView {
+public class ButtonsView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   interface Binder extends UiBinder<Widget, ButtonsView> {
   }
@@ -41,9 +42,8 @@ public class ButtonsView extends ViewImpl implements ButtonsPresenter.MyView {
   @UiField
   Button button;
 
-  @Inject
-  ButtonsView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public ButtonsView() {
+    initWidget(BINDER.createAndBindUi(this));
   }
 
   @UiHandler("button")

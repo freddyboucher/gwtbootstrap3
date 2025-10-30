@@ -20,11 +20,11 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import java.util.ArrayList;
 import java.util.List;
 import org.gwtbootstrap3.extras.tagsinput.client.callback.ItemTextCallback;
@@ -38,7 +38,8 @@ import org.gwtbootstrap3.extras.typeahead.client.base.StringDataset;
 /**
  * @author Marko Nikolić <marko.nikolic@iten.rs>
  */
-public class TagsInputView extends ViewImpl implements TagsInputPresenter.MyView {
+public class TagsInputView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   interface Binder extends UiBinder<Widget, TagsInputView> {
   }
@@ -83,9 +84,8 @@ public class TagsInputView extends ViewImpl implements TagsInputPresenter.MyView
   @UiField
   TagsInput categoryTagsInput;
 
-  @Inject
-  public TagsInputView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public TagsInputView() {
+    initWidget(BINDER.createAndBindUi(this));
   }
 
   @Override

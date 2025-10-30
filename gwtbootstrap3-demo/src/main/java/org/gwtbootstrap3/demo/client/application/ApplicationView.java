@@ -20,26 +20,25 @@ package org.gwtbootstrap3.demo.client.application;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.user.client.ui.IsWidget;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.SimplePanel;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import org.gwtbootstrap3.client.ui.NavbarCollapse;
 
 /**
  * @author Joshua Godi
  */
-public class ApplicationView extends ViewImpl implements ApplicationPresenter.MyView {
+public class ApplicationView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
   SimplePanel contentContainer;
   @UiField
   NavbarCollapse navbarCollapse;
 
-  @Override
   public NavbarCollapse getNavbarCollapse() {
     return navbarCollapse;
   }
@@ -47,17 +46,11 @@ public class ApplicationView extends ViewImpl implements ApplicationPresenter.My
   interface Binder extends UiBinder<Widget, ApplicationView> {
   }
 
-  @Inject
-  ApplicationView(Binder binder) {
-    initWidget(binder.createAndBindUi(this));
+  public ApplicationView() {
+    initWidget(BINDER.createAndBindUi(this));
   }
 
-  @Override
-  public void setInSlot(Object slot, IsWidget content) {
-    if (slot == ApplicationPresenter.TYPE_SetMainContent) {
-      contentContainer.setWidget(content);
-    } else {
-      super.setInSlot(slot, content);
-    }
+  public void setView(Widget slot) {
+    contentContainer.setWidget(slot);
   }
 }

@@ -20,16 +20,16 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import elemental2.core.JsArray;
 import java.util.Arrays;
 import java.util.List;
@@ -49,7 +49,8 @@ import org.gwtbootstrap3.extras.select.client.ui.event.ShownEvent;
 /**
  * @author godi
  */
-public class BootstrapSelectView extends ViewImpl implements BootstrapSelectPresenter.MyView {
+public class BootstrapSelectView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
   MultipleSelect maxOptionsSelect;
@@ -77,9 +78,8 @@ public class BootstrapSelectView extends ViewImpl implements BootstrapSelectPres
   interface Binder extends UiBinder<Widget, BootstrapSelectView> {
   }
 
-  @Inject
-  BootstrapSelectView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public BootstrapSelectView() {
+    initWidget(BINDER.createAndBindUi(this));
     maxOptionsSelect.setMaxOptionsTextHandler(
         (maxSelectOptions, maxGroupOptions) -> JsArray.of("Only " + maxSelectOptions + " options are allowed",
             "No more than " + maxGroupOptions + " options in group"));

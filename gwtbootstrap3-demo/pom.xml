@@ -15,12 +15,9 @@
 
   <properties>
     <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
-    <gwtp.version>1.6</gwtp.version>
-    <gin.version>2.1.2</gin.version>
     <validation.version>1.0.0.GA</validation.version>
     <hibernate-validator.version>4.1.0.Final</hibernate-validator.version>
     <slf4j.version>1.7.12</slf4j.version>
-    <universal-analytics.version>2.1</universal-analytics.version>
   </properties>
 
   <dependencies>
@@ -48,29 +45,6 @@
       <scope>provided</scope>
     </dependency>
 
-    <dependency>
-      <groupId>com.google.gwt.inject</groupId>
-      <artifactId>gin</artifactId>
-      <version>${gin.version}</version>
-    </dependency>
-
-    <dependency>
-      <groupId>com.gwtplatform</groupId>
-      <artifactId>gwtp-mvp-client</artifactId>
-      <version>${gwtp.version}</version>
-      <scope>provided</scope>
-      <exclusions>
-        <exclusion>
-          <groupId>com.google.gwt</groupId>
-          <artifactId>gwt-user</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>com.google.gwt</groupId>
-          <artifactId>gwt-dev</artifactId>
-        </exclusion>
-      </exclusions>
-    </dependency>
-
     <!-- JSR-303 Bean Validation -->
     <dependency>
       <groupId>javax.validation</groupId>
@@ -93,22 +67,6 @@
       <artifactId>hibernate-validator</artifactId>
       <version>${hibernate-validator.version}</version>
       <classifier>sources</classifier>
-    </dependency>
-
-    <dependency>
-      <groupId>com.arcbees.analytics</groupId>
-      <artifactId>universal-analytics</artifactId>
-      <version>${universal-analytics.version}</version>
-      <exclusions>
-        <exclusion>
-          <groupId>com.google.gwt</groupId>
-          <artifactId>gwt-user</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>com.google.gwt</groupId>
-          <artifactId>gwt-dev</artifactId>
-        </exclusion>
-      </exclusions>
     </dependency>
 
     <dependency>

@@ -20,15 +20,15 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ChangeEvent;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import org.gwtbootstrap3.client.ui.ListBox;
 import org.gwtbootstrap3.client.ui.constants.ButtonType;
 import org.gwtbootstrap3.extras.bootbox.client.Bootbox;
@@ -42,7 +42,8 @@ import org.gwtbootstrap3.extras.bootbox.client.options.PromptOptions;
 /**
  * @author lyhcode
  */
-public class BootboxJSView extends ViewImpl implements BootboxJSPresenter.MyView {
+public class BootboxJSView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
   ListBox localeBox;
@@ -121,10 +122,9 @@ public class BootboxJSView extends ViewImpl implements BootboxJSPresenter.MyView
   interface Binder extends UiBinder<Widget, BootboxJSView> {
   }
 
-  @Inject
-  BootboxJSView(Binder uiBinder) {
+  public BootboxJSView() {
 
-    initWidget(uiBinder.createAndBindUi(this));
+    initWidget(BINDER.createAndBindUi(this));
 
     // Populate locales
     for (BootboxLocale locale : BootboxLocale.values()) {

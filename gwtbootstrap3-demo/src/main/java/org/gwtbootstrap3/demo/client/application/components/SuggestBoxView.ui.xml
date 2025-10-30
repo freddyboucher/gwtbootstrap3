@@ -70,12 +70,12 @@
           <d:PrettyPre addStyleNames="lang-java"><![CDATA[
 @UiField(provided = true)\n
 protected SuggestBox country;\n\n
-@Inject\n
+\n
 public SuggestBoxView(final Binder uiBinder) {\n\n
 \s\sMultiWordSuggestOracle oracle = new MultiWordSuggestOracle();\n
 \s\soracle.addAll(Arrays.asList(COUNTRIES));\n
 \s\scountry = new SuggestBox(oracle);\n\n
-\s\sinitWidget(uiBinder.createAndBindUi(this));\n\n
+\s\sinitWidget(BINDER.createAndBindUi(this));\n\n
 }
                  ]]></d:PrettyPre>
           <b:Heading size="H5" text="CSS Styling:"/>

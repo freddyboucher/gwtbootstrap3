@@ -63,7 +63,8 @@
 
       <b:BlockQuote>
         <b.html:Strong>Original Library Link:</b.html:Strong>
-        <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="https://github.com/smalot/bootstrap-datetimepicker/releases/tag/2.4.4">
+        <b:Anchor target="_blank" addStyleNames="{style.spacing}"
+            href="https://github.com/smalot/bootstrap-datetimepicker/releases/tag/2.4.4">
           Bootstrap DateTimePicker
         </b:Anchor>
         <b.html:Br/>

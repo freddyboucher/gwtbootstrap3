@@ -20,13 +20,13 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.constants.IconType;
 import org.gwtbootstrap3.extras.animate.client.ui.constants.Animation;
@@ -38,7 +38,8 @@ import org.gwtbootstrap3.extras.notify.client.ui.NotifySettings;
 /**
  * @author Xiaodong SUN
  */
-public class NotifyView extends ViewImpl implements NotifyPresenter.MyView {
+public class NotifyView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
   Button basicNotify;
@@ -111,8 +112,7 @@ public class NotifyView extends ViewImpl implements NotifyPresenter.MyView {
   interface Binder extends UiBinder<Widget, NotifyView> {
   }
 
-  @Inject
-  NotifyView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public NotifyView() {
+    initWidget(BINDER.createAndBindUi(this));
   }
 }

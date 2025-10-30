@@ -20,12 +20,12 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.resources.client.TextResource;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import elemental2.dom.DomGlobal;
 import java.util.function.Function;
 import org.gwtbootstrap3.demo.client.GwtBootstrap3DemoClientBundle;
@@ -37,7 +37,8 @@ import org.gwtbootstrap3.extras.fullcalendar.client.ui.Option;
 /**
  * @author Jeff Isenhart
  */
-public class FullCalendarView extends ViewImpl implements FullCalendarPresenter.MyView {
+public class FullCalendarView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField(provided = true)
   FullCalendar basicCalendar;
@@ -57,8 +58,7 @@ public class FullCalendarView extends ViewImpl implements FullCalendarPresenter.
   interface Binder extends UiBinder<Widget, FullCalendarView> {
   }
 
-  @Inject
-  FullCalendarView(Binder uiBinder) {
+  public FullCalendarView() {
     {
       Option option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarSelectable));
       basicCalendar = new FullCalendar(option);
@@ -96,7 +96,7 @@ public class FullCalendarView extends ViewImpl implements FullCalendarPresenter.
       multimonthViewCalendar = new FullCalendar(option);
     }
 
-    initWidget(uiBinder.createAndBindUi(this));
+    initWidget(BINDER.createAndBindUi(this));
     basicJs.setText(readText(GwtBootstrap3DemoClientBundle::calendarSelectable));
     backgroundEventsJs.setText(readText(GwtBootstrap3DemoClientBundle::calendarBackgroundEvents));
     multimonthViewJs.setText(readText(GwtBootstrap3DemoClientBundle::calendarMultimonthView));

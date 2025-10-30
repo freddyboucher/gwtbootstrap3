@@ -23,15 +23,15 @@ package org.gwtbootstrap3.demo.client.application.css.validation;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.DivElement;
 import com.google.gwt.editor.client.Editor;
+import com.google.gwt.editor.client.Editor.Ignore;
 import com.google.gwt.editor.client.EditorError;
 import com.google.gwt.editor.client.SimpleBeanEditorDriver;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -48,7 +48,8 @@ import org.gwtbootstrap3.extras.toggleswitch.client.ui.ToggleSwitch;
 /**
  * @author Steven Jardine
  */
-public class FormsWithValidationView extends ViewImpl implements FormsWithValidationPresenter.MyView {
+public class FormsWithValidationView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   interface Binder extends UiBinder<Widget, FormsWithValidationView> {
   }
@@ -86,9 +87,9 @@ public class FormsWithValidationView extends ViewImpl implements FormsWithValida
   @UiField
   protected TextBox yesNoTextBox;
 
-  @Inject
-  FormsWithValidationView(Binder uiBinder, CredentialsEditor editor) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public FormsWithValidationView() {
+    initWidget(BINDER.createAndBindUi(this));
+    CredentialsEditor editor = new CredentialsEditor();
     body.add(editor);
     DRIVER.initialize(editor);
     form.setSubmitOnEnter(true);

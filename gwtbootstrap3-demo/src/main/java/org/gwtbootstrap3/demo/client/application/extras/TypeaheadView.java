@@ -20,11 +20,11 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import elemental2.core.JsArray;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +37,8 @@ import org.gwtbootstrap3.extras.typeahead.client.ui.Typeahead;
 /**
  * @author Florian Kremser <florian.kremser@sage.com>
  */
-public class TypeaheadView extends ViewImpl implements TypeaheadPresenter.MyView {
+public class TypeaheadView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   interface Binder extends UiBinder<Widget, TypeaheadView> {
   }
@@ -72,8 +73,7 @@ public class TypeaheadView extends ViewImpl implements TypeaheadPresenter.MyView
   private final List<Person> persons = new ArrayList<>();
   private final String placeholder = "Enter a name";
 
-  @Inject
-  TypeaheadView(Binder uiBinder) {
+  public TypeaheadView() {
     persons.add(new Person("Bill Happernan", 50));
     persons.add(new Person("Bob Wondersteen", 38));
     persons.add(new Person("Bobak Longfield", 24));
@@ -95,7 +95,7 @@ public class TypeaheadView extends ViewImpl implements TypeaheadPresenter.MyView
     createHighlightTypeahead();
     createTemplateTypeahead();
 
-    initWidget(uiBinder.createAndBindUi(this));
+    initWidget(BINDER.createAndBindUi(this));
   }
 
   private void createStaticTypeahead() {

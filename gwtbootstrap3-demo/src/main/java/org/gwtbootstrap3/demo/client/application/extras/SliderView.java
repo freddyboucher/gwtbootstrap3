@@ -20,16 +20,16 @@ package org.gwtbootstrap3.demo.client.application.extras;
  * #L%
  */
 
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
+import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
-import com.gwtplatform.mvp.client.ViewImpl;
 import elemental2.core.JsNumber;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
 import org.gwtbootstrap3.extras.slider.client.ui.Range;
@@ -44,7 +44,8 @@ import org.gwtbootstrap3.extras.slider.client.ui.base.event.SlideStopEvent;
 /**
  * @author Xiaodong SUN
  */
-public class SliderView extends ViewImpl implements SliderPresenter.MyView {
+public class SliderView extends Composite {
+  private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
   Slider basicExample;
@@ -66,9 +67,8 @@ public class SliderView extends ViewImpl implements SliderPresenter.MyView {
   interface Binder extends UiBinder<Widget, SliderView> {
   }
 
-  @Inject
-  SliderView(Binder uiBinder) {
-    initWidget(uiBinder.createAndBindUi(this));
+  public SliderView() {
+    initWidget(BINDER.createAndBindUi(this));
 
     formatterExample.setFormatter(any -> {
       if (any instanceof JsNumber) {
