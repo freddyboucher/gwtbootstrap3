@@ -81,9 +81,6 @@
           <b:Heading size="H3" text="Striped"/>
         </b:PanelHeader>
         <b:PanelBody>
-          <b.html:Paragraph>
-            ** Not available in IE8.
-          </b.html:Paragraph>
           <b:Progress type="STRIPED">
             <b:ProgressBar type="SUCCESS" percent="40"/>
           </b:Progress>

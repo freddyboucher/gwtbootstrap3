@@ -61,10 +61,6 @@
       </b:BlockQuote>
 
       <b:BlockQuote addStyleNames="{style.danger}">
-        <b.html:Strong>This extra only support modern browsers. Basically, any browser below IE9 is not compatible.</b.html:Strong>
-      </b:BlockQuote>
-
-      <b:BlockQuote addStyleNames="{style.danger}">
         <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
         <b.html:Paragraph>
           To use Slider, you must first add the extras module to your project. In Maven:
