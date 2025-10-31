@@ -23,12 +23,14 @@ package org.gwtbootstrap3.client;
 import com.google.gwt.core.client.Callback;
 import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.event.shared.HandlerManager;
-import com.google.gwt.event.shared.HandlerRegistration;
 import elemental2.dom.DomGlobal;
 import elemental2.dom.Element;
+import java.util.Collections;
 import java.util.LinkedList;
+import java.util.List;
 import org.gwtbootstrap3.client.shared.event.ReadyEvent;
 import org.gwtbootstrap3.client.shared.event.ReadyHandler;
 import org.gwtbootstrap3.client.shared.js.JQuery;
@@ -41,7 +43,7 @@ import org.gwtbootstrap3.client.shared.js.JQuery;
  */
 public class GwtBootstrap3EntryPoint implements EntryPoint {
 
-  private static final LinkedList<Script> URLS = new LinkedList<>();
+  private static List<Script> URLS = new LinkedList<>();
   private static HandlerManager handlerManager;
 
   public GwtBootstrap3EntryPoint() {
@@ -60,20 +62,24 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
       addScript("bootstrap-3.4.1.min.cache.js", true);
     }
 
-    if (URLS.isEmpty()) {
-      handlerManager.fireEvent(new ReadyEvent());
-    } else {
-      loadEntry();
-    }
+    // ensure URLS is populated by extras modules before loading scripts
+    Scheduler.get().scheduleDeferred(() -> {
+      // URLS must be populated in onModuleLoad(), otherwise it should throw Exception
+      URLS = Collections.unmodifiableList(URLS);
+      if (URLS.isEmpty()) {
+        handlerManager.fireEvent(new ReadyEvent());
+      } else {
+        loadScripts();
+      }
+    });
   }
 
-  private void loadEntry() {
+  private void loadScripts() {
     URLS.stream().filter(_script -> !_script.handled).findFirst().ifPresent(script -> {
       script.handled = true;
-      String filename = GWT.getModuleBaseURL() + "js/" + script.script;
-      Element existingLink = DomGlobal.document.head.querySelector("script[src$='" + filename + "']");
+      Element existingLink = DomGlobal.document.head.querySelector("script[src$='" + script.script + "']");
       if (existingLink == null) {
-        ScriptInjector.fromUrl(filename).setWindow(ScriptInjector.TOP_WINDOW).setRemoveTag(false)
+        ScriptInjector.fromUrl(GWT.getModuleBaseURL() + "js/" + script.script).setWindow(ScriptInjector.TOP_WINDOW).setRemoveTag(false)
             .setCallback(new Callback<Void, Exception>() {
               @Override
               public void onFailure(Exception reason) {
@@ -84,7 +90,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
               public void onSuccess(Void result) {
                 script.loaded = true;
                 if (!script.async) {
-                  loadEntry();
+                  loadScripts();
                 }
                 if (URLS.stream().allMatch(_script -> _script.loaded)) {
                   handlerManager.fireEvent(new ReadyEvent());
@@ -95,7 +101,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
         script.loaded = true;
       }
       if (existingLink != null || script.async) {
-        loadEntry();
+        loadScripts();
       }
     });
   }
@@ -116,11 +122,13 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
     }
   }
 
-  public static HandlerRegistration addReadyHandler(ReadyHandler handler, boolean runIfReady) {
-    HandlerRegistration handlerRegistration = handlerManager.addHandler(ReadyEvent.getType(), handler);
-    if (runIfReady && URLS.stream().allMatch(_script -> _script.loaded)) {
-      handlerManager.fireEvent(new ReadyEvent());
-    }
-    return handlerRegistration;
+  public static void addReadyHandler(ReadyHandler handler, boolean runIfReady) {
+    // since we ensure URLS is processed in a ScheduledCommand, we also have to use a ScheduledCommand here
+    Scheduler.get().scheduleDeferred(() -> {
+      handlerManager.addHandler(ReadyEvent.getType(), handler);
+      if (runIfReady && URLS.stream().allMatch(_script -> _script.loaded)) {
+        handlerManager.fireEvent(new ReadyEvent());
+      }
+    });
   }
 }
