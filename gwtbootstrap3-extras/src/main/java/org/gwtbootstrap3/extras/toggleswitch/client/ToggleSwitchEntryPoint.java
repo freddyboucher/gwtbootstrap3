@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.toggleswitch.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author Grant Slender
@@ -30,6 +30,6 @@ public class ToggleSwitchEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    ScriptInjector.fromString(ToggleSwitchClientBundle.INSTANCE.toggleswitch().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    GwtBootstrap3EntryPoint.addScript("bootstrap-switch-3.3.4.min.cache.js", true);
   }
 }

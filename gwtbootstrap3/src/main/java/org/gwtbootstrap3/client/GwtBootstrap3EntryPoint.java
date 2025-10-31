@@ -20,8 +20,17 @@ package org.gwtbootstrap3.client;
  * #L%
  */
 
+import com.google.gwt.core.client.Callback;
 import com.google.gwt.core.client.EntryPoint;
+import com.google.gwt.core.client.GWT;
 import com.google.gwt.core.client.ScriptInjector;
+import com.google.gwt.event.shared.HandlerManager;
+import com.google.gwt.event.shared.HandlerRegistration;
+import elemental2.dom.DomGlobal;
+import elemental2.dom.Element;
+import java.util.LinkedList;
+import org.gwtbootstrap3.client.shared.event.ReadyEvent;
+import org.gwtbootstrap3.client.shared.event.ReadyHandler;
 import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
@@ -32,16 +41,86 @@ import org.gwtbootstrap3.client.shared.js.JQuery;
  */
 public class GwtBootstrap3EntryPoint implements EntryPoint {
 
+  private static final LinkedList<Script> URLS = new LinkedList<>();
+  private static HandlerManager handlerManager;
+
+  public GwtBootstrap3EntryPoint() {
+    handlerManager = new HandlerManager(this);
+  }
+
   /**
    * {@inheritDoc}
    */
   @Override
   public void onModuleLoad() {
     if (JQuery.jQuery == null) {
-      ScriptInjector.fromString(GwtBootstrap3ClientBundle.INSTANCE.jQuery().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+      addScript("jquery-3.7.1.min.cache.js", false);
     }
-    if (JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("emulateTransitionEnd") == null) {
-      ScriptInjector.fromString(GwtBootstrap3ClientBundle.INSTANCE.bootstrap().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("emulateTransitionEnd") == null) {
+      addScript("bootstrap-3.4.1.min.cache.js", true);
     }
+
+    if (URLS.isEmpty()) {
+      handlerManager.fireEvent(new ReadyEvent());
+    } else {
+      loadEntry();
+    }
+  }
+
+  private void loadEntry() {
+    URLS.stream().filter(_script -> !_script.handled).findFirst().ifPresent(script -> {
+      script.handled = true;
+      String filename = GWT.getModuleBaseURL() + "js/" + script.script;
+      Element existingLink = DomGlobal.document.head.querySelector("script[src$='" + filename + "']");
+      if (existingLink == null) {
+        ScriptInjector.fromUrl(filename).setWindow(ScriptInjector.TOP_WINDOW).setRemoveTag(false)
+            .setCallback(new Callback<Void, Exception>() {
+              @Override
+              public void onFailure(Exception reason) {
+                throw new RuntimeException(reason);
+              }
+
+              @Override
+              public void onSuccess(Void result) {
+                script.loaded = true;
+                if (!script.async) {
+                  loadEntry();
+                }
+                if (URLS.stream().allMatch(_script -> _script.loaded)) {
+                  handlerManager.fireEvent(new ReadyEvent());
+                }
+              }
+            }).inject();
+      } else {
+        script.loaded = true;
+      }
+      if (existingLink != null || script.async) {
+        loadEntry();
+      }
+    });
+  }
+
+  public static void addScript(String script, boolean async) {
+    URLS.add(new Script(script, async));
+  }
+
+  private static class Script {
+    public final String script;
+    public final boolean async;
+    public boolean handled;
+    public boolean loaded;
+
+    public Script(String script, boolean async) {
+      this.script = script;
+      this.async = async;
+    }
+  }
+
+  public static HandlerRegistration addReadyHandler(ReadyHandler handler, boolean runIfReady) {
+    HandlerRegistration handlerRegistration = handlerManager.addHandler(ReadyEvent.getType(), handler);
+    if (runIfReady && URLS.stream().allMatch(_script -> _script.loaded)) {
+      handlerManager.fireEvent(new ReadyEvent());
+    }
+    return handlerRegistration;
   }
 }

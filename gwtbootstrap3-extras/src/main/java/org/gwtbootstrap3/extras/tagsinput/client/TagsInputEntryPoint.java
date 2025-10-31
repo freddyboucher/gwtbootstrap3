@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.tagsinput.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author Marko Nikolić <marko.nikolic@iten.rs>
@@ -30,6 +30,6 @@ public class TagsInputEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    ScriptInjector.fromString(TagsInputClientBundle.INSTANCE.tagsinput().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    GwtBootstrap3EntryPoint.addScript("bootstrap-tagsinput-0.8.0.min.cache.js", true);
   }
 }

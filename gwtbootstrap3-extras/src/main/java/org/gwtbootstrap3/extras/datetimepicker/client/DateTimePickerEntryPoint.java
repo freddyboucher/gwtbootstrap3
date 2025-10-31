@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.datetimepicker.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author Sven Jacobs
@@ -30,6 +30,6 @@ public class DateTimePickerEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    ScriptInjector.fromString(DateTimePickerClientBundle.INSTANCE.dateTimePicker().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    GwtBootstrap3EntryPoint.addScript("bootstrap-datetimepicker-" + DateTimePickerClientBundle.VERSION + ".min.cache.js", true);
   }
 }

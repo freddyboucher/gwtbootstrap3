@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.typeahead.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author Florian Kremser <florian.kremser@sage.com>
@@ -30,6 +30,6 @@ public class TypeaheadEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    ScriptInjector.fromString(TypeaheadClientBundle.INSTANCE.typeahead().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    GwtBootstrap3EntryPoint.addScript("typeahead.jquery-0.10.5.min.cache.js", true);
   }
 }

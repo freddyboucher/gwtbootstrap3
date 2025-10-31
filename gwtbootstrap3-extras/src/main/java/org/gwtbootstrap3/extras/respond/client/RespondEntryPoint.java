@@ -21,8 +21,8 @@ package org.gwtbootstrap3.extras.respond.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.user.client.Window;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author Joshua Godi
@@ -34,8 +34,8 @@ public class RespondEntryPoint implements EntryPoint {
   @Override
   public void onModuleLoad() {
     if (Window.Navigator.getUserAgent().contains(MSIE) && Window.Navigator.getUserAgent().contains(EIGHT)) {
-      ScriptInjector.fromString(RespondClientBundle.INSTANCE.respond().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
-      ScriptInjector.fromString(RespondClientBundle.INSTANCE.html5Shiv().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+      GwtBootstrap3EntryPoint.addScript("respond-1.4.2.min.cache.js", true);
+      GwtBootstrap3EntryPoint.addScript("html5shiv-3.7.0.min.cache.js", true);
     }
   }
 }

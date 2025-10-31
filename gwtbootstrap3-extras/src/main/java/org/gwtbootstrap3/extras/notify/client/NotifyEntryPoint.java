@@ -21,15 +21,15 @@ package org.gwtbootstrap3.extras.notify.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 import org.gwtbootstrap3.client.shared.js.JQuery;
 
 public class NotifyEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    if (JQuery.jQuery.asPropertyMap().get("notify") == null) {
-      ScriptInjector.fromString(NotifyClientBundle.INSTANCE.notifyJS().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().get("notify") == null) {
+      GwtBootstrap3EntryPoint.addScript("bootstrap-notify-3.1.3.min.cache.js", true);
     }
   }
 }

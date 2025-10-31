@@ -31,9 +31,6 @@ public interface GwtBootstrap3DemoClientBundle extends ClientBundle {
 
   GwtBootstrap3DemoClientBundle INSTANCE = GWT.create(GwtBootstrap3DemoClientBundle.class);
 
-  @Source("resource/js/prettify.js")
-  TextResource prettify();
-
   @Source("resource/js/calendarSelectable.js")
   TextResource calendarSelectable();
 

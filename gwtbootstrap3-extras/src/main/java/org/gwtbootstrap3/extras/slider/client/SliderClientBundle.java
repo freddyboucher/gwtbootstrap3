@@ -27,7 +27,7 @@ import com.google.gwt.resources.client.TextResource;
 /**
  * @author Xiaodong SUN
  */
-interface SliderClientBundle extends ClientBundle {
+public interface SliderClientBundle extends ClientBundle {
 
   SliderClientBundle INSTANCE = GWT.create(SliderClientBundle.class);
 

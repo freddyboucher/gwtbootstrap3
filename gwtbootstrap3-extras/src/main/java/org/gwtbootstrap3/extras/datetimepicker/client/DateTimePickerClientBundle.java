@@ -34,9 +34,6 @@ public interface DateTimePickerClientBundle extends ClientBundle {
   String VERSION = "2.4.4";
   String I18N_DIR = "resource/js/locales-" + VERSION + "/";
 
-  @Source("resource/js/bootstrap-datetimepicker-" + VERSION + ".min.cache.js")
-  TextResource dateTimePicker();
-
   @Source(I18N_DIR + "bootstrap-datetimepicker.ar.js")
   TextResource ar();
 

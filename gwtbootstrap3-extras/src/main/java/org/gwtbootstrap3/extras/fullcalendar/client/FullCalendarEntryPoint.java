@@ -21,18 +21,17 @@ package org.gwtbootstrap3.extras.fullcalendar.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
 import elemental2.dom.DomGlobal;
 import jsinterop.base.Js;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 public class FullCalendarEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
     if (Js.asPropertyMap(DomGlobal.window).get("FullCalendar") == null) {
-      ScriptInjector.fromString(FullCalendarClientBundle.INSTANCE.getFullCalendarJS().getText()).setWindow(ScriptInjector.TOP_WINDOW)
-          .inject();
-      ScriptInjector.fromString(FullCalendarClientBundle.INSTANCE.localesAllJS().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+      GwtBootstrap3EntryPoint.addScript("fullcalendar-6.1.19.min.cache.js", false);
+      GwtBootstrap3EntryPoint.addScript("locales-all-6.1.19.global.min.cache.js", true);
     }
   }
 }

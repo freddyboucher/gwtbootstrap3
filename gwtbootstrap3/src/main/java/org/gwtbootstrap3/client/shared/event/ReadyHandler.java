@@ -1,10 +1,10 @@
-package org.gwtbootstrap3.extras.toggleswitch.client;
+package org.gwtbootstrap3.client.shared.event;
 
 /*
  * #%L
  * GwtBootstrap3
  * %%
- * Copyright (C) 2013 - 2014 GwtBootstrap3
+ * Copyright (C) 2013 GwtBootstrap3
  * %%
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,17 +20,11 @@ package org.gwtbootstrap3.extras.toggleswitch.client;
  * #L%
  */
 
-import com.google.gwt.core.client.GWT;
-import com.google.gwt.resources.client.ClientBundle;
-import com.google.gwt.resources.client.TextResource;
+import com.google.gwt.event.shared.EventHandler;
 
 /**
- * @author Grant Slender
+ * @author Sven Jacobs
  */
-interface ToggleSwitchClientBundle extends ClientBundle {
-
-  ToggleSwitchClientBundle INSTANCE = GWT.create(ToggleSwitchClientBundle.class);
-
-  @Source("resource/js/bootstrap-switch-3.3.4.min.cache.js")
-  TextResource toggleswitch();
+public interface ReadyHandler extends EventHandler {
+  void onReady(ReadyEvent evt);
 }

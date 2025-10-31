@@ -34,9 +34,6 @@ public interface SelectClientBundle extends ClientBundle {
   String VERSION = "1.13.18";
   String I18N_DIR = "resource/js/i18n.cache." + VERSION + "/";
 
-  @Source("resource/js/bootstrap-select-" + VERSION + ".min.cache.js")
-  TextResource select();
-
   @Source(I18N_DIR + "defaults-am_ET.min.js")
   TextResource am();
 

@@ -3,25 +3,18 @@ package org.gwtbootstrap3.extras.select.client.ui;
 import static org.gwtbootstrap3.client.shared.js.JQuery.$;
 
 import com.google.gwt.core.client.Scheduler;
-import com.google.gwt.junit.client.GWTTestCase;
+import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.user.client.ui.RootPanel;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
-import org.gwtbootstrap3.extras.select.client.SelectEntryPoint;
+import org.gwtbootstrap3.extras.CommonGWTTestCase;
+import org.gwtbootstrap3.extras.select.client.SelectTestClientBundle;
 
-public class SelectTest extends GWTTestCase {
-
-  @Override
-  public String getModuleName() {
-    return "org.gwtbootstrap3.extras.select.Select";
-  }
+public class SelectTest extends CommonGWTTestCase {
 
   @Override
   protected void gwtSetUp() throws Exception {
     super.gwtSetUp();
-    RootPanel.get().clear();
-    new GwtBootstrap3EntryPoint().onModuleLoad();
-    new SelectEntryPoint().onModuleLoad();
+    ScriptInjector.fromString(SelectTestClientBundle.INSTANCE.select().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
   }
 
   public void testSelect() {

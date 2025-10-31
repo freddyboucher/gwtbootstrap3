@@ -22,15 +22,18 @@ package org.gwtbootstrap3.demo.client;
 
 import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.user.client.Window;
 import com.google.web.bindery.event.shared.UmbrellaException;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.demo.client.application.ApplicationModule;
 
 /**
  * @author Sven Jacobs
  */
 public class GwtBootstrap3DemoEntryPoint implements EntryPoint {
+
+  public static final JQuery INSTANCE = JQuery.jQuery;
 
   @Override
   public void onModuleLoad() {
@@ -41,8 +44,8 @@ public class GwtBootstrap3DemoEntryPoint implements EntryPoint {
       GWT.log(e.getMessage(), e);
       Window.alert(e.getMessage());
     });
-    ScriptInjector.fromString(GwtBootstrap3DemoClientBundle.INSTANCE.prettify().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    GwtBootstrap3EntryPoint.addScript("prettify.js", true);
 
-    new ApplicationModule().setupRootPanel();
+    GwtBootstrap3EntryPoint.addReadyHandler(event -> new ApplicationModule().setupRootPanel(), true);
   }
 }

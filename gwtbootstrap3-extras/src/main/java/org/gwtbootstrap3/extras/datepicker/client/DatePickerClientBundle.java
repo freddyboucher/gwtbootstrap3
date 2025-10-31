@@ -34,9 +34,6 @@ public interface DatePickerClientBundle extends ClientBundle {
   String VERSION = "1.10.0";
   String LOCALES_DIR = "resource/js/locales.cache." + VERSION + "/";
 
-  @Source("resource/js/bootstrap-datepicker-" + VERSION + ".min.cache.js")
-  TextResource datePicker();
-
   @Source(LOCALES_DIR + "bootstrap-datepicker.ar.min.js")
   TextResource ar();
 

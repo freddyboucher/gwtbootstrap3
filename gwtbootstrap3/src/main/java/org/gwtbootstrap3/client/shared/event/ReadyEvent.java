@@ -1,10 +1,10 @@
-package org.gwtbootstrap3.extras.fullcalendar.client;
+package org.gwtbootstrap3.client.shared.event;
 
 /*
  * #%L
  * GwtBootstrap3
  * %%
- * Copyright (C) 2013 - 2015 GwtBootstrap3
+ * Copyright (C) 2013 GwtBootstrap3
  * %%
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,17 +20,23 @@ package org.gwtbootstrap3.extras.fullcalendar.client;
  * #L%
  */
 
-import com.google.gwt.core.client.GWT;
-import com.google.gwt.resources.client.ClientBundle;
-import com.google.gwt.resources.client.TextResource;
+import com.google.gwt.event.shared.GwtEvent;
 
-public interface FullCalendarClientBundle extends ClientBundle {
+public class ReadyEvent extends GwtEvent<ReadyHandler> {
 
-  FullCalendarClientBundle INSTANCE = GWT.create(FullCalendarClientBundle.class);
+  private static final Type<ReadyHandler> TYPE = new Type<>();
 
-  @Source("resource/js/fullcalendar-6.1.19.min.cache.js")
-  TextResource getFullCalendarJS();
+  public static Type<ReadyHandler> getType() {
+    return TYPE;
+  }
 
-  @Source("resource/js/locales-all-6.1.19.global.min.cache.js")
-  TextResource localesAllJS();
+  @Override
+  public Type<ReadyHandler> getAssociatedType() {
+    return TYPE;
+  }
+
+  @Override
+  protected void dispatch(ReadyHandler handler) {
+    handler.onReady(this);
+  }
 }

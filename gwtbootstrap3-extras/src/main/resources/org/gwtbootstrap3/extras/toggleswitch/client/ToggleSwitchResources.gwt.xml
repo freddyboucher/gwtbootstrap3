@@ -18,9 +18,6 @@
   #L%
   -->
 <module>
-  <public path="resource">
-    <include name="css/bootstrap-switch-3.3.4.min.cache.css"/>
-  </public>
-
+  <public path="resource"/>
   <stylesheet src="css/bootstrap-switch-3.3.4.min.cache.css"/>
 </module>

@@ -21,7 +21,7 @@ package org.gwtbootstrap3.extras.bootbox.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author Sven Jacobs
@@ -30,6 +30,6 @@ public class BootboxEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    ScriptInjector.fromString(BootboxClientBundle.INSTANCE.bootbox().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
+    GwtBootstrap3EntryPoint.addScript("bootbox-6.0.4.min.cache.js", true);
   }
 }

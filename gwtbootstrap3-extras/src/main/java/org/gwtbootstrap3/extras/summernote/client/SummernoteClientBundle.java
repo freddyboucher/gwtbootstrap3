@@ -33,9 +33,6 @@ public interface SummernoteClientBundle extends ClientBundle {
   String VERSION = "0.9.1";
   String LOCALE_DIR = "resource/js/locales.cache." + VERSION + "/";
 
-  @Source("resource/js/summernote-" + VERSION + ".min.cache.js")
-  TextResource summernote();
-
   @Source(LOCALE_DIR + "summernote-ar-AR.js")
   TextResource ar_AR();
 

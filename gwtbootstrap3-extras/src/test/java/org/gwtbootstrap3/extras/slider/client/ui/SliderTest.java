@@ -1,25 +1,18 @@
 package org.gwtbootstrap3.extras.slider.client.ui;
 
-import com.google.gwt.junit.client.GWTTestCase;
+import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.user.client.ui.RootPanel;
 import java.util.Arrays;
 import java.util.List;
-import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
-import org.gwtbootstrap3.extras.slider.client.SliderEntryPoint;
+import org.gwtbootstrap3.extras.CommonGWTTestCase;
+import org.gwtbootstrap3.extras.slider.client.SliderClientBundle;
 
-public class SliderTest extends GWTTestCase {
-
-  @Override
-  public String getModuleName() {
-    return "org.gwtbootstrap3.extras.slider.Slider";
-  }
+public class SliderTest extends CommonGWTTestCase {
 
   @Override
   protected void gwtSetUp() throws Exception {
     super.gwtSetUp();
-    RootPanel.get().clear();
-    new GwtBootstrap3EntryPoint().onModuleLoad();
-    new SliderEntryPoint().onModuleLoad();
+    ScriptInjector.fromString(SliderClientBundle.INSTANCE.slider().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
   }
 
   public void testSliderNotAttached() {

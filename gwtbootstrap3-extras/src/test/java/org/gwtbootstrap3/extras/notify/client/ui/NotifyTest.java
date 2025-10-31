@@ -1,23 +1,15 @@
 package org.gwtbootstrap3.extras.notify.client.ui;
 
-import com.google.gwt.junit.client.GWTTestCase;
-import com.google.gwt.user.client.ui.RootPanel;
-import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
-import org.gwtbootstrap3.extras.notify.client.NotifyEntryPoint;
+import com.google.gwt.core.client.ScriptInjector;
+import org.gwtbootstrap3.extras.CommonGWTTestCase;
+import org.gwtbootstrap3.extras.notify.client.NotifyClientBundle;
 
-public class NotifyTest extends GWTTestCase {
-
-  @Override
-  public String getModuleName() {
-    return "org.gwtbootstrap3.extras.notify.Notify";
-  }
+public class NotifyTest extends CommonGWTTestCase {
 
   @Override
   protected void gwtSetUp() throws Exception {
     super.gwtSetUp();
-    RootPanel.get().clear();
-    new GwtBootstrap3EntryPoint().onModuleLoad();
-    new NotifyEntryPoint().onModuleLoad();
+    ScriptInjector.fromString(NotifyClientBundle.INSTANCE.notifyJS().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
   }
 
   public void testNotify() {

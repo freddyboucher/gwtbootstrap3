@@ -18,11 +18,7 @@
   #L%
   -->
 <module>
-  <public path="resource">
-    <include name="css/bootstrap-tagsinput-typeahead.css"/>
-    <include name="css/bootstrap-tagsinput.css"/>
-  </public>
-
+  <public path="resource"/>
   <stylesheet src="css/bootstrap-tagsinput-typeahead.css"/>
   <stylesheet src="css/bootstrap-tagsinput.css"/>
 </module>
