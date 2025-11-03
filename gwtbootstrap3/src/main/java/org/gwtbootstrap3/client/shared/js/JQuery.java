@@ -59,11 +59,9 @@ public class JQuery implements Any {
     return $(widget.asWidget().getElement());
   }
 
-  @JsMethod(namespace = JsPackage.GLOBAL, name = "$.isArray")
-  public static native boolean isArray(Object object);
+  public native boolean isArray(Object object);
 
-  @JsMethod(namespace = JsPackage.GLOBAL, name = "$.extend")
-  public static native boolean extend(Object target, Object object1);
+  public native boolean extend(Object target, Object object1);
 
   public native Element get(int index);
 
@@ -147,19 +145,20 @@ public class JQuery implements Any {
 
   @JsFunction
   public interface Success {
-    void onSuccess(Any success);
+    void onSuccess(Any data, String textStatus, JqXHR jqXHR);
   }
 
   @JsFunction
   public interface ErrorFn {
-    void onError(Error error);
+    void onError(JqXHR jqXHR, String textStatus, String errorThrown);
   }
 
   @JsType(isNative = true)
-  public static class Error implements JsPropertyMap {
-    public JsNumber status;
+  public static class JqXHR implements JsPropertyMap {
+    public Any status;
     public String statusText;
     public String responseText;
+    public String responseXML;
   }
 
   @JsFunction

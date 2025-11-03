@@ -20,6 +20,7 @@ package org.gwtbootstrap3.extras.tagsinput.client.ui.base;
  * #L%
  */
 
+import static org.gwtbootstrap3.client.shared.js.JQuery.jQuery;
 import static org.gwtbootstrap3.extras.tagsinput.client.ui.base.TagsInputBase.TagsInputJQuery.$;
 
 import com.google.gwt.core.client.Scheduler;
@@ -278,7 +279,7 @@ class TagsInputBase<T> extends Widget implements HasAllTagsInputEvents<T>, HasCh
     // Even if firing of ValueChangeEvent is removed, there should remain empty function and 'change' event will be properly cached by GWT.
     $(this).on(HasAllTagsInputEvents.ITEM_CHANGED_EVENT, (event, param1) -> {
       Any currentValue = $(this).val();
-      if (JQuery.isArray(currentValue)) {
+      if (jQuery.isArray(currentValue)) {
         ValueChangeEvent.fire((HasValueChangeHandlers<List<String>>) this, currentValue.<JsArrayLike<String>>cast().asList());
       } else {
         ValueChangeEvent.fire((HasValueChangeHandlers<String>) this, currentValue.asString());

@@ -32,7 +32,7 @@ import org.gwtbootstrap3.extras.slider.client.ui.RangeSliderTest;
 import org.gwtbootstrap3.extras.slider.client.ui.SliderTest;
 import org.gwtbootstrap3.extras.summernote.client.ui.SummernoteTest;
 
-public class GwtTestSuite extends TestCase {
+public class GwtExtraTestSuite extends TestCase {
 
   public static Test suite() {
     GWTTestSuite suite = new GWTTestSuite("gwtbootstrap3-extras suite");
