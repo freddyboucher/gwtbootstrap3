@@ -78,7 +78,7 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
   private String tooltipArrowClassNames = "tooltip-arrow";
   private String tooltipInnerClassNames = "tooltip-inner";
 
-  private final static String DEFAULT_TEMPLATE = "<div class=\"{0}\"><div class=\"{1}\"></div><div class=\"{2}\"></div></div>";
+  private static final String DEFAULT_TEMPLATE = "<div class=\"{0}\"><div class=\"{1}\"></div><div class=\"{2}\"></div></div>";
   private String alternateTemplate;
 
   protected Widget widget;
@@ -449,11 +449,11 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
       /** {@inheritDoc} */
       @Override
       public Widget next() {
-        if (!hasElement || (widget == null)) {
+        if (!hasElement || widget == null) {
           throw new NoSuchElementException();
         }
         hasElement = false;
-        return (returned = widget);
+        return returned = widget;
       }
 
       /** {@inheritDoc} */

@@ -29,7 +29,6 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <gwt-maven-plugin.version>2.10.0</gwt-maven-plugin.version>
-    <maven-checkstyle-plugin.version>2.17</maven-checkstyle-plugin.version>
     <maven-compiler-plugin.version>3.3</maven-compiler-plugin.version>
 
     <gwt.version>2.12.2</gwt.version>
@@ -68,11 +67,19 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>
-        <version>${maven-checkstyle-plugin.version}</version>
+        <version>3.3.0</version>
         <executions>
           <execution>
+            <phase>validate</phase>
             <configuration>
               <configLocation>checkstyle.xml</configLocation>
+              <inputEncoding>UTF-8</inputEncoding>
+              <consoleOutput>true</consoleOutput>
+              <failsOnError>true</failsOnError>
+              <failOnViolation>true</failOnViolation>
+              <maxAllowedViolations>0</maxAllowedViolations>
+              <includeTestResources>true</includeTestResources>
+              <includeTestSourceDirectory>true</includeTestSourceDirectory>
               <violationSeverity>warning</violationSeverity>
             </configuration>
             <goals>
@@ -80,6 +87,13 @@
             </goals>
           </execution>
         </executions>
+        <dependencies>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>10.12.4</version>
+          </dependency>
+        </dependencies>
       </plugin>
     </plugins>
 

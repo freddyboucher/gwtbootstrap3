@@ -91,9 +91,9 @@ import org.gwtbootstrap3.client.ui.html.Div;
  */
 public class Modal extends Div implements IsClosable {
 
-  private final static String TOGGLE = "toggle";
-  private final static String HIDE = "hide";
-  private final static String SHOW = "show";
+  private static final String TOGGLE = "toggle";
+  private static final String HIDE = "hide";
+  private static final String SHOW = "show";
 
   private final ModalContent content = new ModalContent();
   private final ModalDialog dialog = new ModalDialog();
