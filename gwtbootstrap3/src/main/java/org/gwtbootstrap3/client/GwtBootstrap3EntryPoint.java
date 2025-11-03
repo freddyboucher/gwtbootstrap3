@@ -25,14 +25,11 @@ import com.google.gwt.core.client.EntryPoint;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.core.client.ScriptInjector;
-import com.google.gwt.event.shared.HandlerManager;
 import elemental2.dom.DomGlobal;
 import elemental2.dom.Element;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import org.gwtbootstrap3.client.shared.event.ReadyEvent;
-import org.gwtbootstrap3.client.shared.event.ReadyHandler;
 import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
@@ -44,11 +41,8 @@ import org.gwtbootstrap3.client.shared.js.JQuery;
 public class GwtBootstrap3EntryPoint implements EntryPoint {
 
   private static List<Script> URLS = new LinkedList<>();
-  private static HandlerManager handlerManager;
-
-  public GwtBootstrap3EntryPoint() {
-    handlerManager = new HandlerManager(this);
-  }
+  private static Runnable onReadyRunnable = () -> {
+  };
 
   /**
    * {@inheritDoc}
@@ -67,7 +61,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
       // URLS must be populated in onModuleLoad(), otherwise it should throw Exception
       URLS = Collections.unmodifiableList(URLS);
       if (URLS.isEmpty()) {
-        handlerManager.fireEvent(new ReadyEvent());
+        onReadyRunnable.run();
       } else {
         loadScripts();
       }
@@ -93,7 +87,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
                   loadScripts();
                 }
                 if (URLS.stream().allMatch(_script -> _script.loaded)) {
-                  handlerManager.fireEvent(new ReadyEvent());
+                  onReadyRunnable.run();
                 }
               }
             }).inject();
@@ -122,12 +116,12 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
     }
   }
 
-  public static void addReadyHandler(ReadyHandler handler, boolean runIfReady) {
+  public static void setOnReadyRunnable(Runnable onReadyRunnable, boolean runIfReady) {
     // since we ensure URLS is processed in a ScheduledCommand, we also have to use a ScheduledCommand here
     Scheduler.get().scheduleDeferred(() -> {
-      handlerManager.addHandler(ReadyEvent.getType(), handler);
+      GwtBootstrap3EntryPoint.onReadyRunnable = onReadyRunnable;
       if (runIfReady && URLS.stream().allMatch(_script -> _script.loaded)) {
-        handlerManager.fireEvent(new ReadyEvent());
+        GwtBootstrap3EntryPoint.onReadyRunnable.run();
       }
     });
   }

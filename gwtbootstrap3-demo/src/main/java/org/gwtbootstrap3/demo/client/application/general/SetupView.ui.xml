@@ -98,13 +98,13 @@
         </b:PanelHeader>
         <b:PanelBody>
           <b.html:Paragraph>
-            You have 2 options, either you let GwtBootstrap3 loads external libraries by itself and when it's done a <code>ReadyEvent</code> will be fired. At this point you can build your application.
+            You have 2 options, either you let GwtBootstrap3 loads external libraries by itself and when it's done the <code>GwtBootstrap3EntryPoint#onReadyRunnable</code> will be called. At this point you can build your application.
             <p>Demo:
               <a href="GwtBootstrap3Demo.html#{nameTokens.getSetup}" target="_self">GwtBootstrap3Demo.html</a>
             </p>
           </b.html:Paragraph>
           <d:PrettyPre addStyleNames="lang-java">
-            GwtBootstrap3EntryPoint.addReadyHandler(event -> new ApplicationModule().setupRootPanel(), true);
+            GwtBootstrap3EntryPoint.setOnReadyRunnable(() -&gt; new ApplicationModule().setupRootPanel(), true);
           </d:PrettyPre>
           <b.html:Br/>
           <b.html:Paragraph>
@@ -114,14 +114,15 @@
             &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/jquery-3.7.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-3.4.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-datetimepicker-2.4.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-datepicker-1.10.0.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootbox-6.0.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-slider-10.6.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-switch-3.3.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/summernote-0.9.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-select-1.13.18.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/typeahead.jquery-0.10.5.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-notify-3.1.3.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/fullcalendar-6.1.19.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/locales-all-6.1.19.global.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/jquery.blueimp-gallery-2.18.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-image-gallery-3.4.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-tagsinput-0.8.0.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/prettify.js&quot;&gt;&lt;/script&gt;
           </d:PrettyPre>
           <b.html:Paragraph>
-            And build your application on
-            <code>ReadyEvent</code>.
+            And build your application when
+            <code>GwtBootstrap3EntryPoint#onReadyRunnable</code>
+            is called.
             <p>Demo:
               <a href="GwtBootstrap3DemoEmbeddedJs.html#{nameTokens.getSetup}" target="_self">GwtBootstrap3DemoEmbeddedJs.html</a>
             </p>
           </b.html:Paragraph>
           <d:PrettyPre addStyleNames="lang-java">
-            GwtBootstrap3EntryPoint.addReadyHandler(event -> new ApplicationModule().setupRootPanel(), true);
+            GwtBootstrap3EntryPoint.setOnReadyRunnable(() -&gt; new ApplicationModule().setupRootPanel(), true);
           </d:PrettyPre>
         </b:PanelBody>
       </b:Panel>

@@ -46,6 +46,6 @@ public class GwtBootstrap3DemoEntryPoint implements EntryPoint {
     });
     GwtBootstrap3EntryPoint.addScript("prettify.js", true);
 
-    GwtBootstrap3EntryPoint.addReadyHandler(event -> new ApplicationModule().setupRootPanel(), true);
+    GwtBootstrap3EntryPoint.setOnReadyRunnable(() -> new ApplicationModule().setupRootPanel(), true);
   }
 }
