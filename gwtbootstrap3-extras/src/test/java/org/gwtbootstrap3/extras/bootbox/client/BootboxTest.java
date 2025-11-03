@@ -16,7 +16,7 @@ public class BootboxTest extends CommonGWTTestCase {
     Bootbox.BootboxJQuery bootbox = Bootbox.alert("test");
     assertNotNull(bootbox);
     assertNotNull(bootbox.get(0));
-    assertEquals("bootbox modal fade bootbox-alert in", bootbox.get(0).getClassName());
+    assertEquals("bootbox modal fade bootbox-alert in", bootbox.get(0).className);
     bootbox.init(() -> bootbox.addClass("xxx"));
   }
 }

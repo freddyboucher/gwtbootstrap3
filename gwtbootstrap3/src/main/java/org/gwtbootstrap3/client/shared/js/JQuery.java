@@ -20,10 +20,10 @@ package org.gwtbootstrap3.client.shared.js;
  * #L%
  */
 
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.user.client.ui.IsWidget;
 import elemental2.core.JsNumber;
 import elemental2.core.JsObject;
+import elemental2.dom.Element;
 import elemental2.dom.FormData;
 import jsinterop.annotations.JsFunction;
 import jsinterop.annotations.JsMethod;
