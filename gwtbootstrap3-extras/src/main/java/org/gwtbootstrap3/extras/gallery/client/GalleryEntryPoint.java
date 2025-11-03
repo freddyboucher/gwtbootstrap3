@@ -21,6 +21,8 @@ package org.gwtbootstrap3.extras.gallery.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
+import elemental2.dom.DomGlobal;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
@@ -30,21 +32,9 @@ public class GalleryEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("jquery.blueimp-gallery-2.18.2.min.cache.js", false);
-    GwtBootstrap3EntryPoint.addScript("bootstrap-image-gallery-3.4.2.min.cache.js", true);
-    //    ScriptInjector.fromUrl(GWT.getModuleBaseURL() + GalleryClientBundle.BLUEIMP_JS).setRemoveTag(true).setWindow(ScriptInjector
-    //    .TOP_WINDOW)
-    //        .setCallback(new Callback<Void, Exception>() {
-    //          @Override
-    //          public void onFailure(Exception reason) {
-    //            throw new RuntimeException(reason);
-    //          }
-    //
-    //          @Override
-    //          public void onSuccess(Void result) {
-    //            ScriptInjector.fromUrl(GWT.getModuleBaseURL() + GalleryClientBundle.GALLERY_JS).setRemoveTag(true)
-    //                .setWindow(ScriptInjector.TOP_WINDOW).inject();
-    //          }
-    //        }).inject();
+    if (Js.asPropertyMap(DomGlobal.window).get("blueimp") == null) {
+      GwtBootstrap3EntryPoint.addScript("jquery.blueimp-gallery-2.18.2.min.cache.js", false);
+      GwtBootstrap3EntryPoint.addScript("bootstrap-image-gallery-3.4.2.min.cache.js", true);
+    }
   }
 }

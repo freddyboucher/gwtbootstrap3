@@ -22,6 +22,7 @@ package org.gwtbootstrap3.extras.datepicker.client;
 
 import com.google.gwt.core.client.EntryPoint;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
  * @author Sven Jacobs
@@ -30,6 +31,8 @@ public class DatePickerEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("bootstrap-datepicker-" + DatePickerClientBundle.VERSION + ".min.cache.js", true);
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("datepicker") == null) {
+      GwtBootstrap3EntryPoint.addScript("bootstrap-datepicker-" + DatePickerClientBundle.VERSION + ".min.cache.js", true);
+    }
   }
 }

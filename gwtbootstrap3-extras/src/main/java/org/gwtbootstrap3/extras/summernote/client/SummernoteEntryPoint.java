@@ -22,6 +22,7 @@ package org.gwtbootstrap3.extras.summernote.client;
 
 import com.google.gwt.core.client.EntryPoint;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
  * @author godi
@@ -29,6 +30,8 @@ import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 public class SummernoteEntryPoint implements EntryPoint {
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("summernote-" + SummernoteClientBundle.VERSION + ".min.cache.js", true);
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().get("summernote") == null) {
+      GwtBootstrap3EntryPoint.addScript("summernote-" + SummernoteClientBundle.VERSION + ".min.cache.js", true);
+    }
   }
 }

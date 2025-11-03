@@ -21,6 +21,8 @@ package org.gwtbootstrap3.extras.bootbox.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
+import elemental2.dom.DomGlobal;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
@@ -30,6 +32,8 @@ public class BootboxEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("bootbox-6.0.4.min.cache.js", true);
+    if (Js.asPropertyMap(DomGlobal.window).get("bootbox") == null) {
+      GwtBootstrap3EntryPoint.addScript("bootbox-6.0.4.min.cache.js", true);
+    }
   }
 }

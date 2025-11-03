@@ -22,6 +22,7 @@ package org.gwtbootstrap3.extras.select.client;
 
 import com.google.gwt.core.client.EntryPoint;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
  * @author godi
@@ -30,6 +31,8 @@ public class SelectEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("bootstrap-select-" + SelectClientBundle.VERSION + ".min.cache.js", true);
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("selectpicker") == null) {
+      GwtBootstrap3EntryPoint.addScript("bootstrap-select-" + SelectClientBundle.VERSION + ".min.cache.js", true);
+    }
   }
 }

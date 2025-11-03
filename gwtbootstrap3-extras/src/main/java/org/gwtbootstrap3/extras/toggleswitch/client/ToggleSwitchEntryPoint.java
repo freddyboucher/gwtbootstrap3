@@ -22,6 +22,7 @@ package org.gwtbootstrap3.extras.toggleswitch.client;
 
 import com.google.gwt.core.client.EntryPoint;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
  * @author Grant Slender
@@ -30,6 +31,8 @@ public class ToggleSwitchEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("bootstrap-switch-3.3.4.min.cache.js", true);
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("bootstrapSwitch") == null) {
+      GwtBootstrap3EntryPoint.addScript("bootstrap-switch-3.3.4.min.cache.js", true);
+    }
   }
 }

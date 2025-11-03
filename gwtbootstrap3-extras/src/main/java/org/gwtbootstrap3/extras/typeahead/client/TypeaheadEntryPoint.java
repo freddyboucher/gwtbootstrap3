@@ -22,6 +22,7 @@ package org.gwtbootstrap3.extras.typeahead.client;
 
 import com.google.gwt.core.client.EntryPoint;
 import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
  * @author Florian Kremser <florian.kremser@sage.com>
@@ -30,6 +31,8 @@ public class TypeaheadEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("typeahead.jquery-0.10.5.min.cache.js", true);
+    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("typeahead") == null) {
+      GwtBootstrap3EntryPoint.addScript("typeahead.jquery-0.10.5.min.cache.js", true);
+    }
   }
 }
