@@ -21,15 +21,6 @@
     xmlns:b.html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <ui:style>
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
     .spacing {
       margin-right: 10px;
     }
@@ -39,13 +30,6 @@
     <b:Column size="XS_12">
 
       <b:PageHeader text="Images"/>
-
-      <b:BlockQuote addStyleNames="{style.danger}">
-        <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Cross-browser compatibility"/>
-        <b.html:Paragraph>
-          Keep in mind that Internet Explorer 8 lacks support for rounded corners.
-        </b.html:Paragraph>
-      </b:BlockQuote>
 
       <b:Panel>
         <b:PanelHeader>

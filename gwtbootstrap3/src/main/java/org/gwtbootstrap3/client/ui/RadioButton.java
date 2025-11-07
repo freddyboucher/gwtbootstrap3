@@ -20,10 +20,8 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.InputElement;
-import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.i18n.client.HasDirection.Direction;
 import com.google.gwt.i18n.shared.DirectionEstimator;
 import com.google.gwt.safehtml.shared.SafeHtml;
@@ -183,18 +181,6 @@ public class RadioButton extends Radio implements HasActive, HasType<ButtonType>
     getElement().appendChild(Document.get().createTextNode(" "));
     getElement().appendChild(labelElem);
     getElement().appendChild(Document.get().createTextNode(" "));
-  }
-
-  @Override
-  protected void ensureDomEventHandlers() {
-    // Use a ClickHandler since Bootstrap's jQuery does not trigger native
-    // change events:
-    // http://learn.jquery.com/events/triggering-event-handlers/
-    addClickHandler(event -> {
-      boolean oldValue = getValue();
-
-      Scheduler.get().scheduleDeferred(() -> ValueChangeEvent.fireIfNotEqual(this, oldValue, getValue()));
-    });
   }
 
   @Override

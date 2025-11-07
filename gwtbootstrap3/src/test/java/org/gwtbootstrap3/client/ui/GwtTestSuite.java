@@ -32,6 +32,10 @@ public class GwtTestSuite extends TestCase {
     suite.addTestSuite(CheckBoxButtonGwt.class);
     suite.addTestSuite(RadioButtonGwt.class);
     suite.addTestSuite(ValidatorsGwt.class);
+    suite.addTestSuite(CheckBoxGwt.class);
+    suite.addTestSuite(RadioGwt.class);
+    suite.addTestSuite(SimpleCheckBoxGwt.class);
+    suite.addTestSuite(SimpleRadioGwt.class);
     return suite;
   }
 }

@@ -20,14 +20,9 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.InputElement;
-import com.google.gwt.event.dom.client.ChangeEvent;
-import com.google.gwt.event.dom.client.ChangeHandler;
-import com.google.gwt.event.dom.client.HasChangeHandlers;
-import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.uibinder.client.UiConstructor;
 import com.google.gwt.user.client.ui.RootPanel;
 import org.gwtbootstrap3.client.ui.base.HasFormValue;
@@ -41,15 +36,12 @@ import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
 import org.gwtbootstrap3.client.ui.constants.Pull;
 import org.gwtbootstrap3.client.ui.gwt.Widget;
-import org.gwtbootstrap3.client.ui.impl.SimpleRadioButtonImpl;
 
 /**
  * A simple radio button widget, with no label.
  */
 public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadioButton
-    implements HasResponsiveness, HasId, HasPull, HasFormValue, HasChangeHandlers {
-
-  private static final SimpleRadioButtonImpl impl = GWT.create(SimpleRadioButtonImpl.class);
+    implements HasResponsiveness, HasId, HasPull, HasFormValue {
 
   /**
    * Creates a SimpleRadioButton widget that wraps an existing &lt;input
@@ -102,11 +94,6 @@ public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadio
    */
   protected SimpleRadioButton(InputElement element) {
     super(element);
-  }
-
-  @Override
-  public HandlerRegistration addChangeHandler(ChangeHandler handler) {
-    return addDomHandler(handler, ChangeEvent.getType());
   }
 
   @Override
@@ -165,10 +152,5 @@ public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadio
   @Override
   public Pull getPull() {
     return pullMixin.getPull();
-  }
-
-  @Override
-  protected void ensureDomEventHandlers() {
-    impl.ensureDomEventHandlers(this);
   }
 }

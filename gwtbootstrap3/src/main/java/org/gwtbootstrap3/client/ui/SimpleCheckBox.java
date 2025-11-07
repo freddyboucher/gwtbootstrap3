@@ -20,14 +20,9 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.InputElement;
-import com.google.gwt.event.dom.client.ChangeEvent;
-import com.google.gwt.event.dom.client.ChangeHandler;
-import com.google.gwt.event.dom.client.HasChangeHandlers;
-import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.user.client.ui.RootPanel;
 import org.gwtbootstrap3.client.ui.base.HasFormValue;
 import org.gwtbootstrap3.client.ui.base.HasId;
@@ -40,15 +35,12 @@ import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
 import org.gwtbootstrap3.client.ui.constants.Pull;
 import org.gwtbootstrap3.client.ui.gwt.Widget;
-import org.gwtbootstrap3.client.ui.impl.SimpleCheckBoxImpl;
 
 /**
  * A simple checkbox widget, with no label.
  */
 public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox
-    implements HasResponsiveness, HasId, HasPull, HasFormValue, HasChangeHandlers {
-
-  private static final SimpleCheckBoxImpl impl = GWT.create(SimpleCheckBoxImpl.class);
+    implements HasResponsiveness, HasId, HasPull, HasFormValue {
 
   /**
    * Creates a SimpleCheckBox widget that wraps an existing &lt;input
@@ -93,11 +85,6 @@ public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox
    */
   protected SimpleCheckBox(InputElement element) {
     super(element);
-  }
-
-  @Override
-  public HandlerRegistration addChangeHandler(ChangeHandler handler) {
-    return addDomHandler(handler, ChangeEvent.getType());
   }
 
   @Override
@@ -156,10 +143,5 @@ public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox
   @Override
   public Pull getPull() {
     return pullMixin.getPull();
-  }
-
-  @Override
-  protected void ensureDomEventHandlers() {
-    impl.ensureDomEventHandlers(this);
   }
 }

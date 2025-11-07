@@ -20,9 +20,9 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.core.shared.GWT;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
+import com.google.gwt.dom.client.EventTarget;
 import com.google.gwt.dom.client.InputElement;
 import com.google.gwt.dom.client.LabelElement;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
@@ -31,8 +31,8 @@ import com.google.gwt.i18n.shared.DirectionEstimator;
 import com.google.gwt.safehtml.shared.SafeHtml;
 import com.google.gwt.uibinder.client.UiConstructor;
 import com.google.gwt.user.client.DOM;
+import com.google.gwt.user.client.Event;
 import org.gwtbootstrap3.client.ui.constants.Styles;
-import org.gwtbootstrap3.client.ui.impl.RadioImpl;
 
 /**
  * A mutually-exclusive selection radio button widget. Fires
@@ -54,7 +54,7 @@ import org.gwtbootstrap3.client.ui.impl.RadioImpl;
  */
 public class Radio extends CheckBox {
 
-  private static final RadioImpl impl = GWT.create(RadioImpl.class);
+  private Boolean oldValue;
 
   /**
    * Creates a new radio associated with a particular group, and initialized
@@ -175,7 +175,7 @@ public class Radio extends CheckBox {
    */
   @UiConstructor
   public Radio(String name) {
-    super(DOM.createDiv(), Document.get().createRadioInputElement(name));
+    this(DOM.createDiv(), Document.get().createRadioInputElement(name));
     setStyleName(Styles.RADIO);
 
     LabelElement label = Document.get().createLabelElement();
@@ -187,6 +187,45 @@ public class Radio extends CheckBox {
 
   protected Radio(Element elem, InputElement inputElement) {
     super(elem, inputElement);
+    sinkEvents(Event.ONCLICK);
+    sinkEvents(Event.ONMOUSEUP);
+    sinkEvents(Event.ONBLUR);
+    sinkEvents(Event.ONKEYDOWN);
+  }
+
+  /**
+   * Overridden to send ValueChangeEvents only when appropriate.
+   */
+  @Override
+  public void onBrowserEvent(Event event) {
+    switch (DOM.eventGetType(event)) {
+      case Event.ONMOUSEUP:
+      case Event.ONBLUR:
+      case Event.ONKEYDOWN:
+        // Note the old value for onValueChange purposes (in ONCLICK case)
+        oldValue = getValue();
+        break;
+
+      case Event.ONCLICK:
+        EventTarget target = event.getEventTarget();
+        if (Element.is(target) && labelElem.isOrHasChild(Element.as(target))) {
+
+          // They clicked the label. Note our pre-click value, and
+          // short circuit event routing so that other click handlers
+          // don't hear about it
+          oldValue = getValue();
+          return;
+        }
+
+        // It's not the label. Let our handlers hear about the
+        // click...
+        super.onBrowserEvent(event);
+        // ...and now maybe tell them about the change
+        ValueChangeEvent.fireIfNotEqual(this, oldValue, getValue());
+        return;
+    }
+
+    super.onBrowserEvent(event);
   }
 
   /**
@@ -207,16 +246,16 @@ public class Radio extends CheckBox {
   }
 
   @Override
-  protected void ensureDomEventHandlers() {
-    impl.ensureDomEventHandlers(this);
-  }
-
-  @Override
   public void sinkEvents(int eventBitsToAdd) {
     if (isOrWasAttached()) {
-      impl.sinkEvents(eventBitsToAdd, inputElem, labelElem);
+      Event.sinkEvents(inputElem, eventBitsToAdd | Event.getEventsSunk(inputElem));
+      Event.sinkEvents(labelElem, eventBitsToAdd | Event.getEventsSunk(labelElem));
     } else {
       super.sinkEvents(eventBitsToAdd);
     }
+  }
+
+  @Override
+  protected void ensureDomEventHandlers() {
   }
 }
