@@ -36,7 +36,7 @@
       <b:PanelBody>
         <html:Paragraph>
           For available icons please check out:
-          <a href="http://fontawesome.io/cheatsheet/">Font Awesome Cheat Sheet</a>
+          <a href="https://fontawesome.com/v4/icons/">Font Awesome Cheat Sheet</a>
         </html:Paragraph>
         <html:Paragraph>
           Any widget that uses icons will have the properties to spin/pulse/flip/rotate/etc..
