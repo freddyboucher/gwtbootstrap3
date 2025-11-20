@@ -139,7 +139,7 @@ public abstract class SelectBase<T> extends ComplexWidget
     selectElement = Document.get().createSelectElement();
     setElement(selectElement);
     setStyleName(SelectStyles.SELECT_PICKER);
-    addStyleName(Styles.FORM_CONTROL);
+    setBtnGroup(false);
   }
 
   /**
@@ -175,6 +175,7 @@ public abstract class SelectBase<T> extends ComplexWidget
     }
     // bootstrap-select requires the <select> to be attached to the DOM before the selectpicker() method is called on it.
     $(this).selectpicker(options);
+    selectElement.getParentElement().insertFirst(selectElement.getParentElement().getElementsByTagName("button").getItem(0));
     bindSelectEvents();
   }
 
@@ -292,6 +293,11 @@ public abstract class SelectBase<T> extends ComplexWidget
     } else {
       removeStyleName(SelectStyles.DROPUP);
     }
+  }
+
+  public void setBtnGroup(boolean btnGroup) {
+    setStyleName(Styles.FORM_CONTROL, !btnGroup);
+    setStyleName(Styles.BTN_GROUP, btnGroup);
   }
 
   /**
@@ -750,7 +756,7 @@ public abstract class SelectBase<T> extends ComplexWidget
     if (!isAttached()) {
       return selectElement;
     }
-    return getElement().getNextSiblingElement();
+    return selectElement.getPreviousSiblingElement();
   }
 
   /**

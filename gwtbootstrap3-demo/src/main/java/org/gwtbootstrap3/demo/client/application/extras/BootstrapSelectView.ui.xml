@@ -935,6 +935,52 @@
 
     <b:Panel>
       <b:PanelHeader>
+        <b:Heading size="H3" text="Button group"/>
+      </b:PanelHeader>
+      <b:PanelBody>
+        <b:ButtonGroup>
+          <select:Select btnGroup="true">
+            <select:Option text="Mustard"/>
+            <select:Option text="Ketchup"/>
+            <select:Option text="Relish"/>
+          </select:Select>
+          <select:Select btnGroup="true">
+            <select:Option text="Mustard" enabled="false"/>
+            <select:Option text="Ketchup"/>
+            <select:Option text="Relish"/>
+          </select:Select>
+          <select:Select btnGroup="true">
+            <select:Option text="Mustard"/>
+            <select:Option text="Ketchup"/>
+            <select:Option text="Relish"/>
+          </select:Select>
+        </b:ButtonGroup>
+      </b:PanelBody>
+      <b:PanelFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup>\n
+\s<select:Select btnGroup="true">\n
+\s\s<select:Option text="Mustard"/>\n
+\s\s<select:Option text="Ketchup"/>\n
+\s\s<select:Option text="Relish"/>\n
+\s</select:Select>\n
+\s<select:Select btnGroup="true">\n
+\s\s<select:Option text="Mustard" enabled="false"/>\n
+\s\s<select:Option text="Ketchup"/>\n
+\s\s<select:Option text="Relish"/>\n
+\s</select:Select>\n
+\s<select:Select btnGroup="true">\n
+\s\s<select:Option text="Mustard"/>\n
+\s\s<select:Option text="Ketchup"/>\n
+\s\s<select:Option text="Relish"/>\n
+\s</select:Select>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:PanelFooter>
+    </b:Panel>
+
+    <b:Panel>
+      <b:PanelHeader>
         <b:Heading size="H3" text="API and events"/>
       </b:PanelHeader>
       <b:PanelBody>
