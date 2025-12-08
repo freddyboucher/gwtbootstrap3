@@ -130,16 +130,6 @@ public class Tooltip extends AbstractTooltip {
    */
   @Override
   protected void updateTitleWhenShowing() {
-    updateTitleWhenShowing(getWidget().getElement());
-  }
-
-  /**
-   * Update the title. This should only be called when the title is already showing. It causes a small flicker but
-   * updates the title immediately.
-   *
-   * @param e the tooltip {@link Element}.
-   */
-  private void updateTitleWhenShowing(Element e) {
-    $(e).tooltip("fixTitle").tooltip("show");
+    $(getWidget().getElement()).tooltip("fixTitle").tooltip("show");
   }
 }

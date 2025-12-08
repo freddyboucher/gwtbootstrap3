@@ -21,6 +21,7 @@ package org.gwtbootstrap3.demo.client.application.javascript;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.dom.client.Document;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.ui.Composite;
@@ -40,6 +41,8 @@ public class TooltipView extends Composite {
   Button forceHideButton;
   @UiField
   Button forceShowButton;
+  @UiField
+  Button forceUpdateTitleButton;
 
   interface Binder extends UiBinder<Widget, TooltipView> {
   }
@@ -48,7 +51,7 @@ public class TooltipView extends Composite {
     initWidget(BINDER.createAndBindUi(this));
 
     forceHideButton.addClickHandler(event -> forceTooltip.hide());
-
     forceShowButton.addClickHandler(event -> forceTooltip.show());
+    forceUpdateTitleButton.addClickHandler(event -> forceTooltip.setTitle(Document.get().createUniqueId()));
   }
 }

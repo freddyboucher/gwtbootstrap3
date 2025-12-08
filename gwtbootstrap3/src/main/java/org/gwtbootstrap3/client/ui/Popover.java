@@ -168,16 +168,6 @@ public class Popover extends AbstractTooltip {
    */
   @Override
   protected void updateTitleWhenShowing() {
-    updateTitleWhenShowing(getWidget().getElement());
-  }
-
-  /**
-   * Update the title. This should only be called when the title is already showing. It causes a small flicker but
-   * updates the title immediately.
-   *
-   * @param e the popover {@link Element}.
-   */
-  private void updateTitleWhenShowing(Element e) {
-    $(e).popover("fixTitle").popover("show");
+    $(getWidget().getElement()).popover("fixTitle").popover("show");
   }
 }

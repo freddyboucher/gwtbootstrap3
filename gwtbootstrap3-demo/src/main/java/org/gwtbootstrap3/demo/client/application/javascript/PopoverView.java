@@ -21,6 +21,7 @@ package org.gwtbootstrap3.demo.client.application.javascript;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.dom.client.Document;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.ui.Composite;
@@ -40,6 +41,8 @@ public class PopoverView extends Composite {
   Button forceShowButton;
   @UiField
   Button forceHideButton;
+  @UiField
+  Button forceUpdateTitleButton;
 
   interface Binder extends UiBinder<Widget, PopoverView> {
   }
@@ -48,7 +51,7 @@ public class PopoverView extends Composite {
     initWidget(BINDER.createAndBindUi(this));
 
     forceHideButton.addClickHandler(event -> forcePopover.hide());
-
     forceShowButton.addClickHandler(event -> forcePopover.show());
+    forceUpdateTitleButton.addClickHandler(event -> forcePopover.setTitle(Document.get().createUniqueId()));
   }
 }

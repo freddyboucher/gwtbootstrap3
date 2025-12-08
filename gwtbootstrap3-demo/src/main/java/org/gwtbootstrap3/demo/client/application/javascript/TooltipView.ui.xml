@@ -102,8 +102,9 @@
         <b:Tooltip title="I am a Tooltip!" trigger="MANUAL" ui:field="forceTooltip">
           <b:Button addStyleNames="{style.margin}" text="I have a Tooltip! (on manual)"/>
         </b:Tooltip>
-        <b:Button addStyleNames="{style.margin}" text="Show" ui:field="forceShowButton"/>
-        <b:Button addStyleNames="{style.margin}" text="Hide" ui:field="forceHideButton"/>
+        <b:Button addStyleNames="{style.margin}" text="Show" ui:field="forceShowButton" type="PRIMARY"/>
+        <b:Button addStyleNames="{style.margin}" text="Hide" ui:field="forceHideButton" type="PRIMARY"/>
+        <b:Button addStyleNames="{style.margin}" text="Update title" ui:field="forceUpdateTitleButton" type="PRIMARY"/>
       </b:PanelBody>
       <b:PanelFooter>
         <d:PrettyPre addStyleNames="lang-xml">
@@ -128,9 +129,7 @@
         <b:Tooltip title="I am a Tooltip with a 2 second hide delay!" hideDelayMs="2000">
           <b:Button addStyleNames="{style.margin}" text="I have a Tooltip!"/>
         </b:Tooltip>
-        <b:Tooltip
-            title="&lt;table style='border: 1px solid white'&gt;&lt;tr&gt;&lt;td&gt;I am a tooltip&lt;/tr&gt;&lt;/td&gt;&lt;tr&gt;&lt;td&gt;with an HTML table!&lt;/tr&gt;&lt;/td&gt;&lt;/table&gt;"
-            isHtml="true">
+        <b:Tooltip title="&lt;em&gt;Tooltip&lt;/em&gt; &lt;u&gt;with&lt;/u&gt; &lt;b&gt;HTML&lt;/b&gt;" isHtml="true">
           <b:Button addStyleNames="{style.margin}" text="I have a Tooltip!"/>
         </b:Tooltip>
 

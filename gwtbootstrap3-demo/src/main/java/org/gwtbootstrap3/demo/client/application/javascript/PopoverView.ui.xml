@@ -88,8 +88,9 @@
         <b:Popover title="Popover Title" content="Popover Body" trigger="MANUAL" ui:field="forcePopover">
           <b:Button addStyleNames="{style.margin}" text="I have a Popover! (on manual)"/>
         </b:Popover>
-        <b:Button addStyleNames="{style.margin}" text="Show" ui:field="forceShowButton"/>
-        <b:Button addStyleNames="{style.margin}" text="Hide" ui:field="forceHideButton"/>
+        <b:Button addStyleNames="{style.margin}" text="Show" ui:field="forceShowButton" type="PRIMARY"/>
+        <b:Button addStyleNames="{style.margin}" text="Hide" ui:field="forceHideButton" type="PRIMARY"/>
+        <b:Button addStyleNames="{style.margin}" text="Update title" ui:field="forceUpdateTitleButton" type="PRIMARY"/>
       </b:PanelBody>
       <b:PanelFooter>
         <d:PrettyPre addStyleNames="lang-xml">
