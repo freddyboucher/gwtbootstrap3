@@ -20,27 +20,27 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.CONTAINER;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DROPDOWN_ALIGN_RIGHT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DROPUP_AUTO;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.HEADER;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.HIDE_DISABLED;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH_NORMALIZE;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH_PLACEHOLDER;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH_STYLE;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.MOBILE;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.NONE_SELECTED_TEXT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SELECT_ON_TAB;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_CONTENT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_ICON;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_SUBTEXT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SIZE;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.STYLE;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.STYLE_BASE;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.WIDTH;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.WINDOW_PADDING;
 import static org.gwtbootstrap3.extras.select.client.ui.SelectBase.SelectJQuery.$;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.CONTAINER;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.DROPDOWN_ALIGN_RIGHT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.DROPUP_AUTO;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.HEADER;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.HIDE_DISABLED;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.LIVE_SEARCH;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.LIVE_SEARCH_NORMALIZE;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.LIVE_SEARCH_PLACEHOLDER;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.LIVE_SEARCH_STYLE;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.MOBILE;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.NONE_SELECTED_TEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SELECT_ON_TAB;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SHOW_CONTENT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SHOW_ICON;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SHOW_SUBTEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SIZE;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.STYLE;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.STYLE_BASE;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.WIDTH;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.WINDOW_PADDING;
 
 import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.dom.client.Document;
@@ -133,7 +133,7 @@ public abstract class SelectBase<T> extends ComplexWidget
   /**
    * Initialize options
    */
-  protected SelectOptions options = SelectOptions.newOptions();
+  protected final CoreOptions coreOptions = CoreOptions.newCoreOptions();
 
   protected SelectBase() {
     selectElement = Document.get().createSelectElement();
@@ -174,7 +174,7 @@ public abstract class SelectBase<T> extends ComplexWidget
       language.setInjected(true);
     }
     // bootstrap-select requires the <select> to be attached to the DOM before the selectpicker() method is called on it.
-    $(this).selectpicker(options);
+    $(this).selectpicker(coreOptions);
     selectElement.getParentElement().insertFirst(selectElement.getParentElement().getElementsByTagName("button").getItem(0));
     bindSelectEvents();
   }
@@ -241,7 +241,11 @@ public abstract class SelectBase<T> extends ComplexWidget
    * @param handler
    */
   public void setCountSelectedTextHandler(CountSelectedTextHandler handler) {
-    options.countSelectedText = handler;
+    coreOptions.countSelectedText = handler;
+  }
+
+  public void setVirtualScroll(Object virtualScroll) {
+    coreOptions.virtualScroll = virtualScroll;
   }
 
   /**
@@ -953,6 +957,10 @@ public abstract class SelectBase<T> extends ComplexWidget
     $(this).off(HasAllSelectHandlers.REFRESHED_EVENT);
   }
 
+  public CoreOptions getCoreOptions() {
+    return coreOptions;
+  }
+
   @JsType(isNative = true, namespace = JsPackage.GLOBAL)
   public static class SelectJQuery extends JQuery {
     @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
@@ -963,7 +971,7 @@ public abstract class SelectBase<T> extends ComplexWidget
       return $(widget.asWidget().getElement());
     }
 
-    public native SelectJQuery selectpicker(SelectOptions obj);
+    public native SelectJQuery selectpicker(CoreOptions obj);
 
     public native SelectJQuery selectpicker(String command);
 

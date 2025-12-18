@@ -20,13 +20,13 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.ACTIONS_BOX;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DESELECT_ALL_TEXT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.MAX_OPTIONS;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.MULTIPLE_SEPARATOR;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SELECTED_TEXT_FORMAT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SELECT_ALL_TEXT;
 import static org.gwtbootstrap3.extras.select.client.ui.SelectBase.SelectJQuery.$;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.ACTIONS_BOX;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.DESELECT_ALL_TEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.MAX_OPTIONS;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.MULTIPLE_SEPARATOR;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SELECTED_TEXT_FORMAT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SELECT_ALL_TEXT;
 
 import elemental2.core.JsArray;
 import java.util.List;
@@ -113,7 +113,7 @@ public class MultipleSelect extends SelectBase<List<String>> {
   }
 
   /**
-   * Sets the handler to get texts displayed when {@link SelectOptions#MAX_OPTIONS}
+   * Sets the handler to get texts displayed when {@link CoreOptions#MAX_OPTIONS}
    * is enabled and the maximum number of options within the entire select or an
    * option group have been selected.
    *
@@ -121,7 +121,7 @@ public class MultipleSelect extends SelectBase<List<String>> {
    * @see #setMaxOptions(int)
    */
   public void setMaxOptionsTextHandler(MaxOptionsTextHandler handler) {
-    options.maxOptionsText = handler;
+    coreOptions.maxOptionsText = handler;
   }
 
   /**

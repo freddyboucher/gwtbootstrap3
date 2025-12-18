@@ -20,9 +20,9 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.ICON;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.MAX_OPTIONS;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SUBTEXT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.ICON;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.MAX_OPTIONS;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SUBTEXT;
 
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.OptionElement;

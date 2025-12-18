@@ -20,12 +20,12 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.CONTENT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.DIVIDER;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.HIDDEN;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.ICON;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SUBTEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.TOKENS;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.CONTENT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DIVIDER;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.HIDDEN;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.ICON;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SUBTEXT;
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.TOKENS;
 
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.OptionElement;

@@ -34,7 +34,7 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @author Xiaodong Sun
  */
 @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "Object")
-public class SelectOptions implements JsPropertyMap {
+public class CoreOptions implements JsPropertyMap {
 
   @JsOverlay
   private static final String DATA_PREFIX = "data-";
@@ -113,19 +113,21 @@ public class SelectOptions implements JsPropertyMap {
 
   public String iconBase;
   public String tickIcon;
+  public Object virtualScroll;
   public CountSelectedTextHandler countSelectedText;
   public MaxOptionsTextHandler maxOptionsText;
 
   /**
-   * Creates a new instance of {@link SelectOptions}.
+   * Creates a new instance of {@link CoreOptions}.
    *
-   * @return a new instance of {@link SelectOptions}.
+   * @return a new instance of {@link CoreOptions}.
    */
   @JsOverlay
-  static SelectOptions newOptions() {
-    SelectOptions options = new SelectOptions();
-    options.iconBase = Styles.FONT_AWESOME_BASE;
-    options.tickIcon = IconType.CHECK.getCssName();
-    return options;
+  static CoreOptions newCoreOptions() {
+    CoreOptions coreOptions = new CoreOptions();
+    coreOptions.iconBase = Styles.FONT_AWESOME_BASE;
+    coreOptions.tickIcon = IconType.CHECK.getCssName();
+    coreOptions.virtualScroll = false;
+    return coreOptions;
   }
 }

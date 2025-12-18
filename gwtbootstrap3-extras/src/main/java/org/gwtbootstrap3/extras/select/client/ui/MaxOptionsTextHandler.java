@@ -24,7 +24,7 @@ import jsinterop.annotations.JsFunction;
 import jsinterop.base.JsArrayLike;
 
 /**
- * Handler to set the text displayed when {@link SelectOptions#MAX_OPTIONS}
+ * Handler to set the text displayed when {@link CoreOptions#MAX_OPTIONS}
  * is enabled and the maximum number of options within the entire select or
  * an option group have been selected.
  *

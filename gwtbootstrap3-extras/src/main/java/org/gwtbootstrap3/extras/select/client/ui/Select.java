@@ -20,8 +20,8 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
+import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_TICK;
 import static org.gwtbootstrap3.extras.select.client.ui.SelectBase.SelectJQuery.$;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectOptions.SHOW_TICK;
 
 /**
  * Standard select box.
