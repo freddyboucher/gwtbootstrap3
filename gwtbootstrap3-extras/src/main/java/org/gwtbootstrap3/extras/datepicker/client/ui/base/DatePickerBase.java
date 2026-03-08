@@ -31,6 +31,7 @@ import com.google.gwt.event.dom.client.BlurEvent;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.logical.shared.ValueChangeHandler;
 import com.google.gwt.event.shared.HandlerRegistration;
+import com.google.gwt.i18n.shared.DateTimeFormat;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasName;
 import com.google.gwt.user.client.ui.HasValue;
@@ -105,9 +106,9 @@ import org.gwtbootstrap3.extras.datepicker.client.ui.base.events.ClearDateHandle
  */
 public class DatePickerBase extends Widget
     implements HasEnabled, HasId, HasResponsiveness, HasVisibility, HasPlaceholder, HasAutoClose, HasDaysOfWeekDisabled, HasEndDate,
-                   HasForceParse, HasFormat, HasHighlightToday, HasKeyboardNavigation, HasMinView, HasShowTodayButton, HasShowClearButton,
-                   HasStartDate, HasStartView, HasWeekStart, HasDateTimePickerHandlers, HasLanguage, HasName, HasValue<Date>, HasPosition,
-                   LeafValueEditor<Date>, HasEditorErrors<Date>, HasErrorHandler, HasValidators<Date>, HasBlankValidator<Date> {
+    HasForceParse, HasFormat, HasHighlightToday, HasKeyboardNavigation, HasMinView, HasShowTodayButton, HasShowClearButton, HasStartDate,
+    HasStartView, HasWeekStart, HasDateTimePickerHandlers, HasLanguage, HasName, HasValue<Date>, HasPosition, LeafValueEditor<Date>,
+    HasEditorErrors<Date>, HasErrorHandler, HasValidators<Date>, HasBlankValidator<Date> {
 
   private final TextBox textBox;
   private final ErrorHandlerMixin<Date> errorHandlerMixin = new ErrorHandlerMixin<>(this);
@@ -132,13 +133,11 @@ public class DatePickerBase extends Widget
   private Widget container;
   private DatePickerLanguage language = DatePickerLanguage.EN;
   private DatePickerPosition position = DatePickerPosition.AUTO;
+  private Date currentValue;
 
   public DatePickerBase() {
     textBox = new TextBox();
     setElement((Element) textBox.getElement());
-    $(this).datepicker(createOptions()).on("show", (e, param1) -> onShow(e)).on("hide", (e1, param1) -> onHide(e1))
-        .on("changeDate", (e2, param1) -> onChangeDate(e2)).on("changeYear", (e3, param1) -> onChangeYear(e3))
-        .on("changeMonth", (e4, param1) -> onChangeMonth(e4)).on("clearDate", (e5, param1) -> onClearDate(e5));
   }
 
   public void setContainer(Widget container) {
@@ -511,36 +510,71 @@ public class DatePickerBase extends Widget
   }
 
   /**
-   * Convert GWT date format to bootstrap date format
+   * Convert GWT date time format to bootstrap date time format
    *
-   * @param format date format using GWT notation
-   * @return date format using bootstrap notation
+   * @param format date time format using GWT notation
+   * @return date time format using bootstrap notation
    */
-  private static String toBootstrapDateFormat(String format) {
-    String bootstrap_format = format;
-
+  public static String toBootstrapDateFormat(String format) {
+    assert !format.contains("~");
     // Replace long day name "EEEE" with "DD"
-    bootstrap_format = bootstrap_format.replace("EEEE", "DD");
+    format = format.replace("EEEE", "DD");
     // Replace short day name "EE" with "DD"
-    bootstrap_format = bootstrap_format.replaceAll("E{1,3}", "D");
+    format = format.replaceAll("E{1,3}", "D");
+    // Replace minutes "m" with "i"
+    format = format.replaceAll("m", "i");
+    // Replace "H" with "h" and vice versa
+    format = format.replaceAll("H", "~");
+    format = format.replaceAll("h", "H");
+    format = format.replaceAll("~", "h");
+    // Replace "a" with "P" for AM/PM markers
+    format = format.replaceAll("a", "P");
+
     // If there are at least 3 Ms there is month name in wording
-    if (bootstrap_format.contains("MMM")) {
+    if (format.contains("MMM")) {
       // Replace long date month "MMMM" with "MM"
-      bootstrap_format = bootstrap_format.replace("MMMM", "MM");
+      format = format.replace("MMMM", "MM");
       // Replace month name "MMM" with "M"
-      bootstrap_format = bootstrap_format.replace("MMM", "M");
+      format = format.replace("MMM", "M");
     } else {
       // Replace month number with leading 0 "MM" with "mm"
-      bootstrap_format = bootstrap_format.replace("MM", "mm");
+      format = format.replace("MM", "mm");
       // Replace month number "M" with "m"
-      bootstrap_format = bootstrap_format.replace("M", "m");
+      format = format.replace("M", "m");
     }
-    if (!bootstrap_format.contains("yy")) {
+    if (!format.contains("yy")) {
       // Replace full year format "y" with "yyyy"
-      bootstrap_format = bootstrap_format.replace("y", "yyyy");
+      format = format.replace("y", "yyyy");
     }
+    return format;
+  }
 
-    return bootstrap_format;
+  public static String toGwtDatetimeFormat(String format) {
+    assert !format.contains("~");
+    // Replace long day name "EEEE" with "DD"
+    format = format.replace("DD", "EEEE");
+    // Replace short day name "EE" with "DD"
+    format = format.replaceAll("D", "EEE");
+    // Replace "H" with "h" and vice versa
+    format = format.replaceAll("h", "~");
+    format = format.replaceAll("H", "h");
+    format = format.replaceAll("~", "H");
+    // Replace "a" with "P" for AM/PM markers
+    format = format.replaceAll("P", "a");
+    // Replace long date month "MMMM" with "MM"
+    format = format.replace("MM", "~~~~");
+    // Replace month name "MMM" with "M"
+    format = format.replace("M", "MMM");
+    format = format.replace("~~~~", "MMMM");
+    // Replace month number with leading 0 "MM" with "mm"
+    format = format.replace("mm", "MM");
+    // Replace month number "M" with "m"
+    format = format.replace("m", "M");
+    // Replace minutes "m" with "i"
+    format = format.replaceAll("i", "m");
+    // Replace full year format "y" with "yyyy"
+    format = format.replace("yyyy", "y");
+    return format;
   }
 
   /**
@@ -570,8 +604,15 @@ public class DatePickerBase extends Widget
    */
   @Override
   public Date getValue() {
-    JsDate jsDate = $(this).datepicker("getDate").cast();
-    return jsDate != null ? new Date((long) jsDate.getTime()) : null;
+    if (isAttached()) {
+      if (textBox.getText().isEmpty()) {
+        return null;
+      }
+      JsDate jsDate = $(this).datepicker("getDate").cast();
+      return jsDate != null ? new Date((long) jsDate.getTime()) : null;
+    } else {
+      return currentValue;
+    }
   }
 
   public String getBaseValue() {
@@ -600,18 +641,41 @@ public class DatePickerBase extends Widget
    */
   @Override
   public void setValue(Date value, boolean fireEvents) {
+    currentValue = null;
     errorHandlerMixin.clearErrors();
-    $(this).datepicker("update", JsDateHelper.create(value));
+    if (isAttached()) {
+      $(this).datepicker("update", JsDateHelper.create(value));
+    } else if (value == null) {
+      currentValue = null;
+    } else {
+      DateTimeFormat dateTimeFormat = DateTimeFormat.getFormat(toGwtDatetimeFormat(format));
+      String formatted = dateTimeFormat.format(value);
+      textBox.setText(formatted);
+      currentValue = value;
+    }
+    if (value == null) {
+      textBox.setText("");
+    }
 
     if (fireEvents) {
-      ValueChangeEvent.fire(this, value);
+      ValueChangeEvent.fire(this, getValue());
     }
   }
 
   @Override
   protected void onLoad() {
     super.onLoad();
-    applyOptions();
+    $(this).datepicker(createOptions()).on("show", (e, param1) -> onShow(e)).on("hide", (e1, param1) -> onHide(e1))
+        .on("changeDate", (e2, param1) -> onChangeDate(e2)).on("changeYear", (e3, param1) -> onChangeYear(e3))
+        .on("changeMonth", (e4, param1) -> onChangeMonth(e4)).on("clearDate", (e5, param1) -> onClearDate(e5));
+    setValue(currentValue);
+  }
+
+  @Override
+  protected void onUnload() {
+    currentValue = getValue();
+    super.onUnload();
+    destroy();
   }
 
   public void applyOptions() {
@@ -642,12 +706,7 @@ public class DatePickerBase extends Widget
 
   public void destroy() {
     $(this).datepicker("destroy");
-    $(this).off("show");
-    $(this).off("hide");
-    $(this).off("changeDate");
-    $(this).off("changeYear");
-    $(this).off("changeMonth");
-    $(this).off("clearDate");
+    $(this).off("show").off("hide").off("changeDate").off("changeYear").off("changeMonth").off("clearDate");
   }
 
   public void show() {

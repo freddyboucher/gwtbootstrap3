@@ -21,7 +21,9 @@ package org.gwtbootstrap3.demo.client.application.extras;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.dom.client.Style;
 import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.i18n.client.DateTimeFormat;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
@@ -31,6 +33,7 @@ import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.gwt.user.datepicker.client.CalendarUtil;
 import java.util.Date;
+import java.util.function.Consumer;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.html.Div;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
@@ -42,6 +45,7 @@ import org.gwtbootstrap3.extras.datepicker.client.ui.base.constants.DatePickerDa
  */
 public class DatePickerView extends Composite {
   private static final Binder BINDER = GWT.create(Binder.class);
+  private static final DateTimeFormat FORMAT = DateTimeFormat.getFormat(DateTimeFormat.PredefinedFormat.DATE_SHORT);
   @UiField(provided = true)
   DatePicker eventDatePicker;
   @UiField
@@ -83,45 +87,29 @@ public class DatePickerView extends Composite {
 
   public DatePickerView() {
     eventDatePicker = new DatePicker();
+    eventDatePicker.setGWTFormat(FORMAT.getPattern());
     eventDatePicker.setValue(new Date());
 
     initWidget(BINDER.createAndBindUi(this));
 
-    eventDatePicker.addChangeDateHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Changed Date Event Fired! (" + eventDatePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
+    Consumer<String> addLog = text -> {
+      Paragraph paragraph = new Paragraph(text);
+      paragraph.getElement().getStyle().setMarginBottom(0, Style.Unit.PX);
+      logRow.add(paragraph);
+    };
 
-    eventDatePicker.addChangeMonthHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Changed Month Event Fired! (" + eventDatePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
-
-    eventDatePicker.addChangeYearHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Changed Year Event Fired! (" + eventDatePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
-
-    eventDatePicker.addClearDateHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Clear Date Event Fired! (" + eventDatePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
-
-    eventDatePicker.addShowHandler(showEvent -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Show Event Fired");
-      logRow.add(logEntry);
-    });
-
-    eventDatePicker.addHideHandler(hideEvent -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Hide Event Fired");
-      logRow.add(logEntry);
-    });
+    eventDatePicker.addChangeDateHandler(
+        evt -> addLog.accept("Changed Date Event Fired! (" + FORMAT.format(eventDatePicker.getValue()) + ")"));
+    eventDatePicker.addChangeMonthHandler(
+        evt -> addLog.accept("Changed Month Event Fired! (" + FORMAT.format(eventDatePicker.getValue()) + ")"));
+    eventDatePicker.addChangeYearHandler(
+        evt -> addLog.accept("Changed Year Event Fired! (" + FORMAT.format(eventDatePicker.getValue()) + ")"));
+    eventDatePicker.addClearDateHandler(
+        evt -> addLog.accept("Clear Date Event Fired! (" + FORMAT.format(eventDatePicker.getValue()) + ")"));
+    eventDatePicker.addShowHandler(evt -> addLog.accept("Show Event Fired"));
+    eventDatePicker.addHideHandler(evt -> addLog.accept("Hide Event Fired"));
+    eventDatePicker.addValueChangeHandler(
+        evt -> addLog.accept("Value Change Event Fired! (" + FORMAT.format(eventDatePicker.getValue()) + ")"));
   }
 
   @UiHandler("addRemove")

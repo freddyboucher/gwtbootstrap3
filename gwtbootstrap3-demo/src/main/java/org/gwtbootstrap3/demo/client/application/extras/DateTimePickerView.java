@@ -21,7 +21,9 @@ package org.gwtbootstrap3.demo.client.application.extras;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.dom.client.Style;
 import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.i18n.client.DateTimeFormat;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
@@ -31,6 +33,7 @@ import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.gwt.user.datepicker.client.CalendarUtil;
 import java.util.Date;
+import java.util.function.Consumer;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.html.Div;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
@@ -42,6 +45,7 @@ import org.gwtbootstrap3.extras.datetimepicker.client.ui.base.constants.DateTime
  */
 public class DateTimePickerView extends Composite {
   private static final Binder BINDER = GWT.create(Binder.class);
+  private static final DateTimeFormat FORMAT = DateTimeFormat.getFormat(DateTimeFormat.PredefinedFormat.DATE_TIME_SHORT);
   @UiField(provided = true)
   DateTimePicker eventDateTimePicker;
   @UiField
@@ -83,45 +87,30 @@ public class DateTimePickerView extends Composite {
 
   public DateTimePickerView() {
     eventDateTimePicker = new DateTimePicker();
+    eventDateTimePicker.setGWTFormat(FORMAT.getPattern());
     eventDateTimePicker.setValue(new Date());
 
     initWidget(BINDER.createAndBindUi(this));
+    methods.setGWTFormat(FORMAT.getPattern());
 
-    eventDateTimePicker.addChangeDateHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Changed Date Event Fired! (" + eventDateTimePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
+    Consumer<String> addLog = text -> {
+      Paragraph paragraph = new Paragraph(text);
+      paragraph.getElement().getStyle().setMarginBottom(0, Style.Unit.PX);
+      logRow.add(paragraph);
+    };
 
-    eventDateTimePicker.addChangeMonthHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Changed Month Event Fired! (" + eventDateTimePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
-
-    eventDateTimePicker.addChangeYearHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Changed Year Event Fired! (" + eventDateTimePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
-
-    eventDateTimePicker.addOutOfRangeHandler(evt -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Out of Range Event Fired! (" + eventDateTimePicker.getValue().toString() + ")");
-      logRow.add(logEntry);
-    });
-
-    eventDateTimePicker.addShowHandler(showEvent -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Show Event Fired");
-      logRow.add(logEntry);
-    });
-
-    eventDateTimePicker.addHideHandler(hideEvent -> {
-      Paragraph logEntry = new Paragraph();
-      logEntry.setText("Hide Event Fired");
-      logRow.add(logEntry);
-    });
+    eventDateTimePicker.addChangeDateHandler(
+        evt -> addLog.accept("Changed Date Event Fired! (" + FORMAT.format(eventDateTimePicker.getValue()) + ")"));
+    eventDateTimePicker.addChangeMonthHandler(
+        evt -> addLog.accept("Changed Month Event Fired! (" + FORMAT.format(eventDateTimePicker.getValue()) + ")"));
+    eventDateTimePicker.addChangeYearHandler(
+        evt -> addLog.accept("Changed Year Event Fired! (" + FORMAT.format(eventDateTimePicker.getValue()) + ")"));
+    eventDateTimePicker.addOutOfRangeHandler(
+        evt -> addLog.accept("Out of Range Event Fired! (" + FORMAT.format(eventDateTimePicker.getValue()) + ")"));
+    eventDateTimePicker.addShowHandler(evt -> addLog.accept("Show Event Fired"));
+    eventDateTimePicker.addHideHandler(evt -> addLog.accept("Hide Event Fired"));
+    eventDateTimePicker.addValueChangeHandler(
+        evt -> addLog.accept("Value Change Event Fired! (" + FORMAT.format(eventDateTimePicker.getValue()) + ")"));
   }
 
   @UiHandler("addRemove")

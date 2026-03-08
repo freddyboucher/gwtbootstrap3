@@ -112,6 +112,7 @@
             <sourceLevel>${java.version}</sourceLevel>
             <extraJvmArgs>-Xmx1G</extraJvmArgs>
             <failOnError>true</failOnError>
+            <extraJvmArgs>-Duser.timezone=UTC</extraJvmArgs>
           </configuration>
           <inherited>true</inherited>
         </plugin>
@@ -122,6 +123,13 @@
           <inherited>true</inherited>
           <configuration>
             <sourceLevel>${java.version}</sourceLevel>
+          </configuration>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.4</version>
+          <configuration>
+            <argLine>-Duser.timezone=UTC</argLine>
           </configuration>
         </plugin>
       </plugins>

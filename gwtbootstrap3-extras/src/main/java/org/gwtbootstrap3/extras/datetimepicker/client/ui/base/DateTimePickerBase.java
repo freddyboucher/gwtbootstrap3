@@ -23,7 +23,6 @@ package org.gwtbootstrap3.extras.datetimepicker.client.ui.base;
 import static org.gwtbootstrap3.extras.datetimepicker.client.ui.base.DateTimePickerBase.DateTimePickerJQuery.$;
 
 import com.google.gwt.core.client.ScriptInjector;
-import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.editor.client.EditorError;
 import com.google.gwt.editor.client.HasEditorErrors;
@@ -32,6 +31,7 @@ import com.google.gwt.event.dom.client.BlurEvent;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.logical.shared.ValueChangeHandler;
 import com.google.gwt.event.shared.HandlerRegistration;
+import com.google.gwt.i18n.shared.DateTimeFormat;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasName;
 import com.google.gwt.user.client.ui.HasValue;
@@ -114,13 +114,12 @@ import org.gwtbootstrap3.extras.datetimepicker.client.ui.base.events.OutOfRangeH
  */
 public class DateTimePickerBase extends Widget
     implements HasEnabled, HasReadOnly, HasId, HasResponsiveness, HasVisibility, HasPlaceholder, HasAutoClose, HasDaysOfWeekDisabled,
-                   HasEndDate, HasForceParse, HasFormat, HasHighlightToday, HasKeyboardNavigation, HasMaxView, HasMinuteStep, HasMinView,
-                   HasShowMeridian, HasShowTodayButton, HasShowClearButton, HasStartDate, HasStartView, HasViewSelect, HasWeekStart,
-                   HasDateTimePickerHandlers, HasLanguage, HasName, HasValue<Date>, HasPosition, LeafValueEditor<Date>,
-                   HasEditorErrors<Date>, HasErrorHandler, HasValidators<Date>, HasBlankValidator<Date>, HasSize<InputSize> {
+    HasEndDate, HasForceParse, HasFormat, HasHighlightToday, HasKeyboardNavigation, HasMaxView, HasMinuteStep, HasMinView, HasShowMeridian,
+    HasShowTodayButton, HasShowClearButton, HasStartDate, HasStartView, HasViewSelect, HasWeekStart, HasDateTimePickerHandlers, HasLanguage,
+    HasName, HasValue<Date>, HasPosition, LeafValueEditor<Date>, HasEditorErrors<Date>, HasErrorHandler, HasValidators<Date>,
+    HasBlankValidator<Date>, HasSize<InputSize> {
 
   private final TextBox textBox;
-  private LeafValueEditor<Date> editor;
   private final ErrorHandlerMixin<Date> errorHandlerMixin = new ErrorHandlerMixin<>(this);
   private final DatePickerValidatorMixin validatorMixin = new DatePickerValidatorMixin(this, errorHandlerMixin.getErrorHandler());
 
@@ -145,14 +144,11 @@ public class DateTimePickerBase extends Widget
   private boolean showMeridian;
   private DateTimePickerLanguage language = DateTimePickerLanguage.EN;
   private DateTimePickerPosition position = DateTimePickerPosition.BOTTOM_RIGHT;
+  private Date currentValue;
 
   public DateTimePickerBase() {
     textBox = new TextBox();
-    textBox.setId(Document.get().createUniqueId());
     setElement((Element) textBox.getElement());
-    $(this).datetimepicker(createOptions()).on("show", (e, param1) -> onShow(e)).on("hide", (e1, param1) -> onHide(e1))
-        .on("changeDate", (e2, param1) -> onChangeDate(e2)).on("changeYear", (e3, param1) -> onChangeYear(e3))
-        .on("changeMonth", (e4, param1) -> onChangeMonth(e4)).on("outOfRange", (e5, param1) -> onOutOfRange(e5));
   }
 
   public TextBox getTextBox() {
@@ -290,11 +286,11 @@ public class DateTimePickerBase extends Widget
   }
 
   public void show() {
-    executeCmd("show");
+    datetimepicker("show");
   }
 
   public void hide() {
-    executeCmd("hide");
+    datetimepicker("hide");
   }
 
   /**
@@ -411,7 +407,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setDaysOfWeekDisabled(DateTimePickerDayOfWeek... daysOfWeekDisabled) {
-    $(this).datetimepicker("setDaysOfWeekDisabled", toDaysOfWeekDisabledString(daysOfWeekDisabled));
+    datetimepicker("setDaysOfWeekDisabled", toDaysOfWeekDisabledString(daysOfWeekDisabled));
   }
 
   /**
@@ -419,7 +415,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setEndDate(Date endDate) {
-    $(this).datetimepicker("setEndDate", JsDateHelper.create(endDate));
+    datetimepicker("setEndDate", JsDateHelper.create(endDate));
   }
 
   /**
@@ -427,7 +423,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setEndDate(String endDate) {
-    $(this).datetimepicker("setEndDate", endDate);
+    datetimepicker("setEndDate", endDate);
   }
 
   /**
@@ -520,7 +516,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setStartDate(Date startDate) {
-    $(this).datetimepicker("setStartDate", JsDateHelper.create(startDate));
+    datetimepicker("setStartDate", JsDateHelper.create(startDate));
   }
 
   /**
@@ -528,7 +524,7 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setStartDate(String startDate) {
-    $(this).datetimepicker("setStartDate", startDate);
+    datetimepicker("setStartDate", startDate);
   }
 
   /**
@@ -574,40 +570,66 @@ public class DateTimePickerBase extends Widget
    * @param format date time format using GWT notation
    * @return date time format using bootstrap notation
    */
-  private static String toBootstrapDateFormat(String format) {
-    String bootstrap_format = format;
-
+  public static String toBootstrapDateFormat(String format) {
+    assert !format.contains("~");
     // Replace long day name "EEEE" with "DD"
-    bootstrap_format = bootstrap_format.replace("EEEE", "DD");
+    format = format.replace("EEEE", "DD");
     // Replace short day name "EE" with "DD"
-    bootstrap_format = bootstrap_format.replaceAll("E{1,3}", "D");
+    format = format.replaceAll("E{1,3}", "D");
     // Replace minutes "m" with "i"
-    bootstrap_format = bootstrap_format.replaceAll("m", "i");
+    format = format.replaceAll("m", "i");
     // Replace "H" with "h" and vice versa
-    bootstrap_format = bootstrap_format.replaceAll("H", "Q");
-    bootstrap_format = bootstrap_format.replaceAll("h", "H");
-    bootstrap_format = bootstrap_format.replaceAll("Q", "h");
+    format = format.replaceAll("H", "~");
+    format = format.replaceAll("h", "H");
+    format = format.replaceAll("~", "h");
     // Replace "a" with "P" for AM/PM markers
-    bootstrap_format = bootstrap_format.replaceAll("a", "P");
+    format = format.replaceAll("a", "P");
 
     // If there are at least 3 Ms there is month name in wording
-    if (bootstrap_format.contains("MMM")) {
+    if (format.contains("MMM")) {
       // Replace long date month "MMMM" with "MM"
-      bootstrap_format = bootstrap_format.replace("MMMM", "MM");
+      format = format.replace("MMMM", "MM");
       // Replace month name "MMM" with "M"
-      bootstrap_format = bootstrap_format.replace("MMM", "M");
+      format = format.replace("MMM", "M");
     } else {
       // Replace month number with leading 0 "MM" with "mm"
-      bootstrap_format = bootstrap_format.replace("MM", "mm");
+      format = format.replace("MM", "mm");
       // Replace month number "M" with "m"
-      bootstrap_format = bootstrap_format.replace("M", "m");
+      format = format.replace("M", "m");
     }
-    if (!bootstrap_format.contains("yy")) {
+    if (!format.contains("yy")) {
       // Replace full year format "y" with "yyyy"
-      bootstrap_format = bootstrap_format.replace("y", "yyyy");
+      format = format.replace("y", "yyyy");
     }
+    return format;
+  }
 
-    return bootstrap_format;
+  public static String toGwtDatetimeFormat(String format) {
+    assert !format.contains("~");
+    // Replace long day name "EEEE" with "DD"
+    format = format.replace("DD", "EEEE");
+    // Replace short day name "EE" with "DD"
+    format = format.replaceAll("D", "EEE");
+    // Replace "H" with "h" and vice versa
+    format = format.replaceAll("h", "~");
+    format = format.replaceAll("H", "h");
+    format = format.replaceAll("~", "H");
+    // Replace "a" with "P" for AM/PM markers
+    format = format.replaceAll("P", "a");
+    // Replace long date month "MMMM" with "MM"
+    format = format.replace("MM", "~~~~");
+    // Replace month name "MMM" with "M"
+    format = format.replace("M", "MMM");
+    format = format.replace("~~~~", "MMMM");
+    // Replace month number with leading 0 "MM" with "mm"
+    format = format.replace("mm", "MM");
+    // Replace month number "M" with "m"
+    format = format.replace("m", "M");
+    // Replace minutes "m" with "i"
+    format = format.replaceAll("i", "m");
+    // Replace full year format "y" with "yyyy"
+    format = format.replace("yyyy", "y");
+    return format;
   }
 
   /**
@@ -649,11 +671,15 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public Date getValue() {
-    if (textBox.getText().isEmpty()) {
-      return null;
+    if (isAttached()) {
+      if (textBox.getText().isEmpty()) {
+        return null;
+      }
+      JsDate jsDate = datetimepicker("getDate").cast();
+      return jsDate != null ? new Date((long) jsDate.getTime()) : null;
+    } else {
+      return currentValue;
     }
-    JsDate jsDate = $(this).datetimepicker("getDate").cast();
-    return jsDate != null ? new Date((long) jsDate.getTime()) : null;
   }
 
   public String getBaseValue() {
@@ -682,28 +708,53 @@ public class DateTimePickerBase extends Widget
    */
   @Override
   public void setValue(Date value, boolean fireEvents) {
+    currentValue = null;
     errorHandlerMixin.clearErrors();
-    $(this).datetimepicker("update", JsDateHelper.create(value));
+    if (isAttached()) {
+      datetimepicker("update", JsDateHelper.create(value));
+    } else if (value == null) {
+      currentValue = null;
+    } else {
+      DateTimeFormat dateTimeFormat = DateTimeFormat.getFormat(toGwtDatetimeFormat(format));
+      String formatted = dateTimeFormat.format(value);
+      textBox.setText(formatted);
+      currentValue = dateTimeFormat.parse(formatted);
+    }
+    if (value == null) {
+      textBox.setText("");
+    }
 
     if (fireEvents) {
-      ValueChangeEvent.fire(this, value);
+      ValueChangeEvent.fire(this, getValue());
     }
   }
 
   @Override
   protected void onLoad() {
     super.onLoad();
-    applyOptions();
+    datetimepicker(createOptions()).on("show", (e, param1) -> onShow(e)).on("hide", (e1, param1) -> onHide(e1))
+        .on("changeDate", (e2, param1) -> onChangeDate(e2)).on("changeYear", (e3, param1) -> onChangeYear(e3))
+        .on("changeMonth", (e4, param1) -> onChangeMonth(e4)).on("outOfRange", (e5, param1) -> onOutOfRange(e5));
+    setValue(currentValue);
+  }
+
+  @Override
+  protected void onUnload() {
+    currentValue = getValue();
+    super.onUnload();
+    destroy();
   }
 
   public void remove() {
-    executeCmd("remove");
+    datetimepicker("remove");
   }
 
   public void applyOptions() {
-    // If configuring not for the first time, datetimepicker must be removed first.
-    remove();
-    $(this).datetimepicker(createOptions());
+    if (isAttached()) {
+      // If configuring not for the first time, datetimepicker must be removed first.
+      remove();
+      datetimepicker(createOptions());
+    }
   }
 
   protected JsPropertyMap createOptions() {
@@ -730,23 +781,26 @@ public class DateTimePickerBase extends Widget
 
   public void destroy() {
     remove();
-    $(this).off("show");
-    $(this).off("hide");
-    $(this).off("changeDate");
-    $(this).off("changeYear");
-    $(this).off("changeMonth");
-    $(this).off("outOfRange");
+    $(this).off("show").off("hide").off("changeDate").off("changeYear").off("changeMonth").off("outOfRange");
   }
 
-  protected void executeCmd(String cmd) {
-    $(this).datetimepicker(cmd);
+  protected DateTimePickerJQuery datetimepicker(String cmd) {
+    return $(this).datetimepicker(cmd);
+  }
+
+  protected DateTimePickerJQuery datetimepicker(Object cmd) {
+    return $(this).datetimepicker(cmd);
+  }
+
+  protected DateTimePickerJQuery datetimepicker(String cmd, Object value) {
+    return $(this).datetimepicker(cmd, value);
   }
 
   protected String toDaysOfWeekDisabledString(DateTimePickerDayOfWeek... dateTimePickerDayOfWeeks) {
     daysOfWeekDisabled = dateTimePickerDayOfWeeks;
     if (dateTimePickerDayOfWeeks != null) {
       return Stream.of(dateTimePickerDayOfWeeks).map(DateTimePickerDayOfWeek::getValue).map(String::valueOf)
-                 .collect(Collectors.joining(","));
+          .collect(Collectors.joining(","));
     }
     return "";
   }

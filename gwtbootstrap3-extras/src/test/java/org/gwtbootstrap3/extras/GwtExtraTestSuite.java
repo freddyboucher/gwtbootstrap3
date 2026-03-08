@@ -25,6 +25,7 @@ import junit.framework.Test;
 import junit.framework.TestCase;
 import org.gwtbootstrap3.extras.bootbox.client.BootboxTest;
 import org.gwtbootstrap3.extras.datepicker.client.ui.DatePickerTest;
+import org.gwtbootstrap3.extras.datetimepicker.client.ui.DateTimePickerTest;
 import org.gwtbootstrap3.extras.fullcalendar.client.ui.FullCalendarTest;
 import org.gwtbootstrap3.extras.notify.client.ui.NotifyTest;
 import org.gwtbootstrap3.extras.select.client.ui.SelectTest;
@@ -39,6 +40,7 @@ public class GwtExtraTestSuite extends TestCase {
     suite.addTestSuite(SelectTest.class);
     suite.addTestSuite(NotifyTest.class);
     suite.addTestSuite(DatePickerTest.class);
+    suite.addTestSuite(DateTimePickerTest.class);
     suite.addTestSuite(SliderTest.class);
     suite.addTestSuite(RangeSliderTest.class);
     suite.addTestSuite(FullCalendarTest.class);
