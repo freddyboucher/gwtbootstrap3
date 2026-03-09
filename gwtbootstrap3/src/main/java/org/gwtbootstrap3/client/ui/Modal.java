@@ -20,9 +20,6 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.user.client.ui.RootPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.web.bindery.event.shared.HandlerRegistration;
@@ -35,7 +32,7 @@ import org.gwtbootstrap3.client.shared.event.ModalShowEvent;
 import org.gwtbootstrap3.client.shared.event.ModalShowHandler;
 import org.gwtbootstrap3.client.shared.event.ModalShownEvent;
 import org.gwtbootstrap3.client.shared.event.ModalShownHandler;
-import org.gwtbootstrap3.client.shared.js.JQuery;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.modal.ModalContent;
 import org.gwtbootstrap3.client.ui.base.modal.ModalDialog;
@@ -91,23 +88,14 @@ import org.gwtbootstrap3.client.ui.html.Div;
  */
 public class Modal extends Div implements IsClosable {
 
-  private static final String TOGGLE = "toggle";
-  private static final String HIDE = "hide";
-  private static final String SHOW = "show";
-
   private final ModalContent content = new ModalContent();
   private final ModalDialog dialog = new ModalDialog();
   private ModalHeader header = new ModalHeader();
 
   private HandlerRegistration removeOnHideHandlerReg;
 
-  private boolean hideOtherModals;
-
   public Modal() {
     setStyleName(Styles.MODAL);
-
-    // Set the z-index to match bootstrap's .modal
-    getElement().getStyle().setZIndex(1050);
 
     content.add(header);
     dialog.add(content);
@@ -127,13 +115,19 @@ public class Modal extends Div implements IsClosable {
   @Override
   protected void onLoad() {
     super.onLoad();
-    bindJavaScriptEvents();
+    asHTMLElement().addEventListener("show.bs.modal", this::onShow);
+    asHTMLElement().addEventListener("shown.bs.modal", this::onShown);
+    asHTMLElement().addEventListener("hide.bs.modal", this::onHide);
+    asHTMLElement().addEventListener("hidden.bs.modal", this::onHidden);
   }
 
   @Override
   protected void onUnload() {
     super.onUnload();
-    unbindAllHandlers();
+    asHTMLElement().removeEventListener("show.bs.modal", this::onShow);
+    asHTMLElement().removeEventListener("shown.bs.modal", this::onShown);
+    asHTMLElement().removeEventListener("hide.bs.modal", this::onHide);
+    asHTMLElement().removeEventListener("hidden.bs.modal", this::onHidden);
   }
 
   @Override
@@ -167,15 +161,6 @@ public class Modal extends Div implements IsClosable {
   }
 
   /**
-   * If set to true, when the modal is shown it will force hide all other modals
-   *
-   * @param hideOtherModals - true to force hide other modals, false to keep them shown
-   */
-  public void setHideOtherModals(boolean hideOtherModals) {
-    this.hideOtherModals = hideOtherModals;
-  }
-
-  /**
    * If set to true, will remove the modal from the DOM completely and unbind any events to the modal
    *
    * @param removeOnHide - true to remove modal and unbind events on hide, false to keep it in the DOM
@@ -199,11 +184,11 @@ public class Modal extends Div implements IsClosable {
    * @param fade If {@code true} modal will fade in/out
    */
   public void setFade(boolean fade) {
-    if (fade) {
-      addStyleName(Styles.FADE);
-    } else {
-      removeStyleName(Styles.FADE);
-    }
+    setStyleName(Styles.FADE, fade);
+  }
+
+  public void setCentered(boolean centered) {
+    dialog.setCentered(centered);
   }
 
   /**
@@ -230,16 +215,20 @@ public class Modal extends Div implements IsClosable {
   }
 
   public void toggle() {
-    modal(getElement(), TOGGLE);
+    asBootstrapModal().toggle();
   }
 
   public void show() {
     checkIsAttached();
-    modal(getElement(), SHOW);
+    asBootstrapModal().show();
+  }
+
+  public bootstrap.Modal asBootstrapModal() {
+    return bootstrap.Modal.getOrCreateInstance(this);
   }
 
   public void hide() {
-    modal(getElement(), HIDE);
+    asBootstrapModal().hide();
   }
 
   public HandlerRegistration addShowHandler(ModalShowHandler modalShowHandler) {
@@ -266,9 +255,6 @@ public class Modal extends Div implements IsClosable {
    * @see ModalShowEvent
    */
   protected void onShow(Event evt) {
-    if (hideOtherModals) {
-      hideOtherModals();
-    }
     fireEvent(new ModalShowEvent(this, evt));
   }
 
@@ -309,33 +295,6 @@ public class Modal extends Div implements IsClosable {
     if (!isAttached()) {
       RootPanel.get().add(this);
     }
-  }
-
-  private void bindJavaScriptEvents() {
-    $(this).on("show.bs.modal", (evt, param1) -> onShow(evt));
-    $(this).on("shown.bs.modal", (evt, param1) -> onShown(evt));
-    $(this).on("hide.bs.modal", (evt, param1) -> onHide(evt));
-    $(this).on("hidden.bs.modal", (evt, param1) -> onHidden(evt));
-  }
-
-  private void modal(Element e, String arg) {
-    $(e).modal(arg);
-  }
-
-  // Will iterate over all the modals, if they are visible it will hide them
-  private void hideOtherModals() {
-    JQuery hasfade = $(".modal.in.fade");
-    hasfade.removeClass("fade");
-    $(".modal.in").modal("hide");
-    hasfade.addClass("fade");
-  }
-
-  // Unbinds all the handlers
-  private void unbindAllHandlers() {
-    $(this).off("show.bs.modal");
-    $(this).off("shown.bs.modal");
-    $(this).off("hide.bs.modal");
-    $(this).off("hidden.bs.modal");
   }
 
   public ModalHeader getHeader() {

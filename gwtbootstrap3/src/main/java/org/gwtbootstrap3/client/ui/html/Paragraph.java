@@ -22,19 +22,16 @@ package org.gwtbootstrap3.client.ui.html;
 
 import com.google.gwt.dom.client.ParagraphElement;
 import org.gwtbootstrap3.client.ui.base.HasAlignment;
-import org.gwtbootstrap3.client.ui.base.HasEmphasis;
+import org.gwtbootstrap3.client.ui.base.HasTextColor;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
-import org.gwtbootstrap3.client.ui.base.mixin.HTMLMixin;
 import org.gwtbootstrap3.client.ui.constants.Alignment;
-import org.gwtbootstrap3.client.ui.constants.Emphasis;
+import org.gwtbootstrap3.client.ui.constants.TextColor;
 import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
 
 /**
  * @author Sven Jacobs
  */
-public class Paragraph extends HTMLPanel implements HasAlignment, HasEmphasis {
-
-  private final HTMLMixin<Paragraph> textMixin = new HTMLMixin<>(this);
+public class Paragraph extends HTMLPanel implements HasAlignment, HasTextColor {
 
   public Paragraph() {
     this("");
@@ -42,23 +39,8 @@ public class Paragraph extends HTMLPanel implements HasAlignment, HasEmphasis {
 
   public Paragraph(String html) {
     super(ParagraphElement.TAG, html);
+    // This is needed when embedding a <p> element.
     setHTML(html);
-  }
-
-  public void setText(String text) {
-    textMixin.setText(text);
-  }
-
-  public String getText() {
-    return textMixin.getText();
-  }
-
-  public String getHTML() {
-    return textMixin.getHTML();
-  }
-
-  public void setHTML(String html) {
-    textMixin.setHTML(html);
   }
 
   @Override
@@ -72,12 +54,12 @@ public class Paragraph extends HTMLPanel implements HasAlignment, HasEmphasis {
   }
 
   @Override
-  public void setEmphasis(Emphasis emphasis) {
-    StyleHelper.addUniqueEnumStyleName(this, Emphasis.class, emphasis);
+  public void setTextColor(TextColor textColor) {
+    StyleHelper.addUniqueEnumStyleName(this, TextColor.class, textColor);
   }
 
   @Override
-  public Emphasis getEmphasis() {
-    return Emphasis.fromStyleName(getStyleName());
+  public TextColor getTextColor() {
+    return TextColor.fromStyleName(getStyleName());
   }
 }

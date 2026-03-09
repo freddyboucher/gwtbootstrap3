@@ -56,10 +56,6 @@ public class Pre extends AbstractTextWidget {
    * @param scrollable If true sets a max-height of 350px and provides a y-axis scrollbar
    */
   public void setScrollable(boolean scrollable) {
-    if (scrollable) {
-      addStyleName(Styles.PRE_SCROLLABLE);
-    } else {
-      removeStyleName(Styles.PRE_SCROLLABLE);
-    }
+    setStyleName(Styles.PRE_SCROLLABLE, scrollable);
   }
 }

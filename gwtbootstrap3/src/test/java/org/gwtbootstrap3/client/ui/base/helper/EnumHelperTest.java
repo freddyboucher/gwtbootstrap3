@@ -25,7 +25,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.junit.Assert.assertThat;
 
-import org.gwtbootstrap3.client.ui.constants.Pull;
+import org.gwtbootstrap3.client.ui.constants.Float;
 import org.junit.Test;
 
 /**
@@ -35,12 +35,12 @@ public class EnumHelperTest {
 
   @Test
   public void testFromStyleName() {
-    assertThat(fromStyleName("123 pull-left abc", Pull.class, null), is(Pull.LEFT));
-    assertThat(fromStyleName("123 pull-right abc", Pull.class, null), is(Pull.RIGHT));
-    assertThat(fromStyleName("pull-left pull-right abc", Pull.class, null), is(Pull.LEFT));
-    assertThat(fromStyleName("123 abc", Pull.class, null), is(nullValue()));
-    assertThat(fromStyleName("123 abc", Pull.class, Pull.LEFT), is(Pull.LEFT));
+    assertThat(fromStyleName("123 pull-left abc", Float.class, null), is(Float.START));
+    assertThat(fromStyleName("123 pull-right abc", Float.class, null), is(Float.END));
+    assertThat(fromStyleName("pull-left pull-right abc", Float.class, null), is(Float.START));
+    assertThat(fromStyleName("123 abc", Float.class, null), is(nullValue()));
+    assertThat(fromStyleName("123 abc", Float.class, Float.START), is(Float.START));
     assertThat(fromStyleName("123 abc", null, null), is(nullValue()));
-    assertThat(fromStyleName(null, Pull.class, null), is(nullValue()));
+    assertThat(fromStyleName(null, Float.class, null), is(nullValue()));
   }
 }

@@ -25,17 +25,17 @@ package org.gwtbootstrap3.client.ui.constants;
  */
 public class Attributes {
 
-  public static final String DATA_BACKDROP = "data-backdrop";
-  public static final String DATA_DISMISS = "data-dismiss";
-  public static final String DATA_KEYBOARD = "data-keyboard";
-  public static final String DATA_LOADING_TEXT = "data-loading-text";
-  public static final String DATA_SPY = "data-spy";
-  public static final String DATA_TARGET = "data-target";
-  public static final String DATA_TOGGLE = "data-toggle";
-  public static final String DATA_PARENT = "data-parent";
-  public static final String DATA_SLIDE_TO = "data-slide-to";
-  public static final String DATA_RIDE = "data-ride";
-  public static final String DATA_SLIDE = "data-slide";
+  public static final String DATA_BACKDROP = "data-bs-backdrop";
+  public static final String DATA_DISMISS = "data-bs-dismiss";
+  public static final String DATA_KEYBOARD = "data-bs-keyboard";
+  public static final String DATA_LOADING_TEXT = "data-bs-loading-text";
+  public static final String DATA_SPY = "data-bs-spy";
+  public static final String DATA_TARGET = "data-bs-target";
+  public static final String DATA_TOGGLE = "data-bs-toggle";
+  public static final String DATA_PARENT = "data-bs-parent";
+  public static final String DATA_SLIDE_TO = "data-bs-slide-to";
+  public static final String DATA_RIDE = "data-bs-ride";
+  public static final String DATA_SLIDE = "data-bs-slide";
 
   public static final String FOR = "for";
 

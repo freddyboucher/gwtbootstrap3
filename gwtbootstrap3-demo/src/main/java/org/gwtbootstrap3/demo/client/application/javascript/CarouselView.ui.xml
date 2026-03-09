@@ -21,13 +21,11 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="Carousel"/>
+    <b:Heading size="H1" text="Carousel"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <b:Carousel b:id="carousel-basic">
           <b:CarouselIndicators>
             <b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="0" active="true"/>
@@ -35,45 +33,49 @@
             <b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="2"/>
           </b:CarouselIndicators>
           <b:CarouselInner>
-            <b:CarouselSlide active="true">
-              <b:Image width="100%" url="images/carousel1.png"/>
-            </b:CarouselSlide>
-            <b:CarouselSlide>
-              <b:Image width="100%" url="images/carousel2.png"/>
-            </b:CarouselSlide>
-            <b:CarouselSlide>
-              <b:Image width="100%" url="images/carousel3.png"/>
-            </b:CarouselSlide>
+            <b:CarouselItem active="true">
+              <b:Image addStyleNames="d-block w-100" url="images/carousel1.png"/>
+            </b:CarouselItem>
+            <b:CarouselItem>
+              <b:Image addStyleNames="d-block w-100" url="images/carousel2.png"/>
+            </b:CarouselItem>
+            <b:CarouselItem>
+              <b:Image addStyleNames="d-block w-100" url="images/carousel3.png"/>
+            </b:CarouselItem>
           </b:CarouselInner>
-          <b:CarouselControl href="#carousel-basic" prev="true" text="Previous" iconType="CHEVRON_CIRCLE_LEFT"/>
-          <b:CarouselControl href="#carousel-basic" next="true" text="Next" iconType="CHEVRON_CIRCLE_RIGHT"/>
+          <b:CarouselControl href="#carousel-basic" prev="true" text="Previous"/>
+          <b:CarouselControl href="#carousel-basic" next="true" text="Next"/>
         </b:Carousel>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Carousel b:id="carousel-basic"&gt;\n
-          \s\s&lt;b:CarouselIndicators&gt;\n
-          \s\s\s\s&lt;b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="0" active="true"/&gt;\n
-          \s\s\s\s&lt;b:CarouselIndicator dataTarget="#carousel-basic"
-          dataSlideTo="1"/&gt;\n
-          \s\s\s\s&lt;b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="2"/&gt;\n
-          \s\s&lt;/b:CarouselIndicators&gt;\n
-          \s\s&lt;b:CarouselInner&gt;\n
-          \s\s\s\s&lt;b:CarouselSlide active="true"&gt;\n
-          \s\s\s\s\s\s&lt;b:Image url=".../&gt;\n
-          \s\s\s\s&lt;/b:CarouselSlide&gt;\n
-          \s\s&lt;/b:CarouselInner&gt;\n
-          \s\s&lt;b:CarouselControl href="#carousel-basic" prev="true" text="Previous" iconType="..."/&gt;\n
-          \s\s&lt;b:CarouselControl href="#carousel-basic" next="true" text="Next" iconType="..."/&gt;\n &lt;/b:Carousel&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Carousel b:id="carousel-basic">\n
+\s<b:CarouselIndicators>\n
+\s\s<b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="0" active="true"/>\n
+\s\s<b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="1"/>\n
+\s\s<b:CarouselIndicator dataTarget="#carousel-basic" dataSlideTo="2"/>\n
+\s</b:CarouselIndicators>\n
+\s<b:CarouselInner>\n
+\s\s<b:CarouselItem active="true">\n
+\s\s\s<b:Image addStyleNames="d-block w-100" url="images/carousel1.png"/>\n
+\s\s</b:CarouselItem>\n
+\s\s<b:CarouselItem>\n
+\s\s\s<b:Image addStyleNames="d-block w-100" url="images/carousel2.png"/>\n
+\s\s</b:CarouselItem>\n
+\s\s<b:CarouselItem>\n
+\s\s\s<b:Image addStyleNames="d-block w-100" url="images/carousel3.png"/>\n
+\s\s</b:CarouselItem>\n
+\s</b:CarouselInner>\n
+\s<b:CarouselControl href="#carousel-basic" prev="true" text="Previous"/>\n
+\s<b:CarouselControl href="#carousel-basic" next="true" text="Next"/>\n
+</b:Carousel>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="With Captions"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="With Captions"/>
+      <b:CardBody>
         <b:Carousel b:id="carousel-captions">
           <b:CarouselIndicators>
             <b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="0" active="true"/>
@@ -81,56 +83,69 @@
             <b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="2"/>
           </b:CarouselIndicators>
           <b:CarouselInner>
-            <b:CarouselSlide active="true">
-              <b:Image width="100%" url="images/carousel1.png"/>
+            <b:CarouselItem active="true">
+              <b:Image addStyleNames="d-block w-100" url="images/carousel1.png"/>
               <b:CarouselCaption>
                 <b:Heading size="H3" text="Slide 1"/>
                 <html:Paragraph text="Caption!"/>
               </b:CarouselCaption>
-            </b:CarouselSlide>
-            <b:CarouselSlide>
-              <b:Image width="100%" url="images/carousel2.png"/>
+            </b:CarouselItem>
+            <b:CarouselItem>
+              <b:Image addStyleNames="d-block w-100" url="images/carousel2.png"/>
               <b:CarouselCaption>
                 <b:Heading size="H3" text="Slide 2"/>
                 <html:Paragraph text="Caption!"/>
               </b:CarouselCaption>
-            </b:CarouselSlide>
-            <b:CarouselSlide>
-              <b:Image width="100%" url="images/carousel3.png"/>
+            </b:CarouselItem>
+            <b:CarouselItem>
+              <b:Image addStyleNames="d-block w-100" url="images/carousel3.png"/>
               <b:CarouselCaption>
                 <b:Heading size="H3" text="Slide 3"/>
                 <html:Paragraph text="Caption!"/>
               </b:CarouselCaption>
-            </b:CarouselSlide>
+            </b:CarouselItem>
           </b:CarouselInner>
-          <b:CarouselControl href="#carousel-captions" prev="true" text="Previous" iconType="CHEVRON_CIRCLE_LEFT"/>
-          <b:CarouselControl href="#carousel-captions" next="true" text="Next" iconType="CHEVRON_CIRCLE_RIGHT"/>
+          <b:CarouselControl href="#carousel-captions" prev="true" text="Previous"/>
+          <b:CarouselControl href="#carousel-captions" next="true" text="Next"/>
         </b:Carousel>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Carousel b:id="carousel-captions"&gt;\n
-          \s\s&lt;b:CarouselIndicators&gt;\n
-          \s\s\s\s&lt;b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="0"
-          active="true"/&gt;\n
-          \s\s\s\s&lt;b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="1"/&gt;\n
-          \s\s\s\s&lt;b:CarouselIndicator dataTarget="#carousel-captions"
-          dataSlideTo="2"/&gt;\n
-          \s\s&lt;/b:CarouselIndicators&gt;\n
-          \s\s&lt;b:CarouselInner&gt;\n
-          \s\s\s\s&lt;b:CarouselSlide active="true"&gt;\n
-          \s\s\s\s\s\s&lt;b:Image url=".../&gt;\n
-          \s\s\s\s\s\s&lt;b:CarouselCaption&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:Heading size="..." text="..."/&gt;\n
-          \s\s\s\s\s\s\s\s&lt;html:Paragraph text="..."/&gt;\n
-          \s\s\s\s\s\s&lt;/b:CarouselCaption&gt;\n
-          \s\s\s\s&lt;/b:CarouselSlide&gt;\n
-          \s\s&lt;/b:CarouselInner&gt;\n
-          \s\s&lt;b:CarouselControl href="#carousel-captions" prev="true" text="Previous" iconType="..."/&gt;\n
-          \s\s&lt;b:CarouselControl href="#carousel-captions" next="true" text="Next" iconType="..."/&gt;\n &lt;/b:Carousel&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Carousel b:id="carousel-captions">\n
+\s<b:CarouselIndicators>\n
+\s\s<b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="0" active="true"/>\n
+\s\s<b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="1"/>\n
+\s\s<b:CarouselIndicator dataTarget="#carousel-captions" dataSlideTo="2"/>\n
+\s</b:CarouselIndicators>\n
+\s<b:CarouselInner>\n
+\s\s<b:CarouselItem active="true">\n
+\s\s\s<b:Image addStyleNames="d-block w-100" url="images/carousel1.png"/>\n
+\s\s\s<b:CarouselCaption>\n
+\s\s\s\s<b:Heading size="H3" text="Slide 1"/>\n
+\s\s\s\s<html:Paragraph text="Caption!"/>\n
+\s\s\s</b:CarouselCaption>\n
+\s\s</b:CarouselItem>\n
+\s\s<b:CarouselItem>\n
+\s\s\s<b:Image addStyleNames="d-block w-100" url="images/carousel2.png"/>\n
+\s\s\s<b:CarouselCaption>\n
+\s\s\s\s<b:Heading size="H3" text="Slide 2"/>\n
+\s\s\s\s<html:Paragraph text="Caption!"/>\n
+\s\s\s</b:CarouselCaption>\n
+\s\s</b:CarouselItem>\n
+\s\s<b:CarouselItem>\n
+\s\s\s<b:Image addStyleNames="d-block w-100" url="images/carousel3.png"/>\n
+\s\s\s<b:CarouselCaption>\n
+\s\s\s\s<b:Heading size="H3" text="Slide 3"/>\n
+\s\s\s\s<html:Paragraph text="Caption!"/>\n
+\s\s\s</b:CarouselCaption>\n
+\s\s</b:CarouselItem>\n
+\s</b:CarouselInner>\n
+\s<b:CarouselControl href="#carousel-captions" prev="true" text="Previous"/>\n
+\s<b:CarouselControl href="#carousel-captions" next="true" text="Next"/>\n
+</b:Carousel>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
@@ -53,8 +54,8 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
     if (JQuery.jQuery == null) {
       addScript("jquery-3.7.1.min.cache.js", false);
     }
-    if (JQuery.jQuery == null || JQuery.jQuery.asPropertyMap().getAsAny("fn").asPropertyMap().get("emulateTransitionEnd") == null) {
-      addScript("bootstrap-3.4.1.min.cache.js", true);
+    if (JQuery.jQuery == null || Js.asPropertyMap(DomGlobal.window).get("bootstrap") == null) {
+      addScript("bootstrap.bundle-5.3.8.min.cache.js", true);
     }
 
     // ensure URLS is populated by extras modules before loading scripts
@@ -87,7 +88,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
 
               @Override
               public void onSuccess(Void result) {
-                script.loaded = true;
+                script.setLoaded(true);
                 if (!script.async) {
                   loadScripts();
                 }
@@ -97,7 +98,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
               }
             }).inject();
       } else {
-        script.loaded = true;
+        script.setLoaded(true);
       }
       if (existingLink != null || script.async) {
         loadScripts();
@@ -107,6 +108,16 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
 
   public static void addScript(String script, boolean async) {
     URLS.add(new Script(script, async));
+  }
+
+  public static void addScript(String script, boolean async, Runnable onLoaded) {
+    URLS.add(new Script(script, async) {
+      @Override
+      public void setLoaded(boolean loaded) {
+        super.setLoaded(loaded);
+        onLoaded.run();
+      }
+    });
   }
 
   private static class Script {
@@ -132,6 +143,10 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
     @Override
     public int hashCode() {
       return Objects.hashCode(script);
+    }
+
+    public void setLoaded(boolean loaded) {
+      this.loaded = loaded;
     }
   }
 

@@ -11,22 +11,24 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html">
 
   <html:Div>
-    <b:Jumbotron>
-      <b:Heading size="H1" text="Demo for GwtBootstrap3"/>
+    <html:Div addStyleNames="p-5 mb-4 bg-body-tertiary rounded-3">
+      <b:Container fluid="true" addStyleNames="py-5">
+        <b:Heading size="H1" text="Demo for GwtBootstrap3" addStyleNames="display-5 fw-bold"/>
 
-      <html:Paragraph>
-        A
-        <a href="http://gwtproject.org/">GWT</a>
-        wrapper for
-        <a href="http://getbootstrap.com/">Bootstrap</a>
-      </html:Paragraph>
+        <html:Paragraph addStyleNames="col-md-8 fs-4">
+          A
+          <a href="http://gwtproject.org/">GWT</a>
+          wrapper for
+          <a href="http://getbootstrap.com/">Bootstrap</a>
+        </html:Paragraph>
 
-      <html:Paragraph>
-        This is the demo for
-        <a href="https://github.com/freddyboucher/gwtbootstrap3">GwtBootstrap3</a>
+        <html:Paragraph addStyleNames="col-md-8 fs-5">
+          This is the demo for
+          <a href="https://github.com/freddyboucher/gwtbootstrap3">GwtBootstrap3</a>
         version 5.3.8.0-SNAPSHOT. For previous releases please go to:
-        <a href="https://github.com/freddyboucher/gwtbootstrap3/releases">Previous Releases</a>
-      </html:Paragraph>
-    </b:Jumbotron>
+          <a href="https://github.com/freddyboucher/gwtbootstrap3/releases">Previous Releases</a>
+        </html:Paragraph>
+      </b:Container>
+    </html:Div>
   </html:Div>
 </ui:UiBinder>

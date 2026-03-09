@@ -30,8 +30,7 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
 public enum ButtonSize implements Size, Style.HasCssName {
   LARGE("btn-lg"),
   DEFAULT(""),
-  SMALL("btn-sm"),
-  EXTRA_SMALL("btn-xs");
+  SMALL("btn-sm");
 
   private final String cssClass;
 

@@ -20,19 +20,20 @@ package org.gwtbootstrap3.client.ui.base;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.JQuery.$;
-
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.safehtml.shared.SafeHtml;
-import com.google.gwt.user.client.Timer;
+import com.google.gwt.safehtml.shared.annotations.IsSafeHtml;
 import com.google.gwt.user.client.ui.HasOneWidget;
 import com.google.gwt.user.client.ui.HasWidgets;
 import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.web.bindery.event.shared.HandlerRegistration;
+import elemental2.core.Global;
 import elemental2.dom.Event;
+import elemental2.dom.HTMLElement;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 import jsinterop.base.Js;
 import jsinterop.base.JsPropertyMap;
 import org.gwtbootstrap3.client.shared.event.HiddenEvent;
@@ -54,38 +55,13 @@ import org.gwtbootstrap3.client.ui.constants.Trigger;
  * @author Pontus Enmark
  * @author Steven Jardine
  */
-public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWidget, HasId, HasHover {
+public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWidget, HasId {
 
-  private static final String TOGGLE = "toggle";
-  private static final String SHOW = "show";
-  private static final String HIDE = "hide";
-  private static final String DESTROY = "destroy";
-
-  // Defaults from http://getbootstrap.com/javascript/#tooltips
-  private boolean isAnimated = true;
-  private boolean isHTML;
-  private Placement placement = Placement.TOP;
-  private Trigger trigger = Trigger.HOVER;
-  private String title = "";
-  private int hideDelayMs;
-  private int showDelayMs;
-  private String container;
-  private String selector;
-  private String viewportSelector = "body";
-  private int viewportPadding;
-
-  private String tooltipClassNames = "tooltip";
-  private String tooltipArrowClassNames = "tooltip-arrow";
-  private String tooltipInnerClassNames = "tooltip-inner";
-
-  private static final String DEFAULT_TEMPLATE = "<div class=\"{0}\"><div class=\"{1}\"></div><div class=\"{2}\"></div></div>";
-  private String alternateTemplate;
-
+  protected final JsPropertyMap options = JsPropertyMap.of();
   protected Widget widget;
   private String id;
   private final String dataTarget;
-  protected boolean initialized;
-  private boolean showing;
+  protected boolean showing;
 
   /**
    * Creates the empty Tooltip
@@ -178,33 +154,6 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
   }
 
   /**
-   * Add a tooltip arrow div class name
-   *
-   * @param tooltipArrowClassName a tooltip arrow div class name
-   */
-  public void addTooltipArrowClassName(String tooltipArrowClassName) {
-    tooltipArrowClassNames += " " + tooltipArrowClassName;
-  }
-
-  /**
-   * Add a tooltip div class name
-   *
-   * @param tooltipClassName a tooltip div class name
-   */
-  public void addTooltipClassName(String tooltipClassName) {
-    tooltipClassNames += " " + tooltipClassName;
-  }
-
-  /**
-   * Add a tooltip inner div class name
-   *
-   * @param tooltipInnerClassName a tooltip inner div class name
-   */
-  public void addTooltipInnerClassName(String tooltipInnerClassName) {
-    tooltipInnerClassNames += " " + tooltipInnerClassName;
-  }
-
-  /**
    * {@inheritDoc}
    */
   @Override
@@ -212,15 +161,13 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
     return widget;
   }
 
-  protected void bindJavaScriptEvents(Element e) {
-    $(e).on("show." + dataTarget, (evt, param1) -> onShow(evt));
-    $(e).on("shown." + dataTarget, (evt, param1) -> onShown(evt));
-    $(e).on("hide." + dataTarget, (evt, param1) -> onHide(evt));
-    $(e).on("hidden." + dataTarget, (evt, param1) -> onHidden(evt));
-    $(e).on("inserted." + dataTarget, (evt, param1) -> onInserted(evt));
+  protected void bindJavaScriptEvents() {
+    asHTMLElement().addEventListener("show." + dataTarget, this::onShow);
+    asHTMLElement().addEventListener("shown." + dataTarget, this::onShown);
+    asHTMLElement().addEventListener("hide." + dataTarget, this::onHide);
+    asHTMLElement().addEventListener("hidden." + dataTarget, this::onHidden);
+    asHTMLElement().addEventListener("inserted." + dataTarget, this::onInserted);
   }
-
-  protected abstract void call(String arg);
 
   /**
    * {@inheritDoc}
@@ -231,59 +178,9 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
   }
 
   /**
-   * Create the options for the tooltip.
-   */
-  protected void createOptions(Element e, boolean animation, boolean html, String selector, String trigger, int showDelay, int hideDelay,
-                               String container, String template, String viewportSelector, int viewportPadding) {
-    e.setAttribute("data-animation", Boolean.toString(animation));
-    e.setAttribute("data-delay", "{ \"show\": " + showDelay + ", \"hide\": " + hideDelay + " }");
-    e.setAttribute("data-html", Boolean.toString(html));
-    e.setAttribute("data-placement", getPlacementCssName());
-    e.setAttribute("data-template", template);
-    e.setAttribute("data-title", getTitle());
-    e.setAttribute("data-trigger", trigger);
-    e.setAttribute("data-viewport", "{ \"selector\": \"" + viewportSelector + "\", \"padding\": " + viewportPadding + " }");
-    if (selector != null) {
-      e.setAttribute("data-selector", selector);
-    }
-    if (container != null) {
-      e.setAttribute("data-container", container);
-    }
-  }
-
-  /**
    * Force the Tooltip to be destroyed
    */
-  public void destroy() {
-    call(DESTROY);
-    setInitialized(false);
-  }
-
-  /**
-   * Get the alternate template used to render the tooltip. If null,
-   * the default template will be used.
-   *
-   * @return String the alternate template used to render the tooltip
-   */
-  public String getAlternateTemplate() {
-    return alternateTemplate;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public String getContainer() {
-    return container;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public int getHideDelayMs() {
-    return hideDelayMs;
-  }
+  public abstract void destroy();
 
   /**
    * {@inheritDoc}
@@ -297,98 +194,6 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
    * {@inheritDoc}
    */
   @Override
-  public Placement getPlacement() {
-    return placement;
-  }
-
-  /**
-   * Gets the placement css name.
-   *
-   * @return the placement css name
-   */
-  private String getPlacementCssName() {
-    return placement == null ? Placement.TOP.getCssName() : placement.getCssName();
-  }
-
-  /**
-   * Get the tooltip's selector
-   *
-   * @return String the tooltip's selector
-   */
-  public String getSelector() {
-    return selector;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public int getShowDelayMs() {
-    return showDelayMs;
-  }
-
-  /**
-   * Gets the tooltip's display string
-   *
-   * @return String tooltip display string
-   */
-  public String getTitle() {
-    return title;
-  }
-
-  /**
-   * Get the tooltip arrow div class names
-   *
-   * @return String Get the tooltip arrow div class names
-   */
-  public String getTooltipArrowClassNames() {
-    return tooltipArrowClassNames;
-  }
-
-  /**
-   * Get the tooltip div class names
-   *
-   * @return String the tooltip div class names
-   */
-  public String getTooltipClassNames() {
-    return tooltipClassNames;
-  }
-
-  /**
-   * Get the tooltip inner div class names
-   *
-   * @return String the tooltip inner div class names
-   */
-  public String getTooltipInnerClassNames() {
-    return tooltipInnerClassNames;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Trigger getTrigger() {
-    return trigger;
-  }
-
-  /**
-   * @return the viewportPadding
-   */
-  public int getViewportPadding() {
-    return viewportPadding;
-  }
-
-  /**
-   * @return the viewportSelector
-   */
-  public String getViewportSelector() {
-    return viewportSelector;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public Widget getWidget() {
     return widget;
   }
@@ -396,37 +201,14 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
   /**
    * Force hide the Tooltip
    */
-  public void hide() {
-    call(HIDE);
-  }
+  public abstract void hide();
 
   /**
    * Initializes the tooltip for use.
    */
   public abstract void init();
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isAnimated() {
-    return isAnimated;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isHtml() {
-    return isHTML;
-  }
-
-  /**
-   * @return the initialized
-   */
-  public boolean isInitialized() {
-    return initialized;
-  }
+  public abstract boolean isInitialized();
 
   /**
    * {@inheritDoc}
@@ -523,50 +305,6 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
     widget.fireEvent(new ShownEvent(evt));
   }
 
-  protected String prepareTemplate() {
-    String template = null;
-    if (alternateTemplate == null) {
-      template = DEFAULT_TEMPLATE.replace("{0}", getTooltipClassNames());
-      template = template.replace("{1}", getTooltipArrowClassNames());
-      template = template.replace("{2}", getTooltipInnerClassNames());
-    } else {
-      template = alternateTemplate;
-    }
-    return template;
-  }
-
-  /**
-   * Reconfigures the tooltip.
-   *
-   * @deprecated will be removed after the next release.
-   */
-  public void reconfigure() {
-    // Do nothing. No longer necessary.
-  }
-
-  /**
-   * Recreate the tooltip/popover with a default dealy of 300ms between the call to destroy and init.
-   */
-  public void recreate() {
-    recreate(300);
-  }
-
-  /**
-   * Recreate the tooltip/popover. The delay is necessary because the destroy of the tooltip needs to be complete
-   * prior to calling init.
-   *
-   * @param delay the delay in ms between the call to destroy and init.
-   */
-  public void recreate(int delay) {
-    destroy();
-    new Timer() {
-      @Override
-      public void run() {
-        init();
-      }
-    }.schedule(delay);
-  }
-
   /**
    * {@inheritDoc}
    */
@@ -581,40 +319,24 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
     return true;
   }
 
-  /**
-   * Set the alternate template used to render the tooltip. The template should contain
-   * divs with classes 'tooltip', 'tooltip-inner', and 'tooltip-arrow'. If an alternate
-   * template is configured, the 'tooltipClassNames', 'tooltipArrowClassNames', and
-   * 'tooltipInnerClassNames' properties are not used.
-   *
-   * @param alternateTemplate the alternate template used to render the tooltip
-   */
-  public void setAlternateTemplate(String alternateTemplate) {
-    this.alternateTemplate = alternateTemplate;
-    if (initialized) {
-      updateString(widget.getElement(), "template", prepareTemplate());
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public void setContainer(String container) {
-    this.container = container;
-    if (initialized) {
-      updateString(widget.getElement(), "container", container);
+    options.set("container", container);
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setHideDelayMs(int hideDelayMs) {
-    this.hideDelayMs = hideDelayMs;
-    if (initialized) {
-      updateDelay(widget.getElement(), showDelayMs, hideDelayMs);
+  public void setSanitize(boolean sanitize) {
+    options.set("sanitize", sanitize);
+    if (isInitialized()) {
+      throw new UnsupportedOperationException();
+    }
+  }
+
+  public void setDelay(int delay) {
+    options.set("delay", JsPropertyMap.of("show", delay, "hide", delay));
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
@@ -624,11 +346,15 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
    * @param text String display string in HTML format
    */
   public void setHtml(SafeHtml html) {
+    setTitle(html == null ? "" : html.asString());
+  }
+
+  public void setHtml(@IsSafeHtml String html) {
     setIsHtml(true);
     if (html == null) {
       setTitle("");
     } else {
-      setTitle(html.asString());
+      setTitle(html);
     }
   }
 
@@ -643,43 +369,28 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
     }
   }
 
-  /**
-   * @param initialized the initialized to set
-   */
-  public void setInitialized(boolean initialized) {
-    this.initialized = initialized;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIsAnimated(boolean isAnimated) {
-    this.isAnimated = isAnimated;
-    if (initialized) {
-      updateBool(widget.getElement(), "animation", isAnimated);
+  public void setAnimation(boolean animation) {
+    options.set("animation", animation);
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public void setIsHtml(boolean isHTML) {
-    this.isHTML = isHTML;
-    if (initialized) {
-      updateBool(widget.getElement(), "html", isHTML);
+    options.set("html", isHTML);
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public void setPlacement(Placement placement) {
-    this.placement = placement;
-    if (initialized) {
-      updateString(widget.getElement(), "placement", getPlacementCssName());
+    if (placement == null) {
+      options.delete("placement");
+    } else {
+      options.set("placement", placement.getCssName());
+    }
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
@@ -689,20 +400,9 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
    * @param selector the tooltip's selector
    */
   public void setSelector(String selector) {
-    this.selector = selector;
-    if (initialized) {
-      updateString(widget.getElement(), "selector", selector);
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setShowDelayMs(int showDelayMs) {
-    this.showDelayMs = showDelayMs;
-    if (initialized) {
-      updateDelay(widget.getElement(), showDelayMs, hideDelayMs);
+    options.set("selector", selector);
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
@@ -722,71 +422,32 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
    * @param title String display string
    */
   public void setTitle(String title) {
-    this.title = title;
-    if (initialized) {
-      updateString(widget.getElement(), "title", this.title);
+    options.set("title", title);
+    if (isInitialized()) {
+      populateDataBsConfig();
       if (showing) {
-        updateTitleWhenShowing();
+        updateWhenShowing();
       }
     }
   }
 
-  /**
-   * Set the tooltip arrow div class names
-   *
-   * @param tooltipArrowClassNames the tooltip arrow div class names
-   */
-  public void setTooltipArrowClassNames(String tooltipArrowClassNames) {
-    this.tooltipArrowClassNames = tooltipArrowClassNames;
+  protected void populateDataBsConfig() {
+    getWidget().getElement().setAttribute("data-bs-config", Global.JSON.stringify(options));
   }
 
-  /**
-   * Set the tooltip div class names
-   *
-   * @param tooltipClassNames the tooltip div class names
-   */
-  public void setTooltipClassNames(String tooltipClassNames) {
-    this.tooltipClassNames = tooltipClassNames;
-  }
-
-  /**
-   * Set the tooltip inner div class names
-   *
-   * @param tooltipInnerClassNames the tooltip inner div class names
-   */
-  public void setTooltipInnerClassNames(String tooltipInnerClassNames) {
-    this.tooltipInnerClassNames = tooltipInnerClassNames;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setTrigger(Trigger trigger) {
-    this.trigger = trigger;
-    if (initialized) {
-      updateString(widget.getElement(), "trigger", trigger == null ? Trigger.HOVER.getCssName() : trigger.getCssName());
+  public void setTrigger(String trigger) {
+    if (trigger == null || trigger.isEmpty()) {
+      options.delete("trigger");
+    } else {
+      options.set("trigger", trigger.toLowerCase());
+    }
+    if (isInitialized()) {
+      populateDataBsConfig();
     }
   }
 
-  /**
-   * @param viewportPadding the viewportPadding to set
-   */
-  public void setViewportPadding(int viewportPadding) {
-    this.viewportPadding = viewportPadding;
-    if (initialized) {
-      updateViewport(getWidget().getElement(), viewportSelector, this.viewportPadding);
-    }
-  }
-
-  /**
-   * @param viewportSelector the viewportSelector to set
-   */
-  public void setViewportSelector(String viewportSelector) {
-    this.viewportSelector = viewportSelector;
-    if (initialized) {
-      updateViewport(getWidget().getElement(), this.viewportSelector, viewportPadding);
-    }
+  public void setTrigger(Trigger... triggers) {
+    setTrigger(triggers != null ? Arrays.stream(triggers).map(Trigger::getCssName).collect(Collectors.joining(" ")) : null);
   }
 
   /**
@@ -830,16 +491,12 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
   /**
    * Force show the Tooltip
    */
-  public void show() {
-    call(SHOW);
-  }
+  public abstract void show();
 
   /**
    * Toggle the Tooltip to either show/hide
    */
-  public void toggle() {
-    call(TOGGLE);
-  }
+  public abstract void toggle();
 
   /**
    * {@inheritDoc}
@@ -849,39 +506,13 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
     return asWidget().toString();
   }
 
-  private void updateBool(Element e, String option, boolean value) {
-    updateBool(dataTarget, e, option, value);
-  }
-
-  private static void updateBool(String dataTarget, Element e, String option, boolean value) {
-    Js.asPropertyMap($(e).data(dataTarget)).getAsAny("options").asPropertyMap().set(option, value);
-  }
-
-  private void updateDelay(Element e, int showDelay, int hideDelay) {
-    updateDelay(dataTarget, e, showDelay, hideDelay);
-  }
-
-  private static void updateDelay(String dataTarget, Element e, int showDelay, int hideDelay) {
-    Js.asPropertyMap($(e).data(dataTarget)).getAsAny("options").asPropertyMap()
-        .set("delay", JsPropertyMap.of("show", showDelay, "hide", hideDelay));
-  }
-
-  protected void updateString(Element e, String option, String value) {
-    updateString(dataTarget, e, option, value);
-  }
-
-  private static void updateString(String dataTarget, Element e, String option, String value) {
-    Js.asPropertyMap($(e).data(dataTarget)).getAsAny("options").asPropertyMap().set(option, value);
-  }
-
   /**
    * Update the title. This should only be called when the title is already showing. It causes a small flicker but
    * updates the title immediately.
    */
-  protected abstract void updateTitleWhenShowing();
+  protected abstract void updateWhenShowing();
 
-  private void updateViewport(Element e, String selector, int padding) {
-    Js.asPropertyMap($(e).data(dataTarget)).getAsAny("options").asPropertyMap()
-        .set("viewport", JsPropertyMap.of("selector", selector, "padding", padding));
+  public HTMLElement asHTMLElement() {
+    return Js.cast(getWidget().asWidget().getElement());
   }
 }

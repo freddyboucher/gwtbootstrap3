@@ -22,15 +22,11 @@
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="Typography" subText="Built in text support"/>
+    <b:Heading size="H1" text="Typography" subText="Built in text support"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Headings"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:Heading size="H6" subText="Test"/>
-        <b:Heading size="H1" text="Test"/>
+    <b:Card>
+      <b:CardHeader size="H3" text="Headings"/>
+      <b:CardBody>
         <b:Heading size="H1" text="h1. Bootstrap heading" subText="subtext"/>
         <b:Heading size="H2" text="h2. Bootstrap heading" subText="subtext"/>
         <b:Heading size="H3" text="h3. Bootstrap heading" subText="subtext"/>
@@ -39,226 +35,293 @@
         <b:Heading size="H6" text="h6. Bootstrap heading" subText="subtext"/>
         <b:Heading size="H6" subText="subtext" text="Test"/>
         <b:Heading size="H1">
-          <b:Icon type="GEAR"/>
+          <b:Icon type="_GEAR" margin="MX_1"/>
           <html:Text text="h1. Heading with Icon"/>
         </b:Heading>
         <b:Heading size="H1">
           <html:Text text="h1. Heading with Icon"/>
           <html:Small text=" Sub"/>
         </b:Heading>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Heading size="H1" subText="..."/&gt;\n &lt;b:Heading size="H2" subText="..."/&gt;\n &lt;b:Heading size="H3" subText="..."/&gt;\n &lt;b:Heading size="H4" subText="..."/&gt;\n &lt;b:Heading size="H5" subText="..."/&gt;\n &lt;b:Heading size="H6" subText="..."/&gt;\n\n &lt;b:Heading size="H1"&gt;\n
-          \s\s&lt;b:Icon type="..."/&gt;\n
-          \s\s&lt;html:Text type="..."/&gt;\n &lt;/b:Heading&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Heading size="H1" text="h1. Bootstrap heading" subText="subtext"/>\n
+<b:Heading size="H2" text="h2. Bootstrap heading" subText="subtext"/>\n
+<b:Heading size="H3" text="h3. Bootstrap heading" subText="subtext"/>\n
+<b:Heading size="H4" text="h4. Bootstrap heading" subText="subtext"/>\n
+<b:Heading size="H5" text="h5. Bootstrap heading" subText="subtext"/>\n
+<b:Heading size="H6" text="h6. Bootstrap heading" subText="subtext"/>\n
+<b:Heading size="H6" subText="subtext" text="Test"/>\n
+<b:Heading size="H1">\n
+\s<b:Icon type="_GEAR" iconMargin="MX_1"/>\n
+\s<html:Text text="h1. Heading with Icon"/>\n
+</b:Heading>\n
+<b:Heading size="H1">\n
+\s<html:Text text="h1. Heading with Icon"/>\n
+\s<html:Small text=" Sub"/>\n
+</b:Heading>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Body Copy"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Body Copy"/>
+      <b:CardBody>
         <b:Lead text="Make a paragraph stand out!"/>
         <html:Small text="This line of text is meant to be treated as fine print."/>
-        <html:ClearFix/>
+        <html:Br/>
         <html:Strong text="The following snippet of text is rendered as bold text."/>
-        <html:ClearFix/>
+        <html:Br/>
         <html:Italic text="The following snippet of text is rendered as italicized text."/>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Lead text=""/&gt;\n &lt;html:Small text=""/&gt;\n &lt;html:Strong text=""/&gt;\n &lt;html:Italic text=""/&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Lead text="Make a paragraph stand out!"/>\n
+<html:Small text="This line of text is meant to be treated as fine print."/>\n
+<html:Br/>\n
+<html:Strong text="The following snippet of text is rendered as bold text."/>\n
+<html:Br/>\n
+<html:Italic text="The following snippet of text is rendered as italicized text."/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Text Emphasis"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <html:Paragraph emphasis="MUTED">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph emphasis="PRIMARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph emphasis="SUCCESS">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph emphasis="INFO">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph emphasis="WARNING">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph emphasis="DANGER">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:Paragraph emphasis="MUTED"/&gt;\n &lt;html:Paragraph emphasis="PRIMARY"/&gt;\n &lt;html:Paragraph emphasis="SUCCESS"/&gt;\n &lt;html:Paragraph emphasis="INFO"/&gt;\n &lt;html:Paragraph emphasis="WARNING"/&gt;\n &lt;html:Paragraph emphasis="DANGER"/&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Text Color"/>
+      <b:CardBody>
+        <html:Paragraph textColor="PRIMARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="SECONDARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="SUCCESS">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="DANGER">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="WARNING">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="INFO">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="LIGHT">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="DARK">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="BODY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="BODY_SECONDARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="BODY_TERTIARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="BLACK">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="WHITE">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="BLACK_50">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textColor="WHITE_50">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<html:Paragraph textColor="PRIMARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="SECONDARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="SUCCESS">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="DANGER">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="WARNING">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="INFO">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="LIGHT">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="DARK">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="BODY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="BODY_SECONDARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="BODY_TERTIARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="BLACK">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="WHITE">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="BLACK_50">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textColor="WHITE_50">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Contextual Backgrounds"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <html:Paragraph contextualBackground="DEFAULT">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph contextualBackground="PRIMARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph contextualBackground="SUCCESS">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph contextualBackground="INFO">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph contextualBackground="WARNING">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-        <html:Paragraph contextualBackground="DANGER">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:Paragraph contextualBackground="DEFAULT"/&gt;\n &lt;html:Paragraph contextualBackground="PRIMARY"/&gt;\n &lt;html:Paragraph contextualBackground="SUCCESS"/&gt;\n &lt;html:Paragraph contextualBackground="INFO"/&gt;\n &lt;html:Paragraph contextualBackground="WARNING"/&gt;\n &lt;html:Paragraph contextualBackground="DANGER"/&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Color and background"/>
+      <b:CardBody>
+        <html:Paragraph textBgColor="PRIMARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="SECONDARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="SUCCESS">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="DANGER">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="WARNING">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="INFO">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="LIGHT">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        <html:Paragraph textBgColor="DARK">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<html:Paragraph textBgColor="PRIMARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="SECONDARY">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="SUCCESS">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="DANGER">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="WARNING">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="INFO">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="LIGHT">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>\n
+<html:Paragraph textBgColor="DARK">Fusce dapibus, tellus ac cursus commodo</html:Paragraph>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Text Alignment"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <html:Paragraph alignment="LEFT">Align Left</html:Paragraph>
-        <html:Paragraph alignment="CENTER">Align Center</html:Paragraph>
-        <html:Paragraph alignment="RIGHT">Align Right</html:Paragraph>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:Paragraph alignment="LEFT"/&gt;\n &lt;html:Paragraph alignment="CENTER"/&gt;\n &lt;html:Paragraph alignment="RIGHT"/&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Text Alignment"/>
+      <b:CardBody>
+        <html:Paragraph alignment="START">Start aligned text on all viewport sizes.</html:Paragraph>
+        <html:Paragraph alignment="CENTER">Center aligned text on all viewport sizes.</html:Paragraph>
+        <html:Paragraph alignment="END">End aligned text on all viewport sizes.</html:Paragraph>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<html:Paragraph alignment="START">Start aligned text on all viewport sizes.</html:Paragraph>\n
+<html:Paragraph alignment="CENTER">Center aligned text on all viewport sizes.</html:Paragraph>\n
+<html:Paragraph alignment="END">End aligned text on all viewport sizes.</html:Paragraph>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Abbreviations"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Abbreviations"/>
+      <b:CardBody>
         <g:HTMLPanel>
           An abbreviation of the word attribute is
           <b:Abbreviation title="attribute">attr.</b:Abbreviation>
         </g:HTMLPanel>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Abbreviation title=""/&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+An abbreviation of the word attribute is\n
+<b:Abbreviation title="attribute">attr.</b:Abbreviation>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Block Quotes"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:BlockQuote>
-          <html:Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere
-            erat a ante.
-          </html:Paragraph>
-        </b:BlockQuote>
-        <html:ClearFix/>
-        <b:BlockQuote>
-          <html:Paragraph>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere
-            erat a ante.
-          </html:Paragraph>
-          <html:Small>Someone Famous</html:Small>
-        </b:BlockQuote>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:BlockQuote&gt;\n
-          \s\s&lt;html:Paragraph/&gt;\n &lt;/b:BlockQuote&gt;\n
-        </d:PrettyPre>
-        <html:ClearFix/>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:BlockQuote&gt;\n
-          \s\s&lt;html:Paragraph/&gt;\n
-          \s\s&lt;html:Small/&gt;\n &lt;/b:BlockQuote&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Block Quotes"/>
+      <b:CardBody>
+        <b:Blockquote>
+          <html:Paragraph>A well-known quote, contained in a blockquote element.</html:Paragraph>
+        </b:Blockquote>
+        <html:Br/>
+        <b:Figure>
+          <b:Blockquote>
+            <html:Paragraph>A well-known quote, contained in a blockquote element.</html:Paragraph>
+          </b:Blockquote>
+          <b:Figcaption>
+            Someone famous in
+            <cite title="Source Title">Source Title</cite>
+          </b:Figcaption>
+        </b:Figure>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Blockquote>\n
+\s<html:Paragraph>A well-known quote, contained in a blockquote element.</html:Paragraph>\n
+</b:Blockquote>\n
+<html:Br/>\n
+<b:Figure>\n
+\s<b:Blockquote>\n
+\s\s<html:Paragraph>A well-known quote, contained in a blockquote element.</html:Paragraph>\n
+\s</b:Blockquote>\n
+\s<b:Figcaption>\n
+\s\sSomeone famous in\n
+\s\s<cite title="Source Title">Source Title</cite>\n
+\s</b:Figcaption>
+         ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Lists"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Lists"/>
+      <b:CardBody>
         <html:OrderedList>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
+          <b:ListItem text="Item"/>
+          <b:ListItem text="Item"/>
+          <b:ListItem text="Item"/>
         </html:OrderedList>
 
         <html:UnorderedList>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
+          <b:ListItem text="Item"/>
+          <b:ListItem text="Item"/>
+          <b:ListItem text="Item">
+            <html:UnorderedList>
+              <b:ListItem text="Item"/>
+              <b:ListItem text="Item"/>
+              <b:ListItem text="Item"/>
+            </html:UnorderedList>
+          </b:ListItem>
         </html:UnorderedList>
 
         <html:UnorderedList inline="true">
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
-          <b:AnchorListItem text="Item"/>
+          <b:ListItem text="Item" inline="true"/>
+          <b:ListItem text="Item" inline="true"/>
+          <b:ListItem text="Item" inline="true"/>
         </html:UnorderedList>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:OrderedList&gt;\n
-          \s\s&lt;b:AnchorListItem/&gt;\n &lt;/html:OrderedList&gt;\n
-        </d:PrettyPre>
-        <html:ClearFix/>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:UnorderedList&gt;\n
-          \s\s&lt;b:AnchorListItem/&gt;\n &lt;/html:UnorderedList&gt;\n
-        </d:PrettyPre>
-        <html:ClearFix/>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:UnorderedList inline="true"&gt;\n
-          \s\s&lt;b:AnchorListItem/&gt;\n &lt;/html:UnorderedList&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<html:OrderedList>\n
+\s<b:ListItem text="Item"/>\n
+\s<b:ListItem text="Item"/>\n
+\s<b:ListItem text="Item"/>\n
+</html:OrderedList>\n
+\n
+<html:UnorderedList>\n
+\s<b:ListItem text="Item"/>\n
+\s<b:ListItem text="Item"/>\n
+\s<b:ListItem text="Item">\n
+\s\s<html:UnorderedList>\n
+\s\s\s<b:ListItem text="Item"/>\n
+\s\s\s<b:ListItem text="Item"/>\n
+\s\s\s<b:ListItem text="Item"/>\n
+\s\s</html:UnorderedList>\n
+\s</b:ListItem>\n
+</html:UnorderedList>\n
+\n
+<html:UnorderedList inline="true">\n
+\s<b:ListItem text="Item" inline="true"/>\n
+\s<b:ListItem text="Item" inline="true"/>\n
+\s<b:ListItem text="Item" inline="true"/>\n
+</html:UnorderedList>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Description"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Description"/>
+      <b:CardBody>
         <b:Description>
-          <b:DescriptionTitle text="Euismod"/>
-          <b:DescriptionData text="Etiam porta sem malesuada magna mollis euismod."/>
-          <b:DescriptionTitle text="Malesuada porta"/>
-          <b:DescriptionData text="Etiam porta sem malesuada magna mollis euismod."/>
-          <b:DescriptionTitle text="Semper"/>
-          <b:DescriptionData text="Etiam porta sem malesuada magna mollis euismod."/>
+          <b:DescriptionTitle>Description lists</b:DescriptionTitle>
+          <b:DescriptionData>A description list is perfect for defining terms.</b:DescriptionData>
+          <b:DescriptionTitle>Term</b:DescriptionTitle>
+          <b:DescriptionData>
+            <html:Paragraph text="Definition for the term."/>
+            <html:Paragraph text="And some more placeholder definition text."/>
+          </b:DescriptionData>
         </b:Description>
-
-        <b:Description horizontal="true">
-          <b:DescriptionTitle text="Euismod"/>
-          <b:DescriptionData text="Etiam porta sem malesuada magna mollis euismod."/>
-          <b:DescriptionTitle text="Malesuada porta"/>
-          <b:DescriptionData text="Etiam porta sem malesuada magna mollis euismod."/>
-          <b:DescriptionTitle text="Semper"/>
-          <b:DescriptionData text="Etiam porta sem malesuada magna mollis euismod."/>
+        <b:Heading size="H3" text="Horizontal alignment" margin="MB_3"/>
+        <b:Description row="true">
+          <b:DescriptionTitle size="SM_3">Description lists</b:DescriptionTitle>
+          <b:DescriptionData size="SM_9">A description list is perfect for defining terms.</b:DescriptionData>
+          <b:DescriptionTitle size="SM_3">Term</b:DescriptionTitle>
+          <b:DescriptionData size="SM_9">
+            <html:Paragraph text="Definition for the term."/>
+            <html:Paragraph text="And some more placeholder definition text."/>
+          </b:DescriptionData>
         </b:Description>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Description&gt;\n
-          \s\s&lt;b:DescriptionTitle text=""/&gt;\n
-          \s\s&lt;b:DescriptionData text=""/&gt;\n &lt;/b:Description&gt;\n
-        </d:PrettyPre>
-        <html:ClearFix/>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Description horizontal="true"&gt;\n
-          \s\s&lt;b:DescriptionTitle text=""/&gt;\n
-          \s\s&lt;b:DescriptionData text=""/&gt;\n &lt;/b:Description&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Description>\n
+\s<b:DescriptionTitle>Description lists</b:DescriptionTitle>\n
+\s<b:DescriptionData>A description list is perfect for defining terms.</b:DescriptionData>\n
+\s<b:DescriptionTitle>Term</b:DescriptionTitle>\n
+\s<b:DescriptionData>\n
+\s\s<html:Paragraph text="Definition for the term."/>\n
+\s\s<html:Paragraph text="And some more placeholder definition text."/>\n
+\s</b:DescriptionData>\n
+</b:Description>\n
+<b:Heading size="H3" text="Horizontal alignment" margin="MB_3"/>\n
+<b:Description row="true">\n
+\s<b:DescriptionTitle size="SM_3">Description lists</b:DescriptionTitle>\n
+\s<b:DescriptionData size="SM_9">A description list is perfect for defining terms.</b:DescriptionData>\n
+\s<b:DescriptionTitle size="SM_3">Term</b:DescriptionTitle>\n
+\s<b:DescriptionData size="SM_9">\n
+\s\s<html:Paragraph text="Definition for the term."/>\n
+\s\s<html:Paragraph text="And some more placeholder definition text."/>\n
+\s</b:DescriptionData>\n
+</b:Description>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

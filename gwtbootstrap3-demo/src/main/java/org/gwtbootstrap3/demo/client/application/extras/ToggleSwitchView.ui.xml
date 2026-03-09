@@ -21,35 +21,20 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:b3="urn:import:org.gwtbootstrap3.extras.toggleswitch.client.ui"
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
-  <ui:style>
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
-    .spacing {
-      margin-left: 5px;
-    }
-  </ui:style>
-
   <html:Div>
-    <b:PageHeader text="ToggleSwitch"/>
+    <b:Heading size="H1" text="ToggleSwitch"/>
 
-    <b:BlockQuote>
+    <b:Blockquote>
       <html:Strong>Original Library Link:</html:Strong>
-      <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="https://github.com/Bttstrp/bootstrap-switch">Bootstrap
+      <b:Anchor target="_blank" addStyleNames="ms-2" href="https://github.com/Bttstrp/bootstrap-switch">Bootstrap
         Switch
       </b:Anchor>
       <html:Br/>
       <html:Strong>Current Version Supported: 3.3.4</html:Strong>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:BlockQuote addStyleNames="{style.danger}">
-      <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
+    <b:Blockquote addStyleNames="alert alert-warning">
+      <b:Heading size="H4" text="Required for use"/>
       <html:Paragraph>
         To use ToggleSwitch, you must first add the extras module to your project. In Maven:
       </html:Paragraph>
@@ -75,170 +60,146 @@
       <d:PrettyPre addStyleNames="lang-xml">
         xmlns:b3="urn:import:org.gwtbootstrap3.extras.toggleswitch.client.ui"
       </d:PrettyPre>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic ToggleSwitch"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic ToggleSwitch"/>
+      <b:CardBody>
         <b3:ToggleSwitch/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch /&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Sizes"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Sizes"/>
+      <b:CardBody>
         <b3:ToggleSwitch size="LARGE"/>
         <b3:ToggleSwitch/>
         <b3:ToggleSwitch size="SMALL"/>
         <b3:ToggleSwitch size="MINI"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch size="LARGE"/&gt;\n &lt;b3:ToggleSwitch /&gt;\n &lt;b3:ToggleSwitch size="SMALL"/&gt;\n &lt;b3:ToggleSwitch size="MINI"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Disable animation"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Disable animation"/>
+      <b:CardBody>
         <b3:ToggleSwitch animate="false"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch animate="false"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Disabled"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Disabled"/>
+      <b:CardBody>
         <b3:ToggleSwitch enabled="false"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch enabled="false"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Read only"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Read only"/>
+      <b:CardBody>
         <b3:ToggleSwitch readOnly="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch readOnly="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Indeterminate"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Indeterminate"/>
+      <b:CardBody>
         <b3:ToggleSwitch indeterminate="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch indeterminate="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Inverse"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Inverse"/>
+      <b:CardBody>
         <b3:ToggleSwitch inverse="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch inverse="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="On/Off Color"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="On/Off Color"/>
+      <b:CardBody>
         <b3:ToggleSwitch onColor="INFO" offColor="WARNING"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch onColor="INFO" offColor="WARNING"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="On/Off Text"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="On/Off Text"/>
+      <b:CardBody>
         <b3:ToggleSwitch onText="Yes" offText="No"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch onText="Yes" offText="No"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="On/Off Icon"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b3:ToggleSwitch onIcon="CHECK" offIcon="TIMES"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+    <b:Card>
+      <b:CardHeader size="H3" text="On/Off Icon"/>
+      <b:CardBody>
+        <b3:ToggleSwitch onIcon="_CHECK" offIcon="_X"/>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b3:ToggleSwitch onIcon="CHECK" offIcon="TIMES"/&gt;\n
+          &lt;b3:ToggleSwitch onIcon="_CHECK" offIcon="_X"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Label text"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Label text"/>
+      <b:CardBody>
         <b3:ToggleSwitch labelText="Label"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch labelText="Label"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Handle width"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Handle width"/>
+      <b:CardBody>
         <html:Paragraph>
           By default, the handle's width is calculated automatically,
           to ensure the text inside will fit. This can be explicitly set by
@@ -250,19 +211,17 @@
         <html:Div>
           <b3:ToggleSwitch onText="Automatic sizing by default"/>
         </html:Div>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch handleWidth="100"/&gt;\n &lt;b3:ToggleSwitch onText="Automatic sizing by default"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Label width"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Label width"/>
+      <b:CardBody>
         <html:Paragraph>
           By default, the label's width is calculated automatically,
           to ensure the text inside will fit. This can be explicitly set by
@@ -274,60 +233,55 @@
         <html:Div>
           <b3:ToggleSwitch labelText="Automatic sizing by default"/>
         </html:Div>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitch labelWidth="100"/&gt;\n &lt;b3:ToggleSwitch labelText="Automatic sizing by default"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Radio version"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Radio version"/>
+      <b:CardBody>
         <b3:ToggleSwitchRadio name="radio1"/>
         <b3:ToggleSwitchRadio name="radio1"/>
         <b3:ToggleSwitchRadio name="radio1"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitchRadio name="radio1"/&gt;\n &lt;b3:ToggleSwitchRadio name="radio1"/&gt;\n &lt;b3:ToggleSwitchRadio name="radio1"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Allow all radios off"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Allow all radios off"/>
+      <b:CardBody>
         <b3:ToggleSwitchRadio name="radio2" radioAllOff="true"/>
         <b3:ToggleSwitchRadio name="radio2" radioAllOff="true"/>
         <b3:ToggleSwitchRadio name="radio2" radioAllOff="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:ToggleSwitchRadio name="radio2" radioAllOff="true"/&gt;\n &lt;b3:ToggleSwitchRadio name="radio2" radioAllOff="true"/&gt;\n &lt;b3:ToggleSwitchRadio name="radio2" radioAllOff="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Advanced ToggleSwitch"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b3:ToggleSwitch labelText="GWT" offColor="DANGER" offIcon="THUMBS_DOWN" onColor="SUCCESS" onIcon="THUMBS_UP" value="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+    <b:Card>
+      <b:CardHeader size="H3" text="Advanced ToggleSwitch"/>
+      <b:CardBody>
+        <b3:ToggleSwitch labelText="GWT" offColor="DANGER" offIcon="_HAND_THUMBS_DOWN" onColor="SUCCESS" onIcon="_HAND_THUMBS_UP"
+            value="true"/>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b3:ToggleSwitch labelText="GWT" offColor="DANGER" offIcon="THUMBS_DOWN" onColor="SUCCESS"
-          onIcon="THUMBS_UP" value="true"/&gt;\n
+          &lt;b3:ToggleSwitch labelText="GWT" offColor="DANGER" offIcon="_HAND_THUMBS_DOWN" onColor="SUCCESS"
+          onIcon="_HAND_THUMBS_UP" value="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
   </html:Div>
 

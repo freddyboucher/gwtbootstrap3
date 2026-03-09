@@ -20,40 +20,25 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.ICON;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.MAX_OPTIONS;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SUBTEXT;
-
-import com.google.gwt.dom.client.Document;
-import com.google.gwt.dom.client.OptionElement;
-import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.Widget;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
-import org.gwtbootstrap3.client.ui.base.ComplexWidget;
-import org.gwtbootstrap3.client.ui.base.mixin.AttributeMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
-import org.gwtbootstrap3.client.ui.constants.IconType;
+import elemental2.dom.DomGlobal;
+import elemental2.dom.HTMLOptGroupElement;
+import jsinterop.base.Js;
+import org.gwtbootstrap3.client.ui.DropDownHeader;
+import org.gwtbootstrap3.client.ui.FieldSet;
 
 /**
  * Select option group widget.
  *
  * @author Xiaodong Sun
  */
-public class OptGroup extends ComplexWidget implements HasEnabled {
+public class OptGroup extends FieldSet {
 
-  private final Map<OptionElement, Option> itemMap = new HashMap<>(0);
-  private final AttributeMixin<OptGroup> attrMixin = new AttributeMixin<>(this);
-  private final EnabledMixin<OptGroup> enabledMixin = new EnabledMixin<>(this);
-
-  private static final String LABEL = "label";
+  private DropDownHeader dropDownHeader;
+  protected HTMLOptGroupElement optGroupElement;
 
   public OptGroup() {
-    setElement(Document.get().createOptGroupElement());
+    optGroupElement = Js.cast(DomGlobal.document.createElement("optgroup"));
   }
 
   /**
@@ -62,10 +47,15 @@ public class OptGroup extends ComplexWidget implements HasEnabled {
    * @param label
    */
   public void setLabel(String label) {
+    optGroupElement.label = label;
     if (label != null) {
-      attrMixin.setAttribute(LABEL, label);
+      if (dropDownHeader == null) {
+        dropDownHeader = new DropDownHeader();
+      }
+      dropDownHeader.setText(label);
+      super.insert(dropDownHeader, 0);
     } else {
-      attrMixin.removeAttribute(LABEL);
+      dropDownHeader.removeFromParent();
     }
   }
 
@@ -75,75 +65,14 @@ public class OptGroup extends ComplexWidget implements HasEnabled {
    * @return the label of the option group
    */
   public String getLabel() {
-    String label = attrMixin.getAttribute(LABEL);
+    String label = optGroupElement.label;
     return label.isEmpty() ? null : label;
   }
 
   @Override
-  public boolean isEnabled() {
-    return enabledMixin.isEnabled();
-  }
-
-  @Override
   public void setEnabled(boolean enabled) {
-    enabledMixin.setEnabled(enabled);
-  }
-
-  /**
-   * Set the specified sub-text to the option.
-   *
-   * @param subtext
-   */
-  public void setSubtext(String subtext) {
-    if (subtext != null) {
-      attrMixin.setAttribute(SUBTEXT, subtext);
-    } else {
-      attrMixin.removeAttribute(SUBTEXT);
-    }
-  }
-
-  /**
-   * Returns the sub-text of the option.
-   *
-   * @return
-   */
-  public String getSubtext() {
-    String subtext = attrMixin.getAttribute(SUBTEXT);
-    return subtext.isEmpty() ? null : subtext;
-  }
-
-  /**
-   * Add an icon to the option.
-   *
-   * @param iconType
-   */
-  public void setIcon(IconType iconType) {
-    if (iconType != null) {
-      attrMixin.setAttribute(ICON, iconType.getCssName());
-    } else {
-      attrMixin.removeAttribute(ICON);
-    }
-  }
-
-  /**
-   * Returns the icon of the option; may be <code>null</code>.
-   *
-   * @return
-   */
-  public IconType getIcon() {
-    return IconType.fromStyleName(attrMixin.getAttribute(ICON));
-  }
-
-  /**
-   * When set to a positive value and in a multi-select, the
-   * number of selected options cannot exceed the given value.
-   * When set to a strict negative value (less than zero), this
-   * options will be deactivated.
-   *
-   * @param maxOptions
-   */
-  public void setMaxOptions(int maxOptions) {
-    attrMixin.setAttribute(MAX_OPTIONS, Integer.toString(maxOptions));
+    super.setEnabled(enabled);
+    optGroupElement.disabled = !enabled;
   }
 
   @Override
@@ -152,6 +81,11 @@ public class OptGroup extends ComplexWidget implements HasEnabled {
       throw new IllegalArgumentException("Only Option or OptGroup widgets can be added");
     }
     super.add(child);
+    if (child instanceof Option) {
+      optGroupElement.appendChild(((Option) child).optionElement);
+    } else {
+      optGroupElement.appendChild(((OptGroup) child).optGroupElement);
+    }
   }
 
   @Override
@@ -160,15 +94,16 @@ public class OptGroup extends ComplexWidget implements HasEnabled {
       throw new IllegalArgumentException("Only Option or OptGroup widgets can be added");
     }
     super.insert(child, beforeIndex);
+    if (child instanceof Option) {
+      optGroupElement.appendChild(((Option) child).optionElement);
+    } else {
+      optGroupElement.appendChild(((OptGroup) child).optGroupElement);
+    }
   }
 
-  public List<Option> getItems() {
-    return StreamSupport.stream(spliterator(), false).flatMap(w -> {
-      if (w instanceof Option) {
-        return Stream.of((Option) w);
-      } else {
-        return ((OptGroup) w).getItems().stream();
-      }
-    }).collect(Collectors.toList());
+  @Override
+  public void removeFromParent() {
+    super.removeFromParent();
+    optGroupElement.remove();
   }
 }

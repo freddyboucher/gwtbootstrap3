@@ -23,34 +23,31 @@ package org.gwtbootstrap3.demo.client.application;
 import com.google.gwt.user.client.History;
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.RootPanel;
-import org.gwtbootstrap3.client.ui.Label;
 import org.gwtbootstrap3.client.ui.NavbarCollapse;
+import org.gwtbootstrap3.client.ui.ToastContainer;
+import org.gwtbootstrap3.client.ui.html.Span;
 import org.gwtbootstrap3.demo.client.application.components.AlertView;
 import org.gwtbootstrap3.demo.client.application.components.BadgeView;
 import org.gwtbootstrap3.demo.client.application.components.BreadcrumbView;
 import org.gwtbootstrap3.demo.client.application.components.ButtonDropdownView;
 import org.gwtbootstrap3.demo.client.application.components.ButtonGroupView;
+import org.gwtbootstrap3.demo.client.application.components.CardView;
 import org.gwtbootstrap3.demo.client.application.components.DropdownView;
 import org.gwtbootstrap3.demo.client.application.components.IconView;
 import org.gwtbootstrap3.demo.client.application.components.InputGroupView;
-import org.gwtbootstrap3.demo.client.application.components.JumbotronView;
-import org.gwtbootstrap3.demo.client.application.components.LabelView;
 import org.gwtbootstrap3.demo.client.application.components.ListGroupView;
-import org.gwtbootstrap3.demo.client.application.components.MediaObjectView;
 import org.gwtbootstrap3.demo.client.application.components.NavView;
 import org.gwtbootstrap3.demo.client.application.components.NavbarView;
-import org.gwtbootstrap3.demo.client.application.components.PageHeaderView;
 import org.gwtbootstrap3.demo.client.application.components.PaginationView;
-import org.gwtbootstrap3.demo.client.application.components.PanelView;
 import org.gwtbootstrap3.demo.client.application.components.ProgressBarView;
 import org.gwtbootstrap3.demo.client.application.components.SuggestBoxView;
-import org.gwtbootstrap3.demo.client.application.components.ThumbnailView;
-import org.gwtbootstrap3.demo.client.application.components.WellView;
 import org.gwtbootstrap3.demo.client.application.css.ButtonsView;
 import org.gwtbootstrap3.demo.client.application.css.CodeView;
 import org.gwtbootstrap3.demo.client.application.css.FormsView;
 import org.gwtbootstrap3.demo.client.application.css.GridSystemView;
 import org.gwtbootstrap3.demo.client.application.css.ImagesView;
+import org.gwtbootstrap3.demo.client.application.css.InputsView;
+import org.gwtbootstrap3.demo.client.application.css.LinksView;
 import org.gwtbootstrap3.demo.client.application.css.ResponsiveUtilitiesView;
 import org.gwtbootstrap3.demo.client.application.css.TablesView;
 import org.gwtbootstrap3.demo.client.application.css.TypographyView;
@@ -58,16 +55,13 @@ import org.gwtbootstrap3.demo.client.application.css.validation.FormsWithValidat
 import org.gwtbootstrap3.demo.client.application.extras.AnimateView;
 import org.gwtbootstrap3.demo.client.application.extras.BootboxJSView;
 import org.gwtbootstrap3.demo.client.application.extras.BootstrapSelectView;
-import org.gwtbootstrap3.demo.client.application.extras.CardView;
 import org.gwtbootstrap3.demo.client.application.extras.DatePickerView;
 import org.gwtbootstrap3.demo.client.application.extras.DateTimePickerView;
 import org.gwtbootstrap3.demo.client.application.extras.FullCalendarView;
 import org.gwtbootstrap3.demo.client.application.extras.GalleryView;
-import org.gwtbootstrap3.demo.client.application.extras.NotifyView;
 import org.gwtbootstrap3.demo.client.application.extras.OfflineView;
 import org.gwtbootstrap3.demo.client.application.extras.SliderView;
 import org.gwtbootstrap3.demo.client.application.extras.SummernoteView;
-import org.gwtbootstrap3.demo.client.application.extras.TagsInputView;
 import org.gwtbootstrap3.demo.client.application.extras.ToggleSwitchView;
 import org.gwtbootstrap3.demo.client.application.extras.TypeaheadView;
 import org.gwtbootstrap3.demo.client.application.general.HomeView;
@@ -77,10 +71,12 @@ import org.gwtbootstrap3.demo.client.application.javascript.CollapseView;
 import org.gwtbootstrap3.demo.client.application.javascript.ModalView;
 import org.gwtbootstrap3.demo.client.application.javascript.PopoverView;
 import org.gwtbootstrap3.demo.client.application.javascript.TabView;
+import org.gwtbootstrap3.demo.client.application.javascript.ToastView;
 import org.gwtbootstrap3.demo.client.application.javascript.TooltipView;
 import org.gwtbootstrap3.demo.client.place.NameTokens;
 
 public class ApplicationModule {
+  public static final ToastContainer TOAST_CONTAINER = new ToastContainer();
   private final ApplicationView applicationView;
 
   public ApplicationModule() {
@@ -91,6 +87,8 @@ public class ApplicationModule {
 
   public void setupRootPanel() {
     RootPanel.get().add(applicationView);
+    TOAST_CONTAINER.addStyleName("position-fixed bottom-0 end-0 p-3");
+    RootPanel.get().add(TOAST_CONTAINER);
   }
 
   private void handleToken(String token) {
@@ -108,6 +106,9 @@ public class ApplicationModule {
       case NameTokens.BUTTONS:
         applicationView.setView(new ButtonsView());
         break;
+      case NameTokens.LINKS:
+        applicationView.setView(new LinksView());
+        break;
       case NameTokens.CODE:
         applicationView.setView(new CodeView());
         break;
@@ -116,6 +117,9 @@ public class ApplicationModule {
         break;
       case NameTokens.FORMS_WITH_VALIDATION:
         applicationView.setView(new FormsWithValidationView());
+        break;
+      case NameTokens.INPUTS:
+        applicationView.setView(new InputsView());
         break;
       case NameTokens.GRID_SYSTEM:
         applicationView.setView(new GridSystemView());
@@ -156,17 +160,8 @@ public class ApplicationModule {
       case NameTokens.INPUT_GROUPS:
         applicationView.setView(new InputGroupView());
         break;
-      case NameTokens.JUMBOTRON:
-        applicationView.setView(new JumbotronView());
-        break;
-      case NameTokens.LABELS:
-        applicationView.setView(new LabelView());
-        break;
       case NameTokens.LIST_GROUP:
         applicationView.setView(new ListGroupView());
-        break;
-      case NameTokens.MEDIA_OBJECTS:
-        applicationView.setView(new MediaObjectView());
         break;
       case NameTokens.NAVBAR:
         applicationView.setView(new NavbarView());
@@ -174,26 +169,17 @@ public class ApplicationModule {
       case NameTokens.NAVS:
         applicationView.setView(new NavView());
         break;
-      case NameTokens.PAGE_HEADER:
-        applicationView.setView(new PageHeaderView());
-        break;
       case NameTokens.PAGINATION:
         applicationView.setView(new PaginationView());
         break;
-      case NameTokens.PANELS:
-        applicationView.setView(new PanelView());
+      case NameTokens.CARD:
+        applicationView.setView(new CardView());
         break;
       case NameTokens.PROGRESS_BARS:
         applicationView.setView(new ProgressBarView());
         break;
       case NameTokens.SUGGEST_BOX:
         applicationView.setView(new SuggestBoxView());
-        break;
-      case NameTokens.THUMBNAILS:
-        applicationView.setView(new ThumbnailView());
-        break;
-      case NameTokens.WELLS:
-        applicationView.setView(new WellView());
         break;
       case NameTokens.CAROUSEL:
         applicationView.setView(new CarouselView());
@@ -203,6 +189,9 @@ public class ApplicationModule {
         break;
       case NameTokens.MODALS:
         applicationView.setView(new ModalView());
+        break;
+      case NameTokens.TOASTS:
+        applicationView.setView(new ToastView());
         break;
       case NameTokens.POPOVER:
         applicationView.setView(new PopoverView());
@@ -219,9 +208,6 @@ public class ApplicationModule {
       case NameTokens.BOOTBOX:
         applicationView.setView(new BootboxJSView());
         break;
-      case NameTokens.CARD:
-        applicationView.setView(new CardView());
-        break;
       case NameTokens.DATE_PICKER:
         applicationView.setView(new DatePickerView());
         break;
@@ -233,12 +219,6 @@ public class ApplicationModule {
         break;
       case NameTokens.GALLERY:
         applicationView.setView(new GalleryView());
-        break;
-      case NameTokens.TAGSINPUT:
-        applicationView.setView(new TagsInputView());
-        break;
-      case NameTokens.NOTIFY:
-        applicationView.setView(new NotifyView());
         break;
       case NameTokens.SELECT:
         applicationView.setView(new BootstrapSelectView());
@@ -259,7 +239,7 @@ public class ApplicationModule {
         applicationView.setView(new OfflineView());
         break;
       default:
-        applicationView.setView(new Label("404"));
+        applicationView.setView(new Span("404"));
         break;
     }
   }

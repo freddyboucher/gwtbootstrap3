@@ -21,27 +21,29 @@ package org.gwtbootstrap3.client.ui.form.error;
  */
 
 import com.google.gwt.editor.client.EditorError;
+import com.google.gwt.safehtml.shared.SafeHtmlBuilder;
 import com.google.gwt.user.client.ui.HasWidgets;
 import com.google.gwt.user.client.ui.Widget;
 import java.util.List;
-import org.gwtbootstrap3.client.ui.HelpBlock;
-import org.gwtbootstrap3.client.ui.base.HasValidationState;
-import org.gwtbootstrap3.client.ui.base.ValueBoxBase;
-import org.gwtbootstrap3.client.ui.constants.ValidationState;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
+import org.gwtbootstrap3.client.ui.Feedback;
+import org.gwtbootstrap3.client.ui.base.HasValidation;
+import org.gwtbootstrap3.client.ui.constants.FeedbackValidation;
+import org.gwtbootstrap3.client.ui.constants.Validation;
 
 /**
- * This is the default {@link ErrorHandler} implementation. The assumption is that every {@link ValueBoxBase}
- * instance will have a {@link HasValidationState} parent. If there is a {@link HelpBlock} that is a child of
- * the {@link HasValidationState} parent then error messages will be displayed in the {@link HelpBlock}.
+ * This is the default {@link ErrorHandler} implementation. If there is a {@link Feedback} that is a sibling of
+ * the {@link HasValidation} then error messages will be displayed in the {@link Feedback}.
  * <p>
  * Example:
  *
  * <pre>{@code
- * <b:FormGroup>
+ * <b:html.Div>
  *      <b:FormLabel for="username">User</b:FormLabel>
  *      <b:TextBox b:id="username" ui:field="username" />
- *      <b:HelpBlock iconType="EXCLAMATION" />
- * </b:FormGroup>
+ *      <b:Feedback/>
+ * </b:html.Div>
  * }</pre>
  *
  * @author Steven Jardine
@@ -49,12 +51,9 @@ import org.gwtbootstrap3.client.ui.constants.ValidationState;
 public class DefaultErrorHandler implements ErrorHandler {
 
   private boolean initialized;
-
   private final Widget inputWidget;
-
-  private HelpBlock validationStateHelpBlock;
-
-  private HasValidationState validationStateParent;
+  private Feedback feedback;
+  private HasValidation hasValidation;
 
   /**
    * Default error handler.
@@ -79,58 +78,32 @@ public class DefaultErrorHandler implements ErrorHandler {
    */
   @Override
   public void clearErrors() {
-    if (validationStateParent == null) {
+    if (hasValidation == null) {
       return;
     }
-    validationStateParent.setValidationState(ValidationState.NONE);
-    if (validationStateHelpBlock != null) {
-      validationStateHelpBlock.clearError();
+    hasValidation.setValidation(Validation.NONE);
+    if (feedback != null) {
+      feedback.setText(null);
     }
   }
 
   /**
-   * Find the sibling {@link HelpBlock}.
-   *
-   * @param widget the {@link Widget} to search.
-   * @return the found {@link HelpBlock} of null if not found.
+   * Initialize the instance. Only 1 time on initialization.
    */
-  private HelpBlock findHelpBlock(Widget widget) {
-    if (widget instanceof HelpBlock) {
-      return (HelpBlock) widget;
-    }
-    // Try and find the HelpBlock in the children of the given widget.
-    if (widget instanceof HasWidgets) {
-      for (Widget w : (HasWidgets) widget) {
-        if (w instanceof HelpBlock) {
-          return (HelpBlock) w;
-        }
-      }
-    }
-    if (!(widget instanceof HasValidationState)) {
-      // Try and find the HelpBlock in the parent of widget.
-      return findHelpBlock(widget.getParent());
-    }
-    return null;
-  }
-
-  /**
-   * Initialize the instance. We find the parent {@link HasValidationState} and sibling {@link HelpBlock}
-   * only 1 time on initialization.
-   */
-  public void init() {
+  private void init() {
     if (initialized) {
       return;
     }
     Widget parent = inputWidget.getParent();
-    while (parent != null && !parent.getClass().getName().equals("com.google.gwt.user.client.ui.Widget")) {
-      if (parent instanceof HasValidationState) {
-        validationStateParent = (HasValidationState) parent;
-        validationStateHelpBlock = findHelpBlock(inputWidget);
-        break;
+    if (parent instanceof HasWidgets) {
+      List<Widget> widgets = StreamSupport.stream(((HasWidgets) parent).spliterator(), false).collect(Collectors.toList());
+      feedback = widgets.stream().skip(widgets.indexOf(inputWidget)).filter(w -> w instanceof Feedback).findFirst().map(w -> (Feedback) w)
+          .orElse(null);
+      if (inputWidget instanceof HasValidation) {
+        hasValidation = (HasValidation) inputWidget;
       }
-      parent = parent.getParent();
     }
-    if (inputWidget.isAttached() || validationStateParent != null) {
+    if (inputWidget.isAttached() || hasValidation != null) {
       initialized = true;
     }
   }
@@ -141,19 +114,19 @@ public class DefaultErrorHandler implements ErrorHandler {
   @Override
   public void showErrors(List<EditorError> errors) {
     init();
-    // clearErrors();
-    String errorMsg = "";
-    if (validationStateParent != null) {
-      validationStateParent.setValidationState(errors.size() <= 0 ? ValidationState.NONE : ValidationState.ERROR);
-      for (int index = 0; index < errors.size(); index++) {
-        errorMsg = errors.get(0).getMessage();
-        if (index + 1 < errors.size()) {
-          errorMsg += "; ";
+    if (hasValidation != null) {
+      hasValidation.setValidation(errors.isEmpty() ? Validation.NONE : Validation.INVALID);
+    }
+    if (feedback != null) {
+      feedback.setValidation(FeedbackValidation.INVALID);
+      SafeHtmlBuilder sb = new SafeHtmlBuilder();
+      for (int i = 0; i < errors.size(); i++) {
+        sb.appendEscaped(errors.get(i).getMessage());
+        if (i < errors.size() - 1) {
+          sb.appendHtmlConstant("<br>");
         }
       }
-    }
-    if (validationStateHelpBlock != null) {
-      validationStateHelpBlock.setError(errorMsg);
+      feedback.setHTML(sb.toSafeHtml().asString());
     }
   }
 }

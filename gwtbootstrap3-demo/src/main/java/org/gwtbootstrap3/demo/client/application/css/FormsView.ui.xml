@@ -21,319 +21,276 @@
     xmlns:b="urn:import:org.gwtbootstrap3.client.ui" xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html"
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
-  <ui:style>
-    .margin-right {
-      margin-right: 10px;
-    }
-  </ui:style>
-
   <html:Div>
-    <b:PageHeader text="Forms" subText="form control widgets"/>
+    <b:Heading size="H1" text="Forms" subText="form control widgets"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <b:Form>
-          <b:FieldSet>
-            <b:FormGroup>
-              <b:FormLabel for="formEmail">Email</b:FormLabel>
-              <b:FormControlStatic b:id="formEmail">email@example.example</b:FormControlStatic>
-            </b:FormGroup>
+          <b:html.Div margin="MB_3">
+            <b:FormLabel for="formEmail">Email address</b:FormLabel>
+            <b:Input type="EMAIL" placeholder="email@example.example" b:id="formEmail"/>
+            <b:FormText b:id="formEmail">We'll never share your email with anyone else.</b:FormText>
+          </b:html.Div>
 
-            <b:FormGroup>
-              <b:FormLabel for="formPassword">Password</b:FormLabel>
-              <b:Input type="PASSWORD" b:id="formPassword"/>
-            </b:FormGroup>
+          <b:html.Div margin="MB_3">
+            <b:FormLabel for="formPassword">Password</b:FormLabel>
+            <b:Input type="PASSWORD" b:id="formPassword"/>
+          </b:html.Div>
 
-            <b:FormGroup>
-              <b:FormLabel for="formName">Name</b:FormLabel>
-              <b:TextBox placeholder="blabla" b:id="formName"/>
-            </b:FormGroup>
+          <b:html.Div margin="MB_3">
+            <b:CheckBoxFormCheck text="Check me out"/>
+          </b:html.Div>
 
-            <b:FormGroup validationState="WARNING">
-              <b:FormLabel for="formWarning">Input with warning</b:FormLabel>
-              <b:TextBox b:id="formWarning"/>
-              <b:HelpBlock text="Form inline help here"/>
-            </b:FormGroup>
+          <b:html.Div margin="MB_3">
+            <b:FormLabel for="formError">Input with error</b:FormLabel>
+            <b:TextBox b:id="formError" validation="INVALID"/>
+            <b:Feedback text="Please provide a valid input."/>
+          </b:html.Div>
 
-            <b:FormGroup validationState="ERROR">
-              <b:FormLabel for="formError">Input with error</b:FormLabel>
-              <b:TextBox b:id="formError"/>
-            </b:FormGroup>
+          <b:html.Div margin="MB_3">
+            <b:FormLabel for="formSuccess">Input with success / Disabled</b:FormLabel>
+            <b:TextBox b:id="formSuccess" enabled="false" validation="VALID"/>
+            <b:Feedback text="Looks good!" validation="VALID"/>
+          </b:html.Div>
 
-            <b:FormGroup validationState="SUCCESS">
-              <b:FormLabel for="formSuccess">Input with success / Disabled</b:FormLabel>
-              <b:TextBox b:id="formSuccess" enabled="false"/>
-            </b:FormGroup>
-
-            <b:Button>Send</b:Button>
-          </b:FieldSet>
+          <b:Button type="PRIMARY">Send</b:Button>
         </b:Form>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Form&gt;\n
-          \s\s&lt;b:FieldSet&gt;\n
-          \s\s\s\s&lt;b:Legend&gt;Sample form&lt;/b:Legend&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formEmail"&gt;Email&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;b:FormControlStatic b:id="formEmail"&gt;email@example.example&lt;/b:FormControlStatic&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for=&quot;formPassword&quot;&gt;Password&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;b:Input type="PASSWORD" b:id=&quot;formPassword&quot;/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formName"&gt;Name&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;b:TextBox placeholder="blabla" b:id="formName"/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup validationState="WARNING"&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formWarning"&gt;Input with warning&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;b:TextBox b:id="formWarning"/&gt;\n
-          \s\s\s\s\s\s&lt;b:HelpBlock text=""/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup validationState="ERROR"&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formError"&gt;Input with error&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;b:TextBox b:id="formError"/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup validationState="SUCCESS"&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formSuccess"&gt;Input with success&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;b:TextBox b:id="formSuccess"/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:Button&gt;Send&lt;/b:Button&gt;\n
-          \s\s&lt;/b:FieldSet&gt;\n &lt;/b:Form&gt;
+          <![CDATA[
+<b:Form>\n
+\s<b:html.Div margin="MB_3">\n
+\s\s<b:FormLabel for="formEmail">Email address</b:FormLabel>\n
+\s\s<b:Input type="EMAIL" placeholder="email@example.example" b:id="formEmail"/>\n
+\s\s<b:FormText b:id="formEmail">We'll never share your email with anyone else.</b:FormText>\n
+\s</b:html.Div>\n
+\n
+\s<b:html.Div margin="MB_3">\n
+\s\s<b:FormLabel for="formPassword">Password</b:FormLabel>\n
+\s\s<b:Input type="PASSWORD" b:id="formPassword"/>\n
+\s</b:html.Div>\n
+\n
+\s<b:html.Div margin="MB_3">\n
+\s\s<b:CheckBoxFormCheck text="Check me out"/>\n
+\s</b:html.Div>\n
+\n
+\s<b:html.Div margin="MB_3">\n
+\s\s<b:FormLabel for="formError">Input with error</b:FormLabel>\n
+\s\s<b:TextBox b:id="formError" validation="INVALID"/>\n
+\s\s<b:Feedback text="Please provide a valid input."/>\n
+\s</b:html.Div>\n
+\n
+\s<b:html.Div margin="MB_3">\n
+\s\s<b:FormLabel for="formSuccess">Input with success / Disabled</b:FormLabel>\n
+\s\s<b:TextBox b:id="formSuccess" enabled="false" validation="VALID"/>\n
+\s\s<b:Feedback text="Looks good!" validation="VALID"/>\n
+\s</b:html.Div>\n
+\n
+\s<b:Button type="PRIMARY">Send</b:Button>\n
+</b:Form>
+          ]]>
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Changing Validation"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Changing Validation"/>
+      <b:CardBody>
         <b:Form>
-          <b:FieldSet>
-            <b:FormGroup ui:field="formGroup">
-              <b:FormLabel for="formSuccess">Field Label</b:FormLabel>
-              <b:TextBox b:id="formSuccess"/>
-            </b:FormGroup>
+          <b:html.Div margin="MB_3">
+            <b:FormLabel for="formSuccess">Field Label</b:FormLabel>
+            <b:TextBox ui:field="textBox" b:id="formSuccess"/>
+            <b:Feedback ui:field="feedback" text="Feedback" validation="VALID"/>
+          </b:html.Div>
 
-            <b:Button addStyleNames="{style.margin-right}" type="PRIMARY" ui:field="none">None
-            </b:Button>
-            <b:Button addStyleNames="{style.margin-right}" type="PRIMARY" ui:field="success">Success
-            </b:Button>
-            <b:Button addStyleNames="{style.margin-right}" type="PRIMARY" ui:field="warning">Warning
-            </b:Button>
-            <b:Button addStyleNames="{style.margin-right}" type="PRIMARY" ui:field="error">Error
-            </b:Button>
-          </b:FieldSet>
+          <b:Button type="SECONDARY" ui:field="none" text="None"/>
+          <b:Button type="SUCCESS" ui:field="success" text="Success" margin="MS_2"/>
+          <b:Button type="DANGER" ui:field="error" text="Error" margin="MS_2"/>
         </b:Form>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder Code"/>
 
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Form&gt;\n
-          \s\s&lt;b:FieldSet&gt;\n
-          \s\s\s\s&lt;b:FormGroup ui:field="formGroup"&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formSuccess"&gt;Field Label&gt;\n
-          \s\s\s\s\s\s&lt;b:TextBox b:id="formSuccess"/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \s\s\s\s&lt;b:Button type="PRIMARY"&gt;None&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button type="PRIMARY"&gt;Success&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button type="PRIMARY"&gt;Warning&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button type="PRIMARY"&gt;Error&lt;/b:Button&gt;\n
-          \s\s&lt;/b:FieldSet&gt;\n &lt;/b:Form&gt;
-        </d:PrettyPre>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Form>\n
+\s<b:html.Div margin="MB_3">\n
+\s\s<b:FormLabel for="formSuccess">Field Label</b:FormLabel>\n
+\s\s<b:TextBox ui:field="textBox" b:id="formSuccess"/>\n
+\s\s<b:Feedback ui:field="feedback" text="Feedback" validation="VALID"/>\n
+\s</b:html.Div>\n
+\n
+\s<b:Button type="SECONDARY" ui:field="none" text="None"/>\n
+\s<b:Button type="SUCCESS" ui:field="success" text="Success" margin="MS_2"/>\n
+\s<b:Button type="DANGER" ui:field="error" text="Error" margin="MS_2"/>\n
+</b:Form>
+        ]]></d:PrettyPre>
 
         <b:Heading size="H4" text="Java code"/>
 
-        <d:PrettyPre addStyleNames="lang-java">
-          @UiField\n
-          FormGroup formGroup;\n\n
+        <d:PrettyPre addStyleNames="lang-java"><![CDATA[
+none.addClickHandler(event -> textBox.setValidation(Validation.NONE));\n
+success.addClickHandler(event -> {\n
+\stextBox.setValidation(Validation.VALID);\n
+\sfeedback.setValidation(FeedbackValidation.VALID);\n
+});\n
+error.addClickHandler(event -> {\n
+\stextBox.setValidation(Validation.INVALID);\n
+\sfeedback.setValidation(FeedbackValidation.INVALID);\n
+});
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-          // Click Handlers (depending on what button is clicked)\n
-          formGroup.setValidationState(ValidationState.NONE)\n
-          formGroup.setValidationState(ValidationState.SUCCESS)\n
-          formGroup.setValidationState(ValidationState.WARNING)\n
-          formGroup.setValidationState(ValidationState.ERROR)\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
-
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Inline"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:Form type="INLINE">
-          <b:FieldSet>
-            <b:Legend>Sample form</b:Legend>
-
-            <b:FormGroup>
-              <b:TextBox placeholder="Enter email"/>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <b:Input type="PASSWORD" placeholder="Enter password"/>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <b:InlineCheckBox text="Remember me"/>
-              <b:InlineCheckBox text="Another check box"/>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <b:Button>Send</b:Button>
-            </b:FormGroup>
-          </b:FieldSet>
+    <b:Card>
+      <b:CardHeader size="H3" text="Inline"/>
+      <b:CardBody>
+        <b:Form addStyleNames="row row-cols-lg-auto g-3 align-items-center">
+          <b:Column size="XS_12">
+            <b:TextBox placeholder="Enter email"/>
+          </b:Column>
+          <b:Column size="XS_12">
+            <b:Input type="PASSWORD" placeholder="Enter password"/>
+          </b:Column>
+          <b:Column size="XS_12">
+            <b:CheckBoxFormCheck text="Remember me"/>
+          </b:Column>
+          <b:Column size="XS_12">
+            <b:CheckBoxFormCheck text="Another check box"/>
+          </b:Column>
+          <b:Column size="XS_12">
+            <b:Button type="PRIMARY">Send</b:Button>
+          </b:Column>
         </b:Form>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Form type="INLINE"&gt;\n
-          \s\s&lt;b:FieldSet&gt;\n
-          \s\s\s\s&lt;b:Legend&gt;Sample form&lt;/b:Legend&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:TextBox placeholder=&quot;Enter email&quot;/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:Input type="PASSWORD" placeholder=&quot;Enter password&quot;/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:InlineCheckBox text="Remember me"/&gt; &lt;b:InlineCheckBox text="Another check box"/&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:Button&gt;Send&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \s\s&lt;/b:FieldSet&gt;\n &lt;/b:Form&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Form addStyleNames="row row-cols-lg-auto g-3 align-items-center">\n
+\s<b:Column size="XS_12">\n
+\s\s<b:TextBox placeholder="Enter email"/>\n
+\s</b:Column>\n
+\s<b:Column size="XS_12">\n
+\s\s<b:Input type="PASSWORD" placeholder="Enter password"/>\n
+\s</b:Column>\n
+\s<b:Column size="XS_12">\n
+\s\s<b:CheckBoxFormCheck text="Remember me"/>\n
+\s</b:Column>\n
+\s<b:Column size="XS_12">\n
+\s\s<b:CheckBoxFormCheck text="Another check box"/>\n
+\s</b:Column>\n
+\s<b:Column size="XS_12">\n
+\s\s<b:Button type="PRIMARY">Send</b:Button>\n
+\s</b:Column>\n
+</b:Form>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Horizontal"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:Form type="HORIZONTAL">
-          <b:FieldSet>
-            <b:Legend>Sample form</b:Legend>
-
-            <b:FormGroup>
-              <b:FormLabel for="formEmail" addStyleNames="col-lg-2">Email</b:FormLabel>
-              <g:FlowPanel addStyleNames="col-lg-10">
-                <b:FormControlStatic b:id="formEmail">email@example.example</b:FormControlStatic>
-              </g:FlowPanel>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <b:FormLabel for="formName" addStyleNames="col-lg-2">Name</b:FormLabel>
-              <g:FlowPanel addStyleNames="col-lg-10">
-                <b:TextBox placeholder="blabla" b:id="formName"/>
-              </g:FlowPanel>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <b:FormLabel for="formCountry" addStyleNames="col-lg-2">Country</b:FormLabel>
-              <g:FlowPanel addStyleNames="col-lg-10">
-                <b:ListBox b:id="formCountry">
-                  <g:item>USA</g:item>
-                  <g:item>Germany</g:item>
-                  <g:item>Other</g:item>
-                </b:ListBox>
-              </g:FlowPanel>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <g:FlowPanel addStyleNames="col-lg-offset-2 col-lg-10">
-                <b:CheckBox text="Remember me"/>
-              </g:FlowPanel>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <g:FlowPanel addStyleNames="col-lg-offset-2 col-lg-10">
-                <b:InlineRadio name="radio1" formValue="value1" text="Radio 1"/>
-                <b:InlineRadio name="radio1" formValue="value2" text="Radio 2"/>
-                <b:InlineRadio name="radio1" formValue="value3" text="Radio 3"/>
-              </g:FlowPanel>
-            </b:FormGroup>
-
-            <b:FormGroup>
-              <g:FlowPanel addStyleNames="col-lg-offset-2 col-lg-10">
-                <b:Button>Send</b:Button>
-              </g:FlowPanel>
-            </b:FormGroup>
-          </b:FieldSet>
+    <b:Card>
+      <b:CardHeader size="H3" text="Horizontal"/>
+      <b:CardBody>
+        <b:Form>
+          <b:Legend>Sample form</b:Legend>
+          <b:Row margin="MB_3">
+            <b:ColFormLabel size="SM_2" for="formEmail">Email</b:ColFormLabel>
+            <b:Column size="SM_10">
+              <b:FormControlPlaintext b:id="formEmail">email@example.example</b:FormControlPlaintext>
+            </b:Column>
+          </b:Row>
+          <b:Row margin="MB_3">
+            <b:ColFormLabel size="SM_2" for="formName">Name</b:ColFormLabel>
+            <b:Column size="SM_10">
+              <b:TextBox placeholder="blabla" b:id="formName"/>
+            </b:Column>
+          </b:Row>
+          <b:Row margin="MB_3">
+            <b:ColFormLabel size="SM_2" for="formCountry">Country</b:ColFormLabel>
+            <b:Column size="SM_10">
+              <b:ListBox b:id="formCountry">
+                <g:item>USA</g:item>
+                <g:item>Germany</g:item>
+                <g:item>Other</g:item>
+              </b:ListBox>
+            </b:Column>
+          </b:Row>
+          <b:Row margin="MB_3">
+            <b:Column size="SM_10" offset="SM_2">
+              <b:CheckBoxFormCheck text="Remember me"/>
+            </b:Column>
+          </b:Row>
+          <b:Row margin="MB_3">
+            <b:ColFormLabel size="SM_2" padding="PT_0">Radios</b:ColFormLabel>
+            <b:Column size="SM_10">
+              <b:RadioFormCheck name="radio1" text="Radio 1" inline="true"/>
+              <b:RadioFormCheck name="radio1" text="Radio 2" inline="true"/>
+              <b:RadioFormCheck name="radio1" text="Radio 3" inline="true" enabled="false"/>
+            </b:Column>
+          </b:Row>
+          <b:Row margin="MB_3">
+            <b:ColFormLabel size="SM_2" padding="PT_0">Switches</b:ColFormLabel>
+            <b:Column size="SM_10">
+              <b:CheckBoxFormCheck text="CheckBox 1" inline="true" switch="true"/>
+              <b:CheckBoxFormCheck text="CheckBox 2" inline="true" switch="true" value="true"/>
+              <b:CheckBoxFormCheck text="CheckBox 3" inline="true" switch="true" enabled="false"/>
+            </b:Column>
+          </b:Row>
+          <b:Button type="PRIMARY">Send</b:Button>
         </b:Form>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Form type="HORIZONTAL"&gt;\n
-          \s\s&lt;b:FieldSet&gt;\n
-          \s\s\s\s&lt;b:Legend&gt;Sample form&lt;/b:Legend&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formEmail" addStyleNames="col-lg-2"&gt;Email&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;g:FlowPanel addStyleNames="col-lg-10"&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:FormControlStatic b:id="formEmail"&gt;email@example.example&lt;/b:FormControlStatic&gt;\n
-          \s\s\s\s&lt;/g:FlowPanel&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formName" addStyleNames="col-lg-2"&gt;Name&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;g:FlowPanel addStyleNames="col-lg-10"&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:TextBox placeholder="blabla" b:id="formName"/&gt;\n
-          \s\s\s\s\s\s&lt;/g:FlowPanel&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;b:FormLabel for="formCountry" addStyleNames="col-lg-2"&gt;Country&lt;/b:FormLabel&gt;\n
-          \s\s\s\s\s\s&lt;g:FlowPanel addStyleNames="col-lg-10"&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:ListBox b:id="formCountry"&gt;\n
-          \s\s\s\s\s\s\s\s\s\s&lt;g:item&gt;USA&lt;/g:item&gt;\n
-          \s\s\s\s\s\s\s\s\s\s&lt;g:item&gt;Germany&lt;/g:item&gt;\n
-          \s\s\s\s\s\s\s\s\s\s&lt;g:item&gt;Other&lt;/g:item&gt;\n
-          \s\s\s\s\s\s\s\s&lt;/b:ListBox&gt;\n
-          \s\s\s\s\s\s&lt;/g:FlowPanel&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;g:FlowPanel addStyleNames="col-lg-offset-2 col-lg-10"&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:CheckBox text="Remember me"/&gt;\n
-          \s\s\s\s\s\s&lt;/g:FlowPanel&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;g:FlowPanel addStyleNames="col-lg-offset-2 col-lg-10"&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:InlineRadio name="radio1" formValue="value1" text="Radio 1"/&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:InlineRadio name="radio1" formValue="value2" text="Radio 2"/&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:InlineRadio name="radio1" formValue="value3" text="Radio 3"/&gt;\n
-          \s\s\s\s\s\s&lt;/g:FlowPanel&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \n
-          \s\s\s\s&lt;b:FormGroup&gt;\n
-          \s\s\s\s\s\s&lt;g:FlowPanel addStyleNames="col-lg-offset-2 col-lg-10"&gt;\n
-          \s\s\s\s\s\s\s\s&lt;b:Button&gt;Send&lt;/b:Button&gt;\n
-          \s\s\s\s\s\s&lt;/g:FlowPanel&gt;\n
-          \s\s\s\s&lt;/b:FormGroup&gt;\n
-          \s\s&lt;/b:FieldSet&gt;\n &lt;/b:Form&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Form>\n
+\s<b:Legend>Sample form</b:Legend>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:ColFormLabel size="SM_2" for="formEmail">Email</b:ColFormLabel>\n
+\s\s<b:Column size="SM_10">\n
+\s\s\s<b:FormControlPlaintext b:id="formEmail">email@example.example</b:FormControlPlaintext>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:ColFormLabel size="SM_2" for="formName">Name</b:ColFormLabel>\n
+\s\s<b:Column size="SM_10">\n
+\s\s\s<b:TextBox placeholder="blabla" b:id="formName"/>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:ColFormLabel size="SM_2" for="formCountry">Country</b:ColFormLabel>\n
+\s\s<b:Column size="SM_10">\n
+\s\s\s<b:ListBox b:id="formCountry">\n
+\s\s\s\s<g:item>USA</g:item>\n
+\s\s\s\s<g:item>Germany</g:item>\n
+\s\s\s\s<g:item>Other</g:item>\n
+\s\s\s</b:ListBox>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:Column size="SM_10" offset="SM_2">\n
+\s\s\s<b:CheckBoxFormCheck text="Remember me"/>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:ColFormLabel size="SM_2" padding="PT_0">Radios</b:ColFormLabel>\n
+\s\s<b:Column size="SM_10">\n
+\s\s\s<b:RadioFormCheck name="radio1" text="Radio 1" inline="true"/>\n
+\s\s\s<b:RadioFormCheck name="radio1" text="Radio 2" inline="true"/>\n
+\s\s\s<b:RadioFormCheck name="radio1" text="Radio 3" inline="true" enabled="false"/>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:ColFormLabel size="SM_2" padding="PT_0">Switches</b:ColFormLabel>\n
+\s\s<b:Column size="SM_10">\n
+\s\s\s<b:CheckBoxFormCheck text="CheckBox 1" inline="true" switch="true"/>\n
+\s\s\s<b:CheckBoxFormCheck text="CheckBox 2" inline="true" switch="true" value="true"/>\n
+\s\s\s<b:CheckBoxFormCheck text="CheckBox 3" inline="true" switch="true" enabled="false"/>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Button type="PRIMARY">Send</b:Button>\n
+</b:Form>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

@@ -30,6 +30,8 @@ import com.google.gwt.event.dom.client.HasClickHandlers;
 import com.google.gwt.event.dom.client.HasDoubleClickHandlers;
 import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.user.client.History;
+import com.google.gwt.user.client.ui.HasText;
+import com.google.gwt.user.client.ui.HasWidgets;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
 import org.gwtbootstrap3.client.ui.base.HasActive;
 import org.gwtbootstrap3.client.ui.base.HasHref;
@@ -39,25 +41,27 @@ import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.ActiveMixin;
 import org.gwtbootstrap3.client.ui.constants.ListGroupItemType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
-import org.gwtbootstrap3.client.ui.html.Span;
+import org.gwtbootstrap3.client.ui.html.Text;
 
 /**
  * @author Joshua Godi
  */
 public class LinkedGroupItem extends ComplexWidget
-    implements HasClickHandlers, HasDoubleClickHandlers, HasHref, HasTargetHistoryToken, HasActive, HasType<ListGroupItemType> {
+    implements HasWidgets, HasText, HasClickHandlers, HasDoubleClickHandlers, HasHref, HasTargetHistoryToken, HasActive,
+    HasType<ListGroupItemType> {
 
   private final ActiveMixin<LinkedGroupItem> activeMixin = new ActiveMixin<>(this);
 
-  private final Span span = new Span();
+  private final Text text = new Text();
 
   private String targetHistoryToken;
 
   public LinkedGroupItem(String href) {
     setElement(Document.get().createAnchorElement());
     setStyleName(Styles.LIST_GROUP_ITEM);
+    addStyleName(Styles.LIST_GROUP_ITEM_ACTION);
     setHref(href);
-    add(span);
+    add(text);
   }
 
   public LinkedGroupItem(String text, String href) {
@@ -79,12 +83,14 @@ public class LinkedGroupItem extends ComplexWidget
     return addDomHandler(handler, DoubleClickEvent.getType());
   }
 
+  @Override
   public void setText(String text) {
-    span.setText(text);
+    this.text.setText(text);
   }
 
+  @Override
   public String getText() {
-    return span.getText();
+    return text.getText();
   }
 
   @Override

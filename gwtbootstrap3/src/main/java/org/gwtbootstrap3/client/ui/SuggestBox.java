@@ -26,9 +26,7 @@ import com.google.gwt.dom.client.Style.Display;
 import com.google.gwt.dom.client.Style.Unit;
 import com.google.gwt.editor.client.EditorError;
 import com.google.gwt.editor.client.HasEditorErrors;
-import com.google.gwt.event.logical.shared.ResizeEvent;
 import com.google.gwt.event.logical.shared.ResizeHandler;
-import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.Window;
 import com.google.gwt.user.client.ui.MultiWordSuggestOracle;
 import com.google.gwt.user.client.ui.PopupPanel;
@@ -36,8 +34,12 @@ import com.google.gwt.user.client.ui.SuggestOracle;
 import com.google.gwt.user.client.ui.SuggestOracle.Suggestion;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.web.bindery.event.shared.HandlerRegistration;
+import elemental2.dom.DomGlobal;
+import elemental2.dom.ViewCSS;
 import java.util.Collection;
 import java.util.List;
+import jsinterop.base.Js;
+import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.client.ui.base.HasAutoComplete;
 import org.gwtbootstrap3.client.ui.base.HasId;
 import org.gwtbootstrap3.client.ui.base.HasPlaceholder;
@@ -83,16 +85,24 @@ import org.gwtbootstrap3.client.ui.form.validator.Validator;
  */
 public class SuggestBox extends com.google.gwt.user.client.ui.SuggestBox
     implements HasId, HasResponsiveness, HasPlaceholder, HasAutoComplete, HasSize<InputSize>, HasEditorErrors<String>, HasErrorHandler,
-                   HasValidators<String>, HasBlankValidator<String> {
+    HasValidators<String>, HasBlankValidator<String> {
 
   static class CustomSuggestionDisplay extends DefaultSuggestionDisplay {
 
     private ResizeHandler popupResizeHandler;
 
-    public CustomSuggestionDisplay() {
-      PopupPanel popup = getPopupPanel();
+    @Override
+    protected PopupPanel createPopup() {
+      PopupPanel popup = super.createPopup();
       popup.setStyleName(Styles.DROPDOWN_MENU);
       popup.getElement().getStyle().setDisplay(Display.BLOCK);
+      return popup;
+    }
+
+    @Override
+    protected Widget decorateSuggestionList(Widget suggestionList) {
+      suggestionList.getElement().getFirstChildElement().getNextSiblingElement().getStyle().setWidth(100, Unit.PCT);
+      return suggestionList;
     }
 
     /**
@@ -123,37 +133,26 @@ public class SuggestBox extends com.google.gwt.user.client.ui.SuggestBox
       super.showSuggestions(suggestBox, suggestions, isDisplayStringHTML, isAutoSelectEnabled, callback);
       resizePopup(suggestBox);
       if (popupResizeHandler == null) {
-        popupResizeHandler = new ResizeHandler() {
-          private Timer timer = new Timer() {
-            public void run() {
-              resizePopup(suggestBox);
-            }
-          };
-
-          @Override
-          public void onResize(ResizeEvent event) {
-            timer.schedule(250);
-          }
-        };
+        popupResizeHandler = event -> resizePopup(suggestBox);
         Window.addResizeHandler(popupResizeHandler);
       }
       // Try and set the z-index of the popup to the same as the SuggestBox.
-      if (!suggestBox.getElement().getStyle().getZIndex().equals("")) {
-        try {
-          getPopupPanel().getElement().getStyle().setZIndex(Integer.parseInt(suggestBox.getElement().getStyle().getZIndex()));
-        } catch (Exception e) {
-          // Do nothing. We tried....
+      JQuery.$(suggestBox).closest(".modal").each((index, element) -> {
+        String zIndex = Js.<ViewCSS>cast(DomGlobal.window).getComputedStyle(element).getPropertyValue("z-index");
+        if (!zIndex.equals("")) {
+          try {
+            getPopupPanel().getElement().getStyle().setZIndex(Integer.parseInt(zIndex));
+          } catch (Exception ignored) {
+            // Do nothing. We tried....
+          }
         }
-      }
+      });
     }
   }
 
   private final EnabledMixin<SuggestBox> enabledMixin = new EnabledMixin<>(this);
-
   private final ErrorHandlerMixin<String> errorHandlerMixin = new ErrorHandlerMixin<>(this);
-
   private final IdMixin<SuggestBox> idMixin = new IdMixin<>(this);
-
   private final BlankValidatorMixin<SuggestBox, String> validatorMixin =
       new BlankValidatorMixin<>(this, errorHandlerMixin.getErrorHandler());
 

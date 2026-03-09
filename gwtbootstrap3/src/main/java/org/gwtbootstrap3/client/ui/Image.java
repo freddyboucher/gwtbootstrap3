@@ -22,22 +22,28 @@ package org.gwtbootstrap3.client.ui;
 
 import com.google.gwt.resources.client.ImageResource;
 import com.google.gwt.safehtml.shared.SafeUri;
-import org.gwtbootstrap3.client.ui.base.HasPull;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
+import org.gwtbootstrap3.client.ui.base.HasSpacing;
+import org.gwtbootstrap3.client.ui.base.HasTheme;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
+import org.gwtbootstrap3.client.ui.base.mixin.FloatMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
+import org.gwtbootstrap3.client.ui.constants.Float;
 import org.gwtbootstrap3.client.ui.constants.ImageType;
-import org.gwtbootstrap3.client.ui.constants.Pull;
+import org.gwtbootstrap3.client.ui.constants.Margin;
+import org.gwtbootstrap3.client.ui.constants.Padding;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.Theme;
 
 /**
  * @author Joshua Godi
  */
-public class Image extends com.google.gwt.user.client.ui.Image implements HasType<ImageType>, HasResponsiveness, HasPull {
+public class Image extends com.google.gwt.user.client.ui.Image
+    implements HasType<ImageType>, HasResponsiveness, HasFloat, HasSpacing, HasTheme {
 
-  private final PullMixin<Image> pullMixin = new PullMixin<>(this);
+  private final FloatMixin<Image> floatMixin = new FloatMixin<>(this);
 
   public Image() {
     setStyleName("");
@@ -88,21 +94,36 @@ public class Image extends com.google.gwt.user.client.ui.Image implements HasTyp
     StyleHelper.setHiddenOn(this, deviceSize);
   }
 
-  public void setResponsive(boolean responsive) {
-    StyleHelper.toggleStyleName(this, responsive, Styles.IMG_RESPONSIVE);
-  }
-
-  public void setAsMediaObject(boolean asMediaObject) {
-    StyleHelper.toggleStyleName(this, asMediaObject, Styles.MEDIA_OBJECT);
+  public void setFluid(boolean fluid) {
+    StyleHelper.toggleStyleName(this, fluid, Styles.IMG_FLUID);
   }
 
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
+  public void setFloat(Float pull) {
+    floatMixin.setFloat(pull);
   }
 
   @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+  public Float getFloat() {
+    return floatMixin.getFloat();
+  }
+
+  @Override
+  public void setMargin(Margin margin) {
+    StyleHelper.addEnumStyleName(this, margin);
+  }
+
+  @Override
+  public void setPadding(Padding padding) {
+    StyleHelper.addEnumStyleName(this, padding);
+  }
+
+  @Override
+  public void setTheme(Theme theme) {
+    if (theme != null) {
+      getElement().setAttribute("data-bs-theme", theme.getValue());
+    } else {
+      getElement().removeAttribute("data-bs-theme");
+    }
   }
 }

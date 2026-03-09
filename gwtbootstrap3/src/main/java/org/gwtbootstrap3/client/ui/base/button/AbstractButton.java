@@ -20,8 +20,6 @@ package org.gwtbootstrap3.client.ui.base.button;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.NativeEvent;
@@ -47,11 +45,11 @@ import com.google.gwt.user.client.ui.Focusable;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.Widget;
 import java.util.List;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
 import org.gwtbootstrap3.client.ui.base.HasActive;
 import org.gwtbootstrap3.client.ui.base.HasDataTarget;
 import org.gwtbootstrap3.client.ui.base.HasSize;
-import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.ActiveMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.DataTargetMixin;
@@ -60,7 +58,6 @@ import org.gwtbootstrap3.client.ui.base.mixin.FocusableMixin;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
 import org.gwtbootstrap3.client.ui.constants.ButtonDismiss;
 import org.gwtbootstrap3.client.ui.constants.ButtonSize;
-import org.gwtbootstrap3.client.ui.constants.ButtonType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
@@ -70,32 +67,8 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @author Joshua Godi
  */
 public abstract class AbstractButton extends ComplexWidget
-    implements HasEnabled, HasActive, HasType<ButtonType>, HasSize<ButtonSize>, HasDataTarget, HasClickHandlers, Focusable,
-                   HasAllMouseHandlers {
+    implements HasEnabled, HasActive, HasSize<ButtonSize>, HasDataTarget, HasClickHandlers, Focusable, HasAllMouseHandlers {
 
-  public class ButtonStateHandler {
-    private ButtonStateHandler() {
-    }
-
-    public void loading() {
-      button("loading");
-    }
-
-    public void reset() {
-      button("reset");
-    }
-
-    /**
-     * Resets button to specified text state.
-     *
-     * @param state Text state
-     */
-    public void reset(String state) {
-      button(state);
-    }
-  }
-
-  private final ButtonStateHandler buttonStateHandler = new ButtonStateHandler();
   private final DataTargetMixin<AbstractButton> targetMixin = new DataTargetMixin<>(this);
   private final ActiveMixin<AbstractButton> activeMixin = new ActiveMixin<>(this);
   private final FocusableMixin<AbstractButton> focusableMixin = new FocusableMixin<>(this);
@@ -105,13 +78,8 @@ public abstract class AbstractButton extends ComplexWidget
    * Creates button with DEFAULT type.
    */
   protected AbstractButton() {
-    this(ButtonType.DEFAULT);
-  }
-
-  protected AbstractButton(ButtonType type) {
     setElement(createElement());
     setStyleName(Styles.BTN);
-    setType(type);
   }
 
   @Override
@@ -137,21 +105,6 @@ public abstract class AbstractButton extends ComplexWidget
   @Override
   public HandlerRegistration addClickHandler(ClickHandler handler) {
     return addDomHandler(handler, ClickEvent.getType());
-  }
-
-  /**
-   * Sets type of button.
-   *
-   * @param type Type of button
-   */
-  @Override
-  public void setType(ButtonType type) {
-    StyleHelper.addUniqueEnumStyleName(this, ButtonType.class, type);
-  }
-
-  @Override
-  public ButtonType getType() {
-    return ButtonType.fromStyleName(getStyleName());
   }
 
   /**
@@ -240,19 +193,6 @@ public abstract class AbstractButton extends ComplexWidget
   }
 
   /**
-   * Makes button a block level element that spawns full width of parent.
-   *
-   * @param block True for block level element
-   */
-  public void setBlock(boolean block) {
-    if (block) {
-      addStyleName(Styles.BTN_BLOCK);
-    } else {
-      removeStyleName(Styles.BTN_BLOCK);
-    }
-  }
-
-  /**
    * Sets dismiss type of button.
    * <p/>
    * If button is inside a
@@ -282,11 +222,7 @@ public abstract class AbstractButton extends ComplexWidget
   }
 
   public void toggle() {
-    button("toggle");
-  }
-
-  public ButtonStateHandler state() {
-    return buttonStateHandler;
+    asBootstrapButton().toggle();
   }
 
   public void click() {
@@ -296,7 +232,7 @@ public abstract class AbstractButton extends ComplexWidget
 
   protected abstract Element createElement();
 
-  private void button(String arg) {
-    $(this).button(arg);
+  public bootstrap.Button asBootstrapButton() {
+    return bootstrap.Button.getOrCreateInstance(this);
   }
 }

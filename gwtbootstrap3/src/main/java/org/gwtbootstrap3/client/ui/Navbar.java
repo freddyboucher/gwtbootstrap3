@@ -22,12 +22,13 @@ package org.gwtbootstrap3.client.ui;
 
 import com.google.gwt.dom.client.Document;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
-import org.gwtbootstrap3.client.ui.base.HasType;
+import org.gwtbootstrap3.client.ui.base.HasBgColor;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
+import org.gwtbootstrap3.client.ui.constants.BgColor;
 import org.gwtbootstrap3.client.ui.constants.ElementTags;
+import org.gwtbootstrap3.client.ui.constants.NavbarExpandSize;
 import org.gwtbootstrap3.client.ui.constants.NavbarPosition;
-import org.gwtbootstrap3.client.ui.constants.NavbarType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
@@ -35,27 +36,16 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @author Joshua Godi
  * @see NavbarBrand
  * @see NavbarNav
- * @see NavbarForm
  * @see NavbarText
  */
-public class Navbar extends ComplexWidget implements HasType<NavbarType> {
+public class Navbar extends ComplexWidget implements HasBgColor {
   private static final String NAVIGATION = "navigation";
 
   public Navbar() {
     setElement(Document.get().createElement(ElementTags.NAV));
     setStyleName(Styles.NAVBAR);
-    setType(NavbarType.DEFAULT);
+    setBgColor(BgColor.BODY_TERTIARY);
     getElement().setAttribute(Attributes.ROLE, NAVIGATION);
-  }
-
-  @Override
-  public void setType(NavbarType type) {
-    StyleHelper.addUniqueEnumStyleName(this, NavbarType.class, type);
-  }
-
-  @Override
-  public NavbarType getType() {
-    return NavbarType.fromStyleName(getStyleName());
   }
 
   public void setPosition(NavbarPosition type) {
@@ -64,5 +54,23 @@ public class Navbar extends ComplexWidget implements HasType<NavbarType> {
 
   public NavbarPosition getPosition() {
     return NavbarPosition.fromStyleName(getStyleName());
+  }
+
+  public void setNavbarExpand(NavbarExpandSize type) {
+    StyleHelper.addUniqueEnumStyleName(this, NavbarExpandSize.class, type);
+  }
+
+  public NavbarExpandSize getNavbarExpand() {
+    return NavbarExpandSize.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public void setBgColor(BgColor bgColor) {
+    StyleHelper.addUniqueEnumStyleName(this, BgColor.class, bgColor);
+  }
+
+  @Override
+  public BgColor getBgColor() {
+    return BgColor.fromStyleName(getStyleName());
   }
 }

@@ -20,10 +20,9 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.user.client.ui.Widget;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.base.AbstractTooltip;
 
 /**
@@ -87,22 +86,26 @@ public class Tooltip extends AbstractTooltip {
     setTitle(title);
   }
 
-  /**
-   * Call the native tooltip method with the given argument.
-   *
-   * @param e   the {@link Element}.
-   * @param arg the arg
-   */
-  private void call(Element e, String arg) {
-    $(e).tooltip(arg);
+  @Override
+  public void destroy() {
+    if (isInitialized()) {
+      asBootstrapTooltip().dispose();
+    }
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  protected void call(String arg) {
-    call(getWidget().getElement(), arg);
+  public void hide() {
+    asBootstrapTooltip().hide();
+  }
+
+  @Override
+  public void show() {
+    asBootstrapTooltip().show();
+  }
+
+  @Override
+  public void toggle() {
+    asBootstrapTooltip().toggle();
   }
 
   /**
@@ -110,26 +113,23 @@ public class Tooltip extends AbstractTooltip {
    */
   @Override
   public void init() {
-    Element element = getWidget().getElement();
-    createOptions(element, isAnimated(), isHtml(), getSelector(), getTrigger().getCssName(), getShowDelayMs(), getHideDelayMs(),
-        getContainer(), prepareTemplate(), getViewportSelector(), getViewportPadding());
-    tooltip(element);
-    bindJavaScriptEvents(element);
-    setInitialized(true);
+    getWidget().getElement().setAttribute("data-bs-toggle", "tooltip");
+    populateDataBsConfig();
+    new bootstrap.Tooltip(asWidget().getElement(), options);
+    bindJavaScriptEvents();
   }
 
-  /**
-   * Create the tooltip.
-   */
-  private void tooltip(Element e) {
-    $(e).tooltip();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  protected void updateTitleWhenShowing() {
-    $(getWidget().getElement()).tooltip("fixTitle").tooltip("show");
+  public boolean isInitialized() {
+    return bootstrap.Tooltip.getInstance(this).isPresent();
+  }
+
+  @Override
+  protected void updateWhenShowing() {
+    asBootstrapTooltip().setContent(JsPropertyMap.of(".tooltip-inner", options.getAsAny("title").asString()));
+  }
+
+  public bootstrap.Tooltip asBootstrapTooltip() {
+    return bootstrap.Tooltip.getOrCreateInstance(this);
   }
 }

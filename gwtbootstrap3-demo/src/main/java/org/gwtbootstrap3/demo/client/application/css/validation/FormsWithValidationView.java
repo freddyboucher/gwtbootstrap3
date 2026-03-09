@@ -21,7 +21,6 @@ package org.gwtbootstrap3.demo.client.application.css.validation;
  */
 
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.dom.client.DivElement;
 import com.google.gwt.editor.client.Editor;
 import com.google.gwt.editor.client.Editor.Ignore;
 import com.google.gwt.editor.client.EditorError;
@@ -30,7 +29,6 @@ import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,10 +37,12 @@ import javax.validation.ConstraintViolation;
 import javax.validation.Validation;
 import javax.validation.Validator;
 import javax.validation.groups.Default;
+import org.gwtbootstrap3.client.ui.CardBody;
 import org.gwtbootstrap3.client.ui.Form;
-import org.gwtbootstrap3.client.ui.PanelBody;
 import org.gwtbootstrap3.client.ui.TextBox;
 import org.gwtbootstrap3.client.ui.form.error.BasicEditorError;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
+import org.gwtbootstrap3.client.ui.html.Paragraph;
 import org.gwtbootstrap3.extras.toggleswitch.client.ui.ToggleSwitch;
 
 /**
@@ -62,27 +62,21 @@ public class FormsWithValidationView extends Composite {
   @Ignore
   @UiField
   protected TextBox allowBlankTextBox;
-
   @Ignore
   @UiField
-  protected PanelBody body;
-
+  protected CardBody body;
   @Ignore
   @UiField
   protected Form form;
-
   @Ignore
   @UiField
-  protected DivElement result;
-
+  protected Paragraph result;
   @Ignore
   @UiField
   protected ToggleSwitch submitOnEnterToggle;
-
   @Ignore
   @UiField
   protected ToggleSwitch validateOnBlurToggle;
-
   @Ignore
   @UiField
   protected TextBox yesNoTextBox;
@@ -152,13 +146,13 @@ public class FormsWithValidationView extends Composite {
     }
 
     if (!DRIVER.hasErrors()) {
-      result.setInnerText(creds.toString());
+      result.setText(creds.toString());
     }
   }
 
   @UiHandler("resetButton")
   public void onResetClick(ClickEvent event) {
     DRIVER.edit(new Credentials());
-    result.removeAllChildren();
+    result.setText(null);
   }
 }

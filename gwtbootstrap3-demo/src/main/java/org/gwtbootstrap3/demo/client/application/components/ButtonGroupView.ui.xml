@@ -23,254 +23,250 @@
 
   <ui:style>
     .log {
-      border: solid #555 1px;
-      padding: 0.5em;
       height: 10em;
       max-height: 10em;
-      overflow: scroll;
     }
   </ui:style>
 
   <html:Div>
-    <b:PageHeader text="Button Groups"/>
+    <b:Heading size="H1" text="Button Groups"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic example"/>
+      <b:CardBody>
         <b:ButtonGroup>
-          <b:Button>Button 1</b:Button>
-          <b:Button>Button 2</b:Button>
-          <b:Button>Button 3</b:Button>
+          <b:Button type="PRIMARY">Button 1</b:Button>
+          <b:Button type="PRIMARY">Button 2</b:Button>
+          <b:Button type="PRIMARY">Button 3</b:Button>
         </b:ButtonGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonGroup&gt;\n
-          \s\s&lt;b:Button&gt;Button 1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;Button 2&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;Button 3&lt;/b:Button&gt;\n &lt;/b:ButtonGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup>\n
+\s<b:Button type="PRIMARY">Button 1</b:Button>\n
+\s<b:Button type="PRIMARY">Button 2</b:Button>\n
+\s<b:Button type="PRIMARY">Button 3</b:Button>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Size"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:ButtonToolBar>
-          <b:ButtonGroup size="LARGE">
-            <b:Button>Large 1</b:Button>
-            <b:Button>Large 2</b:Button>
-          </b:ButtonGroup>
-          <b:ButtonGroup>
-            <b:Button>Default 1</b:Button>
-            <b:Button>Default 2</b:Button>
-          </b:ButtonGroup>
-          <b:ButtonGroup size="SMALL">
-            <b:Button>Small 1</b:Button>
-            <b:Button>Small 2</b:Button>
-          </b:ButtonGroup>
-          <b:ButtonGroup size="EXTRA_SMALL">
-            <b:Button>Extra Small 1</b:Button>
-            <b:Button>Extra Small 2</b:Button>
-          </b:ButtonGroup>
-        </b:ButtonToolBar>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonGroup size="LARGE"&gt;\n
-          \s\s&lt;b:Button&gt;Large 1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;Large 2&lt;/b:Button&gt;\n &lt;b:ButtonGroup&gt;\n
-          \n &lt;b:ButtonGroup&gt;\n
-          \s\s&lt;b:Button&gt;Default 1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;Default 2&lt;/b:Button&gt;\n &lt;b:ButtonGroup&gt;\n
-          \n &lt;b:ButtonGroup size="SMALL"&gt;\n
-          \s\s&lt;b:Button&gt;Small 1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;Small 2&lt;/b:Button&gt;\n &lt;b:ButtonGroup&gt;\n
-          \n &lt;b:ButtonGroup size="EXTRA_SMALL"&gt;\n
-          \s\s&lt;b:Button&gt;Extra Small 1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;Extra Small 2&lt;/b:Button&gt;\n &lt;b:ButtonGroup&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
-
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Multiple"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:ButtonToolBar>
-          <b:ButtonGroup>
-            <b:Button>1</b:Button>
-            <b:Button>2</b:Button>
-            <b:Button>3</b:Button>
-          </b:ButtonGroup>
-          <b:ButtonGroup>
-            <b:Button>4</b:Button>
-            <b:Button>5</b:Button>
-          </b:ButtonGroup>
-          <b:ButtonGroup>
-            <b:Button>6</b:Button>
-            <b:Button>7</b:Button>
-            <b:Button>8</b:Button>
-          </b:ButtonGroup>
-        </b:ButtonToolBar>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonToolBar&gt;\n
-          \s\s&lt;b:ButtonGroup&gt;\n
-          \s\s\s\s&lt;b:Button&gt;1&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button&gt;2&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button&gt;3&lt;/b:Button&gt;\n
-          \s\s&lt;/b:ButtonGroup&gt;\n
-          \n
-          \s\s&lt;b:ButtonGroup&gt;\n
-          \s\s\s\s&lt;b:Button&gt;4&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button&gt;5&lt;/b:Button&gt;\n
-          \s\s&lt;/b:ButtonGroup&gt;\n
-          \n
-          \s\s&lt;b:ButtonGroup&gt;\n
-          \s\s\s\s&lt;b:Button&gt;6&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button&gt;7&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button&gt;8&lt;/b:Button&gt;\n
-          \s\s&lt;/b:ButtonGroup&gt;\n &lt;/b:ButtonToolBar&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
-
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Nested"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Sizing"/>
+      <b:CardBody>
+        <b:ButtonGroup size="LARGE">
+          <b:Button type="PRIMARY">Large 1</b:Button>
+          <b:Button type="PRIMARY">Large 2</b:Button>
+        </b:ButtonGroup>
         <b:ButtonGroup>
-          <b:Button>1</b:Button>
-          <b:Button>2</b:Button>
+          <b:Button type="PRIMARY">Default 1</b:Button>
+          <b:Button type="PRIMARY">Default 2</b:Button>
+        </b:ButtonGroup>
+        <b:ButtonGroup size="SMALL">
+          <b:Button type="PRIMARY">Small 1</b:Button>
+          <b:Button type="PRIMARY">Small 2</b:Button>
+        </b:ButtonGroup>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup size="LARGE">\n
+\s<b:Button type="PRIMARY">Large 1</b:Button>\n
+\s<b:Button type="PRIMARY">Large 2</b:Button>\n
+</b:ButtonGroup>\n
+<b:ButtonGroup>\n
+\s<b:Button type="PRIMARY">Default 1</b:Button>\n
+\s<b:Button type="PRIMARY">Default 2</b:Button>\n
+</b:ButtonGroup>\n
+<b:ButtonGroup size="SMALL">\n
+\s<b:Button type="PRIMARY">Small 1</b:Button>\n
+\s<b:Button type="PRIMARY">Small 2</b:Button>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Button toolbar"/>
+      <b:CardBody>
+        <b:ButtonToolBar>
+          <b:ButtonGroup margin="ME_2">
+            <b:Button type="PRIMARY">1</b:Button>
+            <b:Button type="PRIMARY">2</b:Button>
+            <b:Button type="PRIMARY">3</b:Button>
+            <b:Button type="PRIMARY">4</b:Button>
+          </b:ButtonGroup>
+          <b:ButtonGroup margin="ME_2">
+            <b:Button type="SECONDARY">5</b:Button>
+            <b:Button type="SECONDARY">6</b:Button>
+            <b:Button type="SECONDARY">7</b:Button>
+          </b:ButtonGroup>
           <b:ButtonGroup>
-            <b:Button dataToggle="DROPDOWN">Dropdown</b:Button>
+            <b:Button type="INFO">8</b:Button>
+          </b:ButtonGroup>
+        </b:ButtonToolBar>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonToolBar>\n
+\s<b:ButtonGroup margin="ME_2">\n
+\s\s<b:Button type="PRIMARY">1</b:Button>\n
+\s\s<b:Button type="PRIMARY">2</b:Button>\n
+\s\s<b:Button type="PRIMARY">3</b:Button>\n
+\s\s<b:Button type="PRIMARY">4</b:Button>\n
+\s</b:ButtonGroup>\n
+\s<b:ButtonGroup margin="ME_2">\n
+\s\s<b:Button type="SECONDARY">5</b:Button>\n
+\s\s<b:Button type="SECONDARY">6</b:Button>\n
+\s\s<b:Button type="SECONDARY">7</b:Button>\n
+\s</b:ButtonGroup>\n
+\s<b:ButtonGroup>\n
+\s\s<b:Button type="INFO">8</b:Button>\n
+\s</b:ButtonGroup>\n
+</b:ButtonToolBar>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Nesting"/>
+      <b:CardBody>
+        <b:ButtonGroup>
+          <b:Button type="PRIMARY">1</b:Button>
+          <b:Button type="PRIMARY">2</b:Button>
+          <b:ButtonGroup>
+            <b:Button type="PRIMARY" dataToggle="DROPDOWN">Dropdown</b:Button>
             <b:DropDownMenu>
-              <b:AnchorListItem>3</b:AnchorListItem>
-              <b:AnchorListItem>4</b:AnchorListItem>
+              <b:AnchorListItem text="3"/>
+              <b:AnchorListItem text="4"/>
             </b:DropDownMenu>
           </b:ButtonGroup>
         </b:ButtonGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonGroup&gt;\n
-          \s\s&lt;b:Button&gt;1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;2&lt;/b:Button&gt;\n
-          \s\s&lt;b:ButtonGroup&gt;\n
-          \s\s\s\s&lt;b:Button dataToggle="DROPDOWN"&gt;Dropdown&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:DropDownMenu&gt;\n
-          \s\s\s\s\s\s&lt;b:AnchorListItem&gt;3&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s\s\s&lt;b:AnchorListItem&gt;4&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s&lt;/b:DropDownMenu&gt;\n
-          \s\s&lt;/b:ButtonGroup&gt;\n &lt;/b:ButtonGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup>\n
+\s<b:Button type="PRIMARY">1</b:Button>\n
+\s<b:Button type="PRIMARY">2</b:Button>\n
+\s<b:ButtonGroup>\n
+\s\s<b:Button type="PRIMARY" dataToggle="DROPDOWN">Dropdown</b:Button>\n
+\s\s<b:DropDownMenu>\n
+\s\s\s<b:AnchorListItem text="3"/>\n
+\s\s\s<b:AnchorListItem text="4"/>\n
+\s\s</b:DropDownMenu>\n
+\s</b:ButtonGroup>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Vertical"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Vertical variation"/>
+      <b:CardBody>
         <b:VerticalButtonGroup>
-          <b:Button>1</b:Button>
-          <b:Button>2</b:Button>
-          <b:Button>3</b:Button>
-          <b:Button>4</b:Button>
+          <b:Button type="PRIMARY">1</b:Button>
+          <b:Button type="PRIMARY">2</b:Button>
+          <b:Button type="PRIMARY">3</b:Button>
+          <b:Button type="PRIMARY">4</b:Button>
         </b:VerticalButtonGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:VerticalButtonGroup&gt;\n
-          \s\s&lt;b:Button&gt;1&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;2&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;3&lt;/b:Button&gt;\n
-          \s\s&lt;b:Button&gt;4&lt;/b:Button&gt;\n &lt;/b:VerticalButtonGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:VerticalButtonGroup>\n
+\s<b:Button type="PRIMARY">1</b:Button>\n
+\s<b:Button type="PRIMARY">2</b:Button>\n
+\s<b:Button type="PRIMARY">3</b:Button>\n
+\s<b:Button type="PRIMARY">4</b:Button>\n
+</b:VerticalButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Justified"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:ButtonGroup justified="true">
-          <b:AnchorButton>Button 1</b:AnchorButton>
-          <b:AnchorButton>Button 2</b:AnchorButton>
-          <b:AnchorButton>Button 3</b:AnchorButton>
+    <b:Card>
+      <b:CardHeader size="H3" text="Justified"/>
+      <b:CardBody>
+        <b:ButtonGroup addStyleNames="d-flex">
+          <b:AnchorButton type="PRIMARY">Button 1</b:AnchorButton>
+          <b:AnchorButton type="PRIMARY">Button 2</b:AnchorButton>
+          <b:AnchorButton type="PRIMARY">Button 3</b:AnchorButton>
         </b:ButtonGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonGroup justified="true"&gt;\n
-          \s\s&lt;b:AnchorButton&gt;Button 1&lt;/b:AnchorButton&gt;\n
-          \s\s&lt;b:AnchorButton&gt;Button 2&lt;/b:AnchorButton&gt;\n
-          \s\s&lt;b:AnchorButton&gt;Button 3&lt;/b:AnchorButton&gt;\n &lt;/b:ButtonGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup addStyleNames="d-flex">\n
+\s<b:AnchorButton type="PRIMARY">Button 1</b:AnchorButton>\n
+\s<b:AnchorButton type="PRIMARY">Button 2</b:AnchorButton>\n
+\s<b:AnchorButton type="PRIMARY">Button 3</b:AnchorButton>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Checkbox buttons"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:ButtonGroup dataToggle="BUTTONS">
-          <b:CheckBoxButton active="true">Option 1</b:CheckBoxButton>
-          <b:CheckBoxButton>Option 2</b:CheckBoxButton>
-          <b:CheckBoxButton>Option 3</b:CheckBoxButton>
-          <b:CheckBoxButton enabled="false">Option 4</b:CheckBoxButton>
+    <b:Card>
+      <b:CardHeader size="H3" text="Checkbox buttons"/>
+      <b:CardBody>
+        <b:ButtonGroup>
+          <b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck1" checked="true"/>
+          <html:Label text="Checkbox 1" for="btncheck1" addStyleNames="btn btn-outline-primary"/>
+          <b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck2"/>
+          <html:Label text="Checkbox 2" for="btncheck2" addStyleNames="btn btn-outline-primary"/>
+          <b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck3"/>
+          <html:Label text="Checkbox 3" for="btncheck3" addStyleNames="btn btn-outline-primary"/>
+          <b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck4" enabled="false"/>
+          <html:Label text="Checkbox 4" for="btncheck4" addStyleNames="btn btn-outline-primary"/>
         </b:ButtonGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonGroup dataToggle="BUTTONS"&gt;\n
-          \s\s&lt;b:CheckBoxButton active="true"&gt;Option 1&lt;/b:CheckBoxButton&gt;\n
-          \s\s&lt;b:CheckBoxButton&gt;Option 2&lt;/b:CheckBoxButton&gt;\n
-          \s\s&lt;b:CheckBoxButton&gt;Option 3&lt;/b:CheckBoxButton&gt;\n
-          \s\s&lt;b:CheckBoxButton enabled="false"&gt;Option 4&lt;/b:CheckBoxButton&gt;\n &lt;/b:ButtonGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup>\n
+\s<b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck1" checked="true"/>\n
+\s<html:Label text="Checkbox 1" for="btncheck1" addStyleNames="btn btn-outline-primary"/>\n
+\s<b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck2"/>\n
+\s<html:Label text="Checkbox 2" for="btncheck2" addStyleNames="btn btn-outline-primary"/>\n
+\s<b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck3"/>\n
+\s<html:Label text="Checkbox 3" for="btncheck3" addStyleNames="btn btn-outline-primary"/>\n
+\s<b:SimpleCheckBox addStyleNames="btn-check" b:id="btncheck4" enabled="false"/>\n
+\s<html:Label text="Checkbox 4" for="btncheck4" addStyleNames="btn btn-outline-primary"/>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Radio buttons"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Radio buttons"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6 MD_4">
-            <b:ButtonGroup dataToggle="BUTTONS" name="groupName">
-              <b:RadioButton name="groupName" ui:field="button1">Option 1</b:RadioButton>
-              <b:RadioButton name="groupName" ui:field="button2" active="true">Option 2</b:RadioButton>
-              <b:RadioButton name="groupName" ui:field="button3">Option 3</b:RadioButton>
-              <b:RadioButton name="groupName" enabled="false">Option 4</b:RadioButton>
+            <b:ButtonGroup>
+              <b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio1" ui:field="radio1"/>
+              <html:Label text="Radio 1" for="btnradio1" addStyleNames="btn btn-outline-primary"/>
+              <b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio2" ui:field="radio2" checked="true"/>
+              <html:Label text="Radio 2" for="btnradio2" addStyleNames="btn btn-outline-primary"/>
+              <b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio3" ui:field="radio3"/>
+              <html:Label text="Radio 3" for="btnradio3" addStyleNames="btn btn-outline-primary"/>
+              <b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio4" ui:field="radio4" enabled="false"/>
+              <html:Label text="Radio 4" for="btnradio4" addStyleNames="btn btn-outline-primary"/>
             </b:ButtonGroup>
           </b:Column>
           <b:Column size="SM_6 MD_8">
-            <g:FlowPanel ui:field="log" addStyleNames="{style.log}"/>
+            <g:FlowPanel ui:field="log" addStyleNames="{style.log} border p-2 overflow-scroll"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ButtonGroup dataToggle="BUTTONS"&gt;\n
-          \s\s&lt;b:RadioButton name="groupName"&gt;Option 1&lt;/b:RadioButton&gt;\n
-          \s\s&lt;b:RadioButton name="groupName" active="true"&gt;Option 2&lt;/b:RadioButton&gt;\n
-          \s\s&lt;b:RadioButton name="groupName"&gt;Option 3&lt;/b:RadioButton&gt;\n
-          \s\s&lt;b:RadioButton name="groupName" enabled="false"&gt;Option 4&lt;/b:RadioButton&gt;\n &lt;/b:ButtonGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ButtonGroup>\n
+\s<b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio1" ui:field="radio1"/>\n
+\s<html:Label text="Radio 1" for="btnradio1" addStyleNames="btn btn-outline-primary"/>\n
+\s<b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio2" ui:field="radio2" checked="true"/>\n
+\s<html:Label text="Radio 2" for="btnradio2" addStyleNames="btn btn-outline-primary"/>\n
+\s<b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio3" ui:field="radio3"/>\n
+\s<html:Label text="Radio 3" for="btnradio3" addStyleNames="btn btn-outline-primary"/>\n
+\s<b:SimpleRadioButton addStyleNames="btn-check" name="btnradio" b:id="btnradio4" ui:field="radio4" enabled="false"/>\n
+\s<html:Label text="Radio 4" for="btnradio4" addStyleNames="btn btn-outline-primary"/>\n
+</b:ButtonGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

@@ -21,14 +21,12 @@ package org.gwtbootstrap3.demo.client.application.javascript;
  */
 
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.uibinder.client.UiHandler;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.Button;
-import org.gwtbootstrap3.client.ui.TabListItem;
+import org.gwtbootstrap3.client.ui.ButtonNavItem;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 /**
  * @author godi
@@ -37,11 +35,11 @@ public class TabView extends Composite {
   private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
-  TabListItem tab7ListItem;
+  ButtonNavItem tab7NavItem;
   @UiField
-  TabListItem tab8ListItem;
+  ButtonNavItem tab8NavItem;
   @UiField
-  TabListItem tab9ListItem;
+  ButtonNavItem tab9NavItem;
   @UiField
   Button tab7Button;
   @UiField
@@ -49,25 +47,13 @@ public class TabView extends Composite {
   @UiField
   Button tab9Button;
 
-  @UiHandler("tab7Button")
-  public void handleTab7(ClickEvent event) {
-    tab7ListItem.showTab();
-  }
-
-  @UiHandler("tab8Button")
-  public void handleTab8(ClickEvent event) {
-    tab8ListItem.showTab();
-  }
-
-  @UiHandler("tab9Button")
-  public void handleTab9(ClickEvent event) {
-    tab9ListItem.showTab();
-  }
-
   interface Binder extends UiBinder<Widget, TabView> {
   }
 
   public TabView() {
     initWidget(BINDER.createAndBindUi(this));
+    tab7Button.addClickHandler(event -> tab7NavItem.showTab());
+    tab8Button.addClickHandler(event -> tab8NavItem.showTab());
+    tab9Button.addClickHandler(event -> tab9NavItem.showTab());
   }
 }

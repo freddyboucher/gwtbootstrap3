@@ -327,7 +327,7 @@ public class ToggleSwitchBase extends Widget
     // Fix incorrect handle width when using icons
     setHandleWidth("30");
     Icon icon = new Icon(iconType);
-    icon.setSize(IconSize.LARGE);
+    icon.setSize(IconSize.FS_5);
     return icon.getElement().getString();
   }
 

@@ -20,7 +20,8 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.dom.client.Element;
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.base.button.CloseButton;
 import org.gwtbootstrap3.client.ui.constants.ButtonDismiss;
 import org.gwtbootstrap3.client.ui.constants.HeadingSize;
@@ -39,10 +40,7 @@ public class ModalHeader extends FlowPanel implements ModalComponent, IsClosable
 
   public ModalHeader() {
     setStyleName(Styles.MODAL_HEADER);
-
-    heading.setStyleName(Styles.MODAL_TITLE);
     closeButton.setDataDismiss(ButtonDismiss.MODAL);
-
     add(closeButton);
   }
 
@@ -51,14 +49,14 @@ public class ModalHeader extends FlowPanel implements ModalComponent, IsClosable
     heading.setText(title);
 
     if (heading.getParent() == null) {
-      add(heading);
+      insert(heading, 0);
     }
   }
 
   @Override
   public void setClosable(boolean closable) {
     if (closable) {
-      insert(closeButton, (Element) getElement(), 0, true);
+      add(closeButton);
     } else {
       closeButton.removeFromParent();
     }
@@ -67,5 +65,21 @@ public class ModalHeader extends FlowPanel implements ModalComponent, IsClosable
   @Override
   public boolean isClosable() {
     return closeButton.getParent() != null;
+  }
+
+  @Override
+  protected void add(Widget child, Element container) {
+    super.add(child, container);
+    if (child instanceof Heading) {
+      child.addStyleName(Styles.MODAL_TITLE);
+    }
+  }
+
+  @Override
+  protected void insert(Widget child, Element container, int beforeIndex, boolean domInsert) {
+    super.insert(child, container, beforeIndex, domInsert);
+    if (child instanceof Heading) {
+      child.addStyleName(Styles.MODAL_TITLE);
+    }
   }
 }

@@ -21,37 +21,31 @@ package org.gwtbootstrap3.client.ui;
  */
 
 import com.google.gwt.dom.client.Style;
-import org.gwtbootstrap3.client.ui.base.HasType;
+import com.google.gwt.user.client.ui.HasText;
+import org.gwtbootstrap3.client.ui.base.HasBgColor;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
-import org.gwtbootstrap3.client.ui.constants.ProgressBarType;
+import org.gwtbootstrap3.client.ui.constants.BgColor;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Div;
-import org.gwtbootstrap3.client.ui.html.Span;
 
 /**
  * @author Joshua Godi
  */
-public class ProgressBar extends Div implements HasType<ProgressBarType> {
-  private final Span span = new Span();
+public class ProgressBar extends Div implements HasBgColor, HasText {
 
   public ProgressBar() {
     // Default style
     setStyleName(Styles.PROGRESS_BAR);
-
-    // Progress text
-    add(span);
   }
 
-  public void setSrOnly(boolean srOnly) {
-    span.setStyleName(Styles.SR_ONLY, srOnly);
-  }
-
+  @Override
   public void setText(String text) {
-    span.setText(text);
+    getElement().setInnerText(text);
   }
 
+  @Override
   public String getText() {
-    return span.getText();
+    return getElement().getInnerText();
   }
 
   public void setPercent(double percent) {
@@ -63,13 +57,29 @@ public class ProgressBar extends Div implements HasType<ProgressBarType> {
     return width == null ? 0 : Double.parseDouble(width.substring(0, width.indexOf("%")));
   }
 
-  @Override
-  public void setType(ProgressBarType type) {
-    StyleHelper.addUniqueEnumStyleName(this, ProgressBarType.class, type);
+  public void setStriped(boolean striped) {
+    setStyleName(Styles.PROGRESS_BAR_STRIPED, striped);
+  }
+
+  public boolean isStriped() {
+    return getStyleName().contains(Styles.PROGRESS_BAR_STRIPED);
+  }
+
+  public void setAnimated(boolean striped) {
+    setStyleName(Styles.PROGRESS_BAR_ANIMATED, striped);
+  }
+
+  public boolean isAnimated() {
+    return getStyleName().contains(Styles.PROGRESS_BAR_ANIMATED);
   }
 
   @Override
-  public ProgressBarType getType() {
-    return ProgressBarType.fromStyleName(getStyleName());
+  public void setBgColor(BgColor bgColor) {
+    StyleHelper.addUniqueEnumStyleName(this, BgColor.class, bgColor);
+  }
+
+  @Override
+  public BgColor getBgColor() {
+    return BgColor.fromStyleName(getStyleName());
   }
 }

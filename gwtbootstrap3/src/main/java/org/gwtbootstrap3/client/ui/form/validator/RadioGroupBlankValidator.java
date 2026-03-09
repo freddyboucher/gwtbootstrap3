@@ -20,7 +20,7 @@ package org.gwtbootstrap3.client.ui.form.validator;
  * #L%
  */
 
-import org.gwtbootstrap3.client.ui.Radio;
+import org.gwtbootstrap3.client.ui.RadioFormCheck;
 import org.gwtbootstrap3.client.ui.base.RadioGroupBase;
 
 /**
@@ -48,7 +48,7 @@ public class RadioGroupBlankValidator<T> extends BlankValidator<T> {
   @Override
   public boolean isValid(T value) {
     boolean valid = false;
-    for (Radio child : inputWidget.getRadioChildren()) {
+    for (RadioFormCheck child : inputWidget.getRadioChildren()) {
       valid |= child.getValue();
     }
     return valid;

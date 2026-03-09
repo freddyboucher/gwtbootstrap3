@@ -22,11 +22,6 @@
     xmlns:b3="urn:import:org.gwtbootstrap3.extras.slider.client.ui" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <ui:style>
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
     .logRow {
       border: 1px solid #888888;
       padding: 5px;
@@ -36,30 +31,22 @@
     .logTitle {
       margin-right: 10px;
     }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
-    .spacing {
-      margin-left: 5px;
-    }
   </ui:style>
 
   <html:Div>
-    <b:PageHeader text="Slider"/>
+    <b:Heading size="H1" text="Slider"/>
 
-    <b:BlockQuote>
+    <b:Blockquote>
       <html:Strong>Original Library Link:</html:Strong>
-      <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="http://seiyria.github.io/bootstrap-slider/">Bootstrap
+      <b:Anchor target="_blank" addStyleNames="ms-2" href="http://seiyria.github.io/bootstrap-slider/">Bootstrap
         Slider
       </b:Anchor>
       <html:Br/>
-      <html:Strong>Current Version Supported: 10.6.2 (last version supporting Bootstrap 3 &amp; 4)</html:Strong>
-    </b:BlockQuote>
+      <html:Strong>Current Version Supported: 11.0.2</html:Strong>
+    </b:Blockquote>
 
-    <b:BlockQuote addStyleNames="{style.danger}">
-      <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
+    <b:Blockquote addStyleNames="alert alert-warning">
+      <b:Heading size="H4" text="Required for use"/>
       <html:Paragraph>
         To use Slider, you must first add the extras module to your project. In Maven:
       </html:Paragraph>
@@ -85,29 +72,27 @@
       <d:PrettyPre addStyleNames="lang-xml">
         xmlns:b3="urn:import:org.gwtbootstrap3.extras.slider.client.ui"
       </d:PrettyPre>
-    </b:BlockQuote>
+    </b:Blockquote>
 
     <!-- Basic slider -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic Slider"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic Slider"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_4">
             <b3:Slider ui:field="basicExample" min="0" max="20" step="1" value="14"/>
           </b:Column>
           <b:Column size="SM_8">
             <b:Button ui:field="enable" type="PRIMARY" text="Enable"/>
-            <b:Button ui:field="disable" type="PRIMARY" addStyleNames="{style.spacing}" text="Disable"/>
-            <b:Button ui:field="isEnabled" type="PRIMARY" addStyleNames="{style.spacing}" text="isEnabled"/>
-            <b:Button ui:field="toggle" type="PRIMARY" addStyleNames="{style.spacing}" text="Toggle"/>
-            <b:Button ui:field="getValue" type="PRIMARY" addStyleNames="{style.spacing}" text="Get Value"/>
-            <b:Button ui:field="setValue" type="PRIMARY" addStyleNames="{style.spacing}" text="Set Value"/>
+            <b:Button ui:field="disable" type="PRIMARY" addStyleNames="ms-2" text="Disable"/>
+            <b:Button ui:field="isEnabled" type="PRIMARY" addStyleNames="ms-2" text="isEnabled"/>
+            <b:Button ui:field="toggle" type="PRIMARY" addStyleNames="ms-2" text="Toggle"/>
+            <b:Button ui:field="getValue" type="PRIMARY" addStyleNames="ms-2" text="Get Value"/>
+            <b:Button ui:field="setValue" type="PRIMARY" addStyleNames="ms-2" text="Set Value"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:Slider ui:field="mySlider" min="0" max="20" step="1" value="14"/&gt;\n
         </d:PrettyPre>
@@ -124,15 +109,13 @@
           // Set value\n
           mySlider.setValue(10);\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Range slider -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Range Slider"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Range Slider"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_4">
             <html:Strong text="10"/>
@@ -141,15 +124,15 @@
           </b:Column>
           <b:Column size="SM_8">
             <b:Button ui:field="rangeEnable" type="PRIMARY" text="Enable"/>
-            <b:Button ui:field="rangeDisable" type="PRIMARY" addStyleNames="{style.spacing}" text="Disable"/>
-            <b:Button ui:field="rangeIsEnabled" type="PRIMARY" addStyleNames="{style.spacing}" text="isEnabled"/>
-            <b:Button ui:field="rangeToggle" type="PRIMARY" addStyleNames="{style.spacing}" text="Toggle"/>
-            <b:Button ui:field="rangeGetValue" type="PRIMARY" addStyleNames="{style.spacing}" text="Get Value"/>
-            <b:Button ui:field="rangeSetValue" type="PRIMARY" addStyleNames="{style.spacing}" text="Set Value"/>
+            <b:Button ui:field="rangeDisable" type="PRIMARY" addStyleNames="ms-2" text="Disable"/>
+            <b:Button ui:field="rangeIsEnabled" type="PRIMARY" addStyleNames="ms-2" text="isEnabled"/>
+            <b:Button ui:field="rangeToggle" type="PRIMARY" addStyleNames="ms-2" text="Toggle"/>
+            <b:Button ui:field="rangeGetValue" type="PRIMARY" addStyleNames="ms-2" text="Get Value"/>
+            <b:Button ui:field="rangeSetValue" type="PRIMARY" addStyleNames="ms-2" text="Set Value"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:RangeSlider ui:field="myRangeSlider" min="10" max="1000" step="5" value="[250,450]"/&gt;\n
         </d:PrettyPre>
@@ -166,15 +149,13 @@
           // Set value\n
           myRangeSlider.setValue(new Range(400, 700));\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Vertical slider -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Vertical Slider"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Vertical Slider"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_4">
             <b3:Slider ui:field="verticalExample" min="0" max="10" value="5" orientation="VERTICAL"/>
@@ -183,8 +164,8 @@
             <b:Button ui:field="verticalReversed" type="PRIMARY" text="Reverse"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:Slider ui:field="myVerticalSlider" min="0" max="10" value="5" orientation="VERTICAL"/&gt;\n
         </d:PrettyPre>
@@ -192,15 +173,13 @@
           // Toggle Reversed\n
           myVerticalSlider.setReversed(!myVerticalSlider.isReversed());\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Handle -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Handle"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Handle"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6">
             <b3:Slider min="10" max="20" value="15" handle="ROUND"/>
@@ -215,40 +194,38 @@
             <b3:Slider min="10" max="20" value="15" handle="CUSTOM"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:Slider min="10" max="20" value="15" handle="ROUND"/&gt;\n &lt;b3:Slider min="10" max="20" value="15" handle="SQUARE"/&gt;\n &lt;b3:Slider min="10" max="20" value="15" handle="TRIANGLE"/&gt;\n &lt;b3:Slider min="10" max="20" value="15" handle="CUSTOM"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Formatter -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Formatter"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Formatter"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6">
             <b3:Slider ui:field="formatterExample" min="-100.0" max="100.0" value="0" step="5.0"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:Slider ui:field=“mySlider” min="-100.0" max="100.0" value="0" step="5.0"/&gt;\n
         </d:PrettyPre>
         <d:PrettyPre addStyleNames="lang-java">
           \sformatterExample.setFormatter(value -&gt; &quot;Current value: &quot; + value);
         </d:PrettyPre>
-      </b:PanelFooter>
-      <b:PanelBody>
+      </b:CardFooter>
+      <b:CardBody>
         <b:Column size="SM_6">
           <b3:RangeSlider ui:field="rangeFormatterExample" min="0" max="100" step="5" value="[20,60]"/>
         </b:Column>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:RangeSlider ui:field="myRangeSlider" min="0" max="100" step="5" value="[20,60]"/&gt;\n
         </d:PrettyPre>
@@ -263,30 +240,26 @@
           \s\sreturn null;\n
           \s});
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Precision -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Precision"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Precision"/>
+      <b:CardBody>
         <b3:Slider min="0" max="10" value="8.115" precision="2"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;!-- Slider will instantiate showing 8.12 due to specified precision--&gt;\n &lt;b3:Slider min="0" max="10" value="8.115" precision="2"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Tooltip -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Tooltip"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Tooltip"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_4">
             <b3:Slider min="0" max="10" value="10" tooltip="SHOW"/>
@@ -306,57 +279,53 @@
             <b3:Slider min="0" max="10" value="10" tooltipPosition="BOTTOM"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;!-- Tooltip: SHOW, ALWAYS, HIDE --&gt;\n &lt;b3:Slider min="0" max="10" value="10" tooltip="SHOW"/&gt;\n &lt;b3:Slider min="0" max="10" value="10" tooltip="ALWAYS"/&gt;\n &lt;b3:Slider min="0" max="10" value="10" tooltip="HIDE"/&gt;\n\n &lt;!-- Tooltip Split for Range Sliders --&gt;\n &lt;b3:RangeSlider min="0" max="100" step="5" value="[20,60]" tooltipSplit="true"/&gt;\n\n &lt;!-- Tooltip Position --&gt;\n &lt;b3:Slider min="0" max="10" value="10" tooltipPosition="BOTTOM"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Logarithmic Scale -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Logarithmic Scale"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Logarithmic Scale"/>
+      <b:CardBody>
         <b3:Slider min="1000" max="10000000" value="10" step="10" scale="LOGARITHMIC"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:Slider min="1000" max="10000000" value="10" step="10" scale="LOGARITHMIC"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
     <!-- Events -->
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Events"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Events"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6 MD_5">
             <b3:Slider ui:field="eventExample" min="0" max="100" step="10" value="10"/>
-            <b:Button ui:field="eventToggle" type="PRIMARY" addStyleNames="{style.spacing}" text="Toggle"/>
-            <b:Button ui:field="eventSetValue" type="PRIMARY" addStyleNames="{style.spacing}" text="SetValue"/>
+            <b:Button ui:field="eventToggle" type="PRIMARY" addStyleNames="ms-2" text="Toggle"/>
+            <b:Button ui:field="eventSetValue" type="PRIMARY" addStyleNames="ms-2" text="SetValue"/>
             <html:Br/>
             <html:Br/>
             <b3:RangeSlider ui:field="eventRangeExample" min="0" max="100" step="10" value="[30,70]"/>
-            <b:Button ui:field="eventRangeToggle" type="PRIMARY" addStyleNames="{style.spacing}" text="Toggle"/>
-            <b:Button ui:field="eventRangeSetValue" type="PRIMARY" addStyleNames="{style.spacing}" text="SetValue"/>
+            <b:Button ui:field="eventRangeToggle" type="PRIMARY" addStyleNames="ms-2" text="Toggle"/>
+            <b:Button ui:field="eventRangeSetValue" type="PRIMARY" addStyleNames="ms-2" text="SetValue"/>
           </b:Column>
           <b:Column addStyleNames="{style.logRow}" size="SM_6 MD_7">
             <html:Strong text="Event Log" addStyleNames="{style.logTitle}"/>
-            <b:Button pull="RIGHT" text="Clear Log" ui:field="clearLogButton"/>
+            <b:Button float="END" text="Clear Log" ui:field="clearLogButton"/>
             <html:Div addStyleNames="clearfix"/>
             <g:ScrollPanel height="300px">
               <g:FlowPanel ui:field="logRow"/>
             </g:ScrollPanel>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b3:Slider ui:field="mySlider" min="0" max="100" step="10" value="10"/&gt;\n &lt;b3:RangeSlider ui:field="myRangeSlider" min="0" max="100" step="10" value="[30,70]"/&gt;\n
         </d:PrettyPre>
@@ -386,8 +355,8 @@
           @UiHandler("myRangeSlider")\n
           void onRangeDisabled(SlideDisabledEvent event) { ... }\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

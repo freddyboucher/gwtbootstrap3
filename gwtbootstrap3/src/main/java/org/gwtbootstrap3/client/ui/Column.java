@@ -22,11 +22,11 @@ package org.gwtbootstrap3.client.ui;
 
 import com.google.gwt.dom.client.Style;
 import com.google.gwt.uibinder.client.UiConstructor;
+import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.constants.ColumnOffset;
-import org.gwtbootstrap3.client.ui.constants.ColumnPull;
-import org.gwtbootstrap3.client.ui.constants.ColumnPush;
 import org.gwtbootstrap3.client.ui.constants.ColumnSize;
+import org.gwtbootstrap3.client.ui.constants.Order;
 import org.gwtbootstrap3.client.ui.html.Div;
 
 /**
@@ -51,11 +51,11 @@ public class Column extends Div {
    * @param firstWidget  Widget to add
    * @param otherWidgets Other widgets to add
    */
-  public Column(ColumnSize size, Widget firstWidget, Widget... otherWidgets) {
+  public Column(ColumnSize size, IsWidget firstWidget, IsWidget... otherWidgets) {
     this(size);
 
     add(firstWidget);
-    for (Widget widget : otherWidgets) {
+    for (IsWidget widget : otherWidgets) {
       add(widget);
     }
   }
@@ -111,36 +111,20 @@ public class Column extends Div {
     addEnumStringValues(sizes, ColumnSize.class, false);
   }
 
-  public void setPull(ColumnPull... pulls) {
-    addEnumVarargsValues(pulls, ColumnPull.class, true);
+  public void setOrder(Order... orders) {
+    addEnumVarargsValues(orders, Order.class, true);
   }
 
-  public void setPull(String pulls) {
-    addEnumStringValues(pulls, ColumnPull.class, true);
+  public void setOrder(String order) {
+    addEnumStringValues(order, Order.class, true);
   }
 
-  public void addPull(ColumnPull... pulls) {
-    addEnumVarargsValues(pulls, ColumnPull.class, false);
+  public void addOrder(Order... orders) {
+    addEnumVarargsValues(orders, Order.class, false);
   }
 
-  public void addPull(String pulls) {
-    addEnumStringValues(pulls, ColumnPull.class, false);
-  }
-
-  public void setPush(ColumnPush... pushes) {
-    addEnumVarargsValues(pushes, ColumnPush.class, true);
-  }
-
-  public void setPush(String pushes) {
-    addEnumStringValues(pushes, ColumnPush.class, true);
-  }
-
-  public void addPush(ColumnPush... pushes) {
-    addEnumVarargsValues(pushes, ColumnPush.class, false);
-  }
-
-  public void addPush(String pushes) {
-    addEnumStringValues(pushes, ColumnPush.class, false);
+  public void addOrder(String orders) {
+    addEnumStringValues(orders, Order.class, false);
   }
 
   public void setOffset(ColumnOffset... offsets) {

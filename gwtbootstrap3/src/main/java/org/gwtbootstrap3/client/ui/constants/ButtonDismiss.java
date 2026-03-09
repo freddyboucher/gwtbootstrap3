@@ -25,6 +25,7 @@ package org.gwtbootstrap3.client.ui.constants;
  */
 public enum ButtonDismiss {
   MODAL("modal"),
+  TOAST("toast"),
   ALERT("alert");
 
   private final String dismiss;

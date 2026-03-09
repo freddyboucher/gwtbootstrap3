@@ -21,35 +21,20 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:typeahead="urn:import:org.gwtbootstrap3.extras.typeahead.client.ui"
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
-  <ui:style>
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
-    .spacing {
-      margin-left: 5px;
-    }
-  </ui:style>
-
   <html:Div>
-    <b:PageHeader text="Twitter typeahead.js"/>
+    <b:Heading size="H1" text="Twitter typeahead.js"/>
 
-    <b:BlockQuote>
+    <b:Blockquote>
       <html:Strong>Original Library Link:</html:Strong>
-      <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="https://github.com/twitter/typeahead.js">
+      <b:Anchor target="_blank" addStyleNames="ms-2" href="https://github.com/twitter/typeahead.js">
         Twitter typeahead.js
       </b:Anchor>
       <html:Br/>
       <html:Strong>Current Version Supported: 0.10.5</html:Strong>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:BlockQuote addStyleNames="{style.danger}">
-      <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
+    <b:Blockquote addStyleNames="alert alert-warning">
+      <b:Heading size="H4" text="Required for use"/>
       <html:Paragraph>
         To use Twitter typeahead.js, you must first add the extras module to your project. In Maven:
       </html:Paragraph>
@@ -75,16 +60,14 @@
       <d:PrettyPre addStyleNames="lang-xml">
         xmlns:typeahead="urn:import:org.gwtbootstrap3.extras.typeahead.client.ui"
       </d:PrettyPre>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Static"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Static"/>
+      <b:CardBody>
         <typeahead:Typeahead ui:field="staticTypeahead"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-java">
           final List&lt;Person&gt; persons = new ArrayList&lt;Person&gt;();\n
           persons.add(new Person("Bill", 50));\n
@@ -111,17 +94,15 @@
           Typeahead&lt;String&gt; typeahead = new Typeahead&lt;String&gt;(dataset);\n
           typeahead.setPlaceholder("Enter a name");\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Async"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Async"/>
+      <b:CardBody>
         <typeahead:Typeahead ui:field="asyncTypeahead"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-java">
           Typeahead&lt;Person&gt; typeahead = new Typeahead&lt;Person&gt;(new Dataset&lt;Person&gt;() {\n
           \s\s@Override\n
@@ -142,26 +123,22 @@
           });\n
           typeahead.setPlaceholder("Enter a name");\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Highlight"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Highlight"/>
+      <b:CardBody>
         <typeahead:Typeahead ui:field="highlightTypeahead"/>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Templates"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Templates"/>
+      <b:CardBody>
         <typeahead:Typeahead ui:field="templateTypeahead"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-java">
           CollectionDataset&lt;Person&gt; dataset = new CollectionDataset&lt;Person&gt;(persons);\n
           dataset.setSuggestionTemplate(new SuggestionTemplate&lt;Person&gt;() {\n
@@ -192,8 +169,8 @@
           typeahead = new Typeahead&lt;Person&gt;(dataset);\n
           typeahead.setPlaceholder("Enter a name");\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
   </html:Div>
 

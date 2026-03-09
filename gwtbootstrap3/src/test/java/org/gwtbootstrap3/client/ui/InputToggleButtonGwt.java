@@ -28,7 +28,6 @@ import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasName;
 import com.google.gwt.user.client.ui.HasValue;
 import com.google.gwt.user.client.ui.UIObject;
-import org.gwtbootstrap3.client.ui.base.HasFormValue;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 public class InputToggleButtonGwt extends BaseGwt {
@@ -45,16 +44,6 @@ public class InputToggleButtonGwt extends BaseGwt {
     button.setName(name);
     assertEquals(name, button.getName());
     assertEquals(name, input.getName());
-  }
-
-  @Override
-  public <T extends UIObject & HasFormValue> void checkFormValue(T button) {
-    final String formValue = "formValue";
-    Element label = button.getElement();
-    InputElement input = InputElement.as(label.getFirstChildElement());
-    button.setFormValue(formValue);
-    assertEquals(formValue, button.getFormValue());
-    assertEquals(formValue, input.getValue());
   }
 
   @Override

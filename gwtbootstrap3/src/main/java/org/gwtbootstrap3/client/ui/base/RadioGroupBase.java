@@ -39,7 +39,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import org.gwtbootstrap3.client.ui.Radio;
+import org.gwtbootstrap3.client.ui.RadioFormCheck;
 import org.gwtbootstrap3.client.ui.base.mixin.BlankValidatorMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.ErrorHandlerMixin;
 import org.gwtbootstrap3.client.ui.form.error.ErrorHandler;
@@ -70,7 +70,7 @@ public class RadioGroupBase<T> extends FlowPanel
   private final BlankValidatorMixin<RadioGroupBase<T>, T> validatorMixin =
       new RadioGroupBlankValidatorMixin<>(this, errorHandlerMixin.getErrorHandler());
 
-  private final Map<Radio, HandlerRegistration> valueChangedRegistrations = new HashMap<>();
+  private final Map<RadioFormCheck, HandlerRegistration> valueChangedRegistrations = new HashMap<>();
 
   /**
    * Constructor.
@@ -151,7 +151,7 @@ public class RadioGroupBase<T> extends FlowPanel
   /**
    * @return the radio children
    */
-  public Set<Radio> getRadioChildren() {
+  public Set<RadioFormCheck> getRadioChildren() {
     return getRadioChildren(this, null);
   }
 
@@ -162,19 +162,19 @@ public class RadioGroupBase<T> extends FlowPanel
    * @param c      the current children
    * @return the radio children
    */
-  protected Set<Radio> getRadioChildren(Widget widget, Set<Radio> c) {
-    Set<Radio> children = c;
+  protected Set<RadioFormCheck> getRadioChildren(Widget widget, Set<RadioFormCheck> c) {
+    Set<RadioFormCheck> children = c;
     if (children == null) {
       children = new HashSet<>();
     }
-    if (widget instanceof Radio) {
-      children.add((Radio) widget);
+    if (widget instanceof RadioFormCheck) {
+      children.add((RadioFormCheck) widget);
     } else if (widget instanceof HasOneWidget) {
       children = getRadioChildren(((HasOneWidget) widget).getWidget(), children);
     } else if (widget instanceof HasWidgets) {
       for (Widget w : (HasWidgets) widget) {
-        if (w instanceof Radio) {
-          children.add((Radio) w);
+        if (w instanceof RadioFormCheck) {
+          children.add((RadioFormCheck) w);
         } else {
           children = getRadioChildren(w, children);
         }
@@ -196,7 +196,7 @@ public class RadioGroupBase<T> extends FlowPanel
    */
   @Override
   public T getValue() {
-    for (Radio child : getRadioChildren()) {
+    for (RadioFormCheck child : getRadioChildren()) {
       if (child.getValue()) {
         try {
           return parser.parse(child.getFormValue());
@@ -298,7 +298,7 @@ public class RadioGroupBase<T> extends FlowPanel
    */
   @Override
   public void setValue(T value, boolean fireEvents) {
-    for (Radio child : getRadioChildren()) {
+    for (RadioFormCheck child : getRadioChildren()) {
       try {
         if (value != null && value.equals(parser.parse(child.getFormValue()))) {
           child.setValue(true, fireEvents);
@@ -322,7 +322,7 @@ public class RadioGroupBase<T> extends FlowPanel
    * Update the radio children names.
    */
   protected void updateChildren() {
-    for (Radio child : getRadioChildren()) {
+    for (RadioFormCheck child : getRadioChildren()) {
       HandlerRegistration reg = valueChangedRegistrations.get(child);
       if (reg == null) {
         valueChangedRegistrations.put(child, child.addValueChangeHandler(changeHandler));

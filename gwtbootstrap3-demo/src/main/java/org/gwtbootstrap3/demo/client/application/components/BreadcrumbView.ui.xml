@@ -21,28 +21,27 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="Breadcrumbs"/>
+    <b:Heading size="H1" text="Breadcrumbs"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <b:Breadcrumbs>
           <b:AnchorListItem text="One"/>
           <b:AnchorListItem text="Two"/>
-          <b:AnchorListItem text="Three"/>
+          <b:ListItem text="Three" active="true"/>
         </b:Breadcrumbs>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Breadcrumbs&gt;\n
-          \s\s&lt;b:AnchorListItem text="..."&gt;\n
-          \s\s&lt;b:AnchorListItem text="..."&gt;\n
-          \s\s&lt;b:AnchorListItem text="..."&gt;\n &lt;/b:Breadcrumbs&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Breadcrumbs>\n
+\s<b:AnchorListItem text="One"/>\n
+\s<b:AnchorListItem text="Two"/>\n
+\s<b:ListItem text="Three" active="true"/>\n
+</b:Breadcrumbs>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

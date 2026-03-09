@@ -29,13 +29,17 @@ public class GwtTestSuite extends TestCase {
 
   public static Test suite() {
     GWTTestSuite suite = new GWTTestSuite("gwtbootstrap3 suite");
-    suite.addTestSuite(CheckBoxButtonGwt.class);
+    suite.addTestSuite(FormCheckButtonGwt.class);
     suite.addTestSuite(RadioButtonGwt.class);
     suite.addTestSuite(ValidatorsGwt.class);
-    suite.addTestSuite(CheckBoxGwt.class);
+    suite.addTestSuite(CheckBoxFormCheckGwt.class);
     suite.addTestSuite(RadioGwt.class);
-    suite.addTestSuite(SimpleCheckBoxGwt.class);
+    suite.addTestSuite(SimpleFormCheckGwt.class);
     suite.addTestSuite(SimpleRadioGwt.class);
+    suite.addTestSuite(HeadingGwt.class);
+    suite.addTestSuite(AnchorGwt.class);
+    suite.addTestSuite(DateInputGwt.class);
+    suite.addTestSuite(DatetimeInputGwt.class);
     return suite;
   }
 }

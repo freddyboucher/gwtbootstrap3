@@ -11,6 +11,6 @@ public interface GwtBootstrap3ClientBundle extends ClientBundle {
   @Source("resource/js/jquery-3.7.1.min.cache.js")
   TextResource jQuery();
 
-  @Source("resource/js/bootstrap-3.4.1.min.cache.js")
+  @Source("bootstrap.bundle-5.3.8.min.cache.js")
   TextResource bootstrap();
 }

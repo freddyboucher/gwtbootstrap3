@@ -30,9 +30,9 @@ public class RadioGwt extends InputToggleButtonGwt {
   public void testCheckBoxButton0() {
     AtomicBoolean called1 = new AtomicBoolean();
     AtomicBoolean called2 = new AtomicBoolean();
-    Radio radio1 = new Radio("name", "label1");
+    RadioFormCheck radio1 = new RadioFormCheck("name", "label1");
     RootPanel.get().add(radio1);
-    Radio radio2 = new Radio("name", "label2");
+    RadioFormCheck radio2 = new RadioFormCheck("name", "label2");
     RootPanel.get().add(radio2);
     radio1.addValueChangeHandler(event -> {
       assertTrue(event.getValue());
@@ -58,9 +58,9 @@ public class RadioGwt extends InputToggleButtonGwt {
   public void testCheckBoxButton1() {
     AtomicBoolean called1 = new AtomicBoolean();
     AtomicBoolean called2 = new AtomicBoolean();
-    Radio radio1 = new Radio("name", "label1");
+    RadioFormCheck radio1 = new RadioFormCheck("name", "label1");
     RootPanel.get().add(radio1);
-    Radio radio2 = new Radio("name", "label2");
+    RadioFormCheck radio2 = new RadioFormCheck("name", "label2");
     RootPanel.get().add(radio2);
     radio1.addValueChangeHandler(event -> {
       assertTrue(event.getValue());
@@ -70,13 +70,13 @@ public class RadioGwt extends InputToggleButtonGwt {
       assertTrue(event.getValue());
       called2.set(true);
     });
-    Js.<HTMLElement>cast(radio1.getElement().getElementsByTagName("span").getItem(0)).click();
+    Js.<HTMLElement>cast(radio1.getLabelElem()).click();
     assertTrue(called1.get());
     assertTrue(radio1.getValue());
     assertFalse(called2.get());
     assertFalse(radio2.getValue());
 
-    Js.<HTMLElement>cast(radio2.getElement().getElementsByTagName("span").getItem(0)).click();
+    Js.<HTMLElement>cast(radio2.getLabelElem()).click();
     assertTrue(called1.get());
     assertFalse(radio1.getValue());
     assertTrue(called2.get());

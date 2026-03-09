@@ -21,20 +21,18 @@ package org.gwtbootstrap3.demo.client.application.extras;
  */
 
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.dom.client.Style;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.i18n.client.DateTimeFormat;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
-import com.google.gwt.user.client.ui.Composite;
-import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.gwt.user.datepicker.client.CalendarUtil;
 import java.util.Date;
 import java.util.function.Consumer;
 import org.gwtbootstrap3.client.ui.Button;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 import org.gwtbootstrap3.client.ui.html.Div;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
 import org.gwtbootstrap3.extras.datetimepicker.client.ui.DateTimePicker;
@@ -49,7 +47,7 @@ public class DateTimePickerView extends Composite {
   @UiField(provided = true)
   DateTimePicker eventDateTimePicker;
   @UiField
-  FlowPanel logRow;
+  Div log;
   @UiField
   Button endDate;
   @UiField
@@ -95,8 +93,8 @@ public class DateTimePickerView extends Composite {
 
     Consumer<String> addLog = text -> {
       Paragraph paragraph = new Paragraph(text);
-      paragraph.getElement().getStyle().setMarginBottom(0, Style.Unit.PX);
-      logRow.add(paragraph);
+      paragraph.addStyleName("mb-0");
+      log.add(paragraph);
     };
 
     eventDateTimePicker.addChangeDateHandler(
@@ -124,7 +122,7 @@ public class DateTimePickerView extends Composite {
 
   @UiHandler("clearLogButton")
   public void handleClearLog(ClickEvent event) {
-    logRow.clear();
+    log.clear();
   }
 
   @UiHandler("endDate")
@@ -143,7 +141,8 @@ public class DateTimePickerView extends Composite {
 
   @UiHandler("getValue")
   public void handleGetValue(ClickEvent event) {
-    Window.alert(methods.getValue().toString());
+    Date date = methods.getValue();
+    Window.alert(date != null ? FORMAT.format(date) : null);
   }
 
   @UiHandler("setValue")

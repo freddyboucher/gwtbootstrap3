@@ -22,8 +22,8 @@ package org.gwtbootstrap3.demo.client.application.general;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 public class SetupView extends Composite {
   private static final Binder BINDER = GWT.create(Binder.class);

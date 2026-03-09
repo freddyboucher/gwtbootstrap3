@@ -21,6 +21,9 @@ package org.gwtbootstrap3.client.ui.gwt;
  */
 
 import com.google.gwt.cell.client.Cell;
+import com.google.gwt.dom.builder.shared.ElementBuilder;
+import com.google.gwt.dom.builder.shared.HtmlBuilderFactory;
+import com.google.gwt.dom.builder.shared.HtmlButtonBuilder;
 import com.google.gwt.safehtml.shared.SafeHtml;
 import com.google.gwt.safehtml.shared.SafeHtmlBuilder;
 import com.google.gwt.text.shared.SimpleSafeHtmlRenderer;
@@ -28,17 +31,16 @@ import com.google.gwt.user.client.ui.HasEnabled;
 import org.gwtbootstrap3.client.ui.constants.ButtonSize;
 import org.gwtbootstrap3.client.ui.constants.ButtonType;
 import org.gwtbootstrap3.client.ui.constants.IconType;
+import org.gwtbootstrap3.client.ui.constants.Margin;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 public class ButtonCell extends com.google.gwt.cell.client.ButtonCell implements HasEnabled {
 
-  private IconType icon;
-
-  private ButtonType type = ButtonType.DEFAULT;
-
-  private ButtonSize size = ButtonSize.DEFAULT;
-
-  private boolean enabled = true;
+  protected IconType icon;
+  protected ButtonType type = ButtonType.SECONDARY;
+  protected ButtonSize size = ButtonSize.DEFAULT;
+  protected boolean enabled = true;
+  protected Margin iconMargin;
 
   public ButtonCell() {
     super(SimpleSafeHtmlRenderer.getInstance());
@@ -96,31 +98,38 @@ public class ButtonCell extends com.google.gwt.cell.client.ButtonCell implements
 
   @Override
   public void render(Cell.Context context, SafeHtml data, SafeHtmlBuilder sb) {
-    String cssClasses = new StringBuilder("btn") //
-                            .append(" ") //
-                            .append(type.getCssName()) //
-                            .append(" ") //
-                            .append(size.getCssName()) //
-                            .toString();
-
-    String disabled = "";
+    HtmlButtonBuilder builder = HtmlBuilderFactory.get().createPushButtonBuilder();
+    builder.className(Styles.BTN + " " + type.getCssName() + " " + size.getCssName());
     if (!enabled) {
-      disabled = " disabled=\"disabled\"";
+      builder.disabled();
     }
-
-    sb.appendHtmlConstant("<button type=\"button\" class=\"" + cssClasses + "\" tabindex=\"-1\"" + disabled + ">");
+    builder.tabIndex(-1);
     if (icon != null) {
-      String iconHtml = new StringBuilder("<i class=\"") //
-                            .append(Styles.FONT_AWESOME_BASE) //
-                            .append(" ") //
-                            .append(icon.getCssName()) //
-                            .append("\"></i> ") //
-                            .toString();
-      sb.appendHtmlConstant(iconHtml);
+      ElementBuilder i = builder.trustedStart("i");
+      i.className(Styles.BOOTSTRAP_ICON_BASE + " " + icon.getCssName() + (iconMargin != null ? " " + iconMargin.getCssName() : ""))
+          .end("i");
+      if (data != null) {
+        builder.startSpan().html(data).endSpan();
+      }
+    } else if (data != null) {
+      builder.html(data);
     }
-    if (data != null) {
-      sb.append(data);
-    }
-    sb.appendHtmlConstant("</button>");
+    sb.append(builder.asSafeHtml());
+  }
+
+  public void setIcon(IconType icon) {
+    this.icon = icon;
+  }
+
+  public void setType(ButtonType type) {
+    this.type = type;
+  }
+
+  public void setSize(ButtonSize size) {
+    this.size = size;
+  }
+
+  public void setIconMargin(Margin iconMargin) {
+    this.iconMargin = iconMargin;
   }
 }

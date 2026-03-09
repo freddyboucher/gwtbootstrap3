@@ -24,10 +24,10 @@ import com.google.gwt.core.client.GWT;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.Popover;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 /**
  * @author Joshua Godi
@@ -42,6 +42,8 @@ public class PopoverView extends Composite {
   @UiField
   Button forceHideButton;
   @UiField
+  Button forceUpdateContentButton;
+  @UiField
   Button forceUpdateTitleButton;
 
   interface Binder extends UiBinder<Widget, PopoverView> {
@@ -52,6 +54,7 @@ public class PopoverView extends Composite {
 
     forceHideButton.addClickHandler(event -> forcePopover.hide());
     forceShowButton.addClickHandler(event -> forcePopover.show());
+    forceUpdateContentButton.addClickHandler(event -> forcePopover.setContent(Document.get().createUniqueId()));
     forceUpdateTitleButton.addClickHandler(event -> forcePopover.setTitle(Document.get().createUniqueId()));
   }
 }

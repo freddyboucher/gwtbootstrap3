@@ -24,23 +24,21 @@ import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.InputElement;
 import com.google.gwt.user.client.ui.RootPanel;
-import org.gwtbootstrap3.client.ui.base.HasFormValue;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.base.HasId;
-import org.gwtbootstrap3.client.ui.base.HasPull;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
+import org.gwtbootstrap3.client.ui.base.mixin.FloatMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
+import org.gwtbootstrap3.client.ui.constants.Float;
 import org.gwtbootstrap3.client.ui.gwt.Widget;
 
 /**
  * A simple checkbox widget, with no label.
  */
-public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox
-    implements HasResponsiveness, HasId, HasPull, HasFormValue {
+public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox implements HasResponsiveness, HasId, HasFloat {
 
   /**
    * Creates a SimpleCheckBox widget that wraps an existing &lt;input
@@ -66,7 +64,7 @@ public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox
   }
 
   private final IdMixin<SimpleCheckBox> idMixin = new IdMixin<>(this);
-  private final PullMixin<SimpleCheckBox> pullMixin = new PullMixin<>(this);
+  private final FloatMixin<SimpleCheckBox> pullMixin = new FloatMixin<>(this);
   private final EnabledMixin<SimpleCheckBox> enabledMixin = new EnabledMixin<>(this);
 
   /**
@@ -133,15 +131,15 @@ public class SimpleCheckBox extends com.google.gwt.user.client.ui.SimpleCheckBox
    * {@inheritDoc}
    */
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
+  public void setFloat(Float pull) {
+    pullMixin.setFloat(pull);
   }
 
   /**
    * {@inheritDoc}
    */
   @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+  public Float getFloat() {
+    return pullMixin.getFloat();
   }
 }

@@ -20,39 +20,55 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.CONTENT;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DIVIDER;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.HIDDEN;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.ICON;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SUBTEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.TOKENS;
-
-import com.google.gwt.dom.client.Document;
-import com.google.gwt.dom.client.OptionElement;
+import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.user.client.TakesValue;
-import com.google.gwt.user.client.ui.HasEnabled;
-import com.google.gwt.user.client.ui.HasName;
-import org.gwtbootstrap3.client.ui.base.AbstractTextWidget;
-import org.gwtbootstrap3.client.ui.base.mixin.AttributeMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
-import org.gwtbootstrap3.client.ui.constants.IconType;
+import com.google.gwt.user.client.ui.Widget;
+import elemental2.core.JsMap;
+import elemental2.dom.DomGlobal;
+import elemental2.dom.HTMLOptionElement;
+import jsinterop.base.Js;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.ui.DropdownItem;
+import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.html.Span;
 
 /**
  * Select option widget.
  *
  * @author Xiaodong Sun
  */
-public class Option extends AbstractTextWidget implements HasName, TakesValue<String>, HasEnabled {
+public class Option extends DropdownItem implements TakesValue<String> {
 
-  private final AttributeMixin<Option> attrMixin = new AttributeMixin<>(this);
-  private final EnabledMixin<Option> enabledMixin = new EnabledMixin<>(this);
-
-  private static final String NAME = "name";
-  private static final String VALUE = "value";
+  public static final String __OPTION = "__option";
   private String value;
+  private boolean valueDefined;
+  protected final HTMLOptionElement optionElement;
+  protected final Span span = new Span();
+  protected JsMap<Integer, Integer> diacriticsMap;
 
   public Option() {
-    super(Document.get().createOptionElement());
+    optionElement = Js.cast(DomGlobal.document.createElement("option"));
+    Js.<JsPropertyMap>cast(optionElement).set(__OPTION, this);
+    anchor.addStyleName("text-truncate");
+    // Required for Safari see https://stackoverflow.com/questions/42764494/blur-event-relatedtarget-returns-null
+    anchor.setTabIndex(0);
+    anchor.add(span);
+    addClickHandler(event -> {
+      if (isEnabled()) {
+        SelectBase parent = findParent();
+        if (parent instanceof Select) {
+          if (!isSelected()) {
+            setSelected(true, true);
+          }
+          parent.asBootstrapDropdown().hide();
+          parent.setFocus(true);
+        } else if (parent instanceof MultipleSelect) {
+          setSelected(!isSelected(), true);
+          parent.setFocus(true);
+          parent.updateTextBoxPlaceholder();
+        }
+      }
+    });
   }
 
   public Option(String text) {
@@ -65,13 +81,21 @@ public class Option extends AbstractTextWidget implements HasName, TakesValue<St
     setValue(value);
   }
 
-  /**
-   * Returns the {@link OptionElement}.
-   *
-   * @return the {@link OptionElement}.
-   */
-  public OptionElement getSelectElement() {
-    return getElement().cast();
+  @Override
+  public void setText(String text) {
+    span.setText(text);
+    optionElement.text = text;
+  }
+
+  @Override
+  public String getText() {
+    return optionElement.text;
+  }
+
+  @Override
+  public void removeFromParent() {
+    super.removeFromParent();
+    optionElement.remove();
   }
 
   /**
@@ -80,41 +104,59 @@ public class Option extends AbstractTextWidget implements HasName, TakesValue<St
    * @return <code>true</code> if the option is selected
    */
   public boolean isSelected() {
-    return !isDivider() && getSelectElement().isSelected();
+    return optionElement.selected;
+  }
+
+  protected boolean hasDisabledOptGroupParent() {
+    Widget widget = getParent();
+    while (!(widget instanceof OptGroup && !((OptGroup) widget).isEnabled()) && widget != null && !(widget instanceof SelectBase)) {
+      widget = widget.getParent();
+    }
+    return widget instanceof OptGroup;
+  }
+
+  protected SelectBase findParent() {
+    Widget widget = getParent();
+    while (!(widget instanceof SelectBase) && widget != null) {
+      widget = widget.getParent();
+    }
+    if (widget != null) {
+      return (SelectBase) widget;
+    }
+    return null;
   }
 
   /**
    * Selects/deselects the option.
    *
    * @param selected
+   * @param fireValueChangeEvent
    */
-  public void setSelected(boolean selected) {
-    getSelectElement().setSelected(!isDivider() && selected);
-  }
+  protected void setSelected(boolean selected, boolean fireValueChangeEvent) {
+    setSelected(selected);
+    setActive(selected);
+    setCurrent(isCurrent(), false);
 
-  @Override
-  public void setName(String name) {
-    if (name != null) {
-      attrMixin.setAttribute(NAME, name);
-    } else {
-      attrMixin.removeAttribute(NAME);
+    if (fireValueChangeEvent) {
+      SelectBase parent = findParent();
+      if (parent != null) {
+        ValueChangeEvent.fire(parent, parent.getValue());
+      }
     }
   }
 
-  @Override
-  public String getName() {
-    String name = attrMixin.getAttribute(NAME);
-    return name.isEmpty() ? null : name;
+  public void setSelected(boolean selected) {
+    if (isDivider() && selected) {
+      throw new UnsupportedOperationException("Divider cannot be selected");
+    }
+    optionElement.selected = selected;
   }
 
   @Override
   public void setValue(String value) {
+    optionElement.value = value;
     this.value = value;
-    if (value != null) {
-      attrMixin.setAttribute(VALUE, value);
-    } else {
-      attrMixin.removeAttribute(VALUE);
-    }
+    valueDefined = true;
   }
 
   /**
@@ -123,40 +165,21 @@ public class Option extends AbstractTextWidget implements HasName, TakesValue<St
    */
   @Override
   public String getValue() {
-    return value != null ? value : getText();
-  }
-
-  @Override
-  public boolean isEnabled() {
-    return enabledMixin.isEnabled();
+    return valueDefined ? value : optionElement.value;
   }
 
   @Override
   public void setEnabled(boolean enabled) {
-    enabledMixin.setEnabled(enabled);
+    super.setEnabled(enabled);
+    optionElement.disabled = !enabled;
   }
 
-  /**
-   * Adds key words to improve the searchability.
-   *
-   * @param tokens
-   */
-  public void setTokens(String tokens) {
-    if (tokens != null) {
-      attrMixin.setAttribute(TOKENS, tokens);
+  public void refreshEnabled() {
+    if (hasDisabledOptGroupParent()) {
+      super.setEnabled(false);
     } else {
-      attrMixin.removeAttribute(TOKENS);
+      super.setEnabled(!optionElement.disabled);
     }
-  }
-
-  /**
-   * Returns the search key words.
-   *
-   * @return
-   */
-  public String getTokens() {
-    String tokens = attrMixin.getAttribute(TOKENS);
-    return tokens.isEmpty() ? null : tokens;
   }
 
   /**
@@ -165,11 +188,9 @@ public class Option extends AbstractTextWidget implements HasName, TakesValue<St
    * @param divider
    */
   public void setDivider(boolean divider) {
-    if (divider) {
-      attrMixin.setAttribute(DIVIDER, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(DIVIDER);
-    }
+    setStyleName(Styles.DROPDOWN_ITEM, !divider);
+    setStyleName(Styles.DROPDOWN_DIVIDER, divider);
+    setEnabled(!divider);
   }
 
   /**
@@ -178,98 +199,43 @@ public class Option extends AbstractTextWidget implements HasName, TakesValue<St
    * @return <code>true</code> if the option is a divider
    */
   public boolean isDivider() {
-    return Boolean.parseBoolean(attrMixin.getAttribute(DIVIDER));
+    return getStyleName().contains(Styles.DROPDOWN_DIVIDER);
   }
 
-  /**
-   * Set the specified sub-text to the option.
-   *
-   * @param subtext
-   */
-  public void setSubtext(String subtext) {
-    if (subtext != null) {
-      attrMixin.setAttribute(SUBTEXT, subtext);
+  protected void setCurrent(boolean current, boolean scrollIntoView) {
+    if (current) {
+      anchor.getElement().getStyle()
+          .setProperty("color", isActive() ? "var(--bs-dropdown-link-active-color)" : "var(--bs-dropdown-link-hover-color)");
+      anchor.getElement().getStyle()
+          .setProperty("backgroundColor", isActive() ? "var(--bs-link-hover-color)" : "var(--bs-dropdown-link-hover-bg)");
+      if (scrollIntoView) {
+        getElement().scrollIntoView();
+      }
     } else {
-      attrMixin.removeAttribute(SUBTEXT);
+      anchor.getElement().getStyle().setProperty("color", null);
+      anchor.getElement().getStyle().setProperty("backgroundColor", null);
     }
   }
 
-  /**
-   * Returns the sub-text of the option.
-   *
-   * @return
-   */
-  public String getSubtext() {
-    String subtext = attrMixin.getAttribute(SUBTEXT);
-    return subtext.isEmpty() ? null : subtext;
+  protected boolean isCurrent() {
+    return !anchor.getElement().getStyle().getProperty("color").isEmpty();
   }
 
-  /**
-   * Add an icon to the option.
-   *
-   * @param iconType
-   */
-  public void setIcon(IconType iconType) {
-    if (iconType != null) {
-      attrMixin.setAttribute(ICON, iconType.getCssName());
-    } else {
-      attrMixin.removeAttribute(ICON);
+  public Span getSpan() {
+    return span;
+  }
+
+  public void highlight(String text) {
+    String highlight = DiacriticUtils.highlight(getText(), text, () -> {
+      if (diacriticsMap == null) {
+        diacriticsMap = DiacriticUtils.buildCharIndexMap(getText());
+      }
+      return diacriticsMap;
+    });
+    setVisible(!highlight.equals(getText()));
+    setCurrent(false, false);
+    if (isVisible()) {
+      getSpan().setHTML(highlight);
     }
-  }
-
-  /**
-   * Returns the icon of the option; may be <code>null</code>.
-   *
-   * @return
-   */
-  public IconType getIcon() {
-    return IconType.fromStyleName(attrMixin.getAttribute(ICON));
-  }
-
-  /**
-   * Inserts custom HTML into the option.
-   *
-   * @param content
-   */
-  public void setContent(String content) {
-    if (content != null) {
-      attrMixin.setAttribute(CONTENT, content);
-    } else {
-      attrMixin.removeAttribute(CONTENT);
-    }
-  }
-
-  /**
-   * Returns the custom HTML content; may be <code>null</code>.
-   *
-   * @return the custom HTML content
-   */
-  public String getContent() {
-    String content = attrMixin.getAttribute(CONTENT);
-    return content.isEmpty() ? null : content;
-  }
-
-  /**
-   * Hides the option if set to <code>true</code>.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param hidden
-   */
-  public void setHidden(boolean hidden) {
-    if (hidden) {
-      attrMixin.setAttribute(HIDDEN, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(HIDDEN);
-    }
-  }
-
-  /**
-   * Returns <code>true</code> if the option is hidden.
-   *
-   * @return <code>true</code> if the option is hidden
-   */
-  public boolean isHidden() {
-    return Boolean.parseBoolean(attrMixin.getAttribute(HIDDEN));
   }
 }

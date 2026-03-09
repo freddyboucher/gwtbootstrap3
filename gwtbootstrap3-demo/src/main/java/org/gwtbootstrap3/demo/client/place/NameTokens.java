@@ -35,7 +35,9 @@ public class NameTokens {
   public static final String TABLES = "tables";
   public static final String FORMS = "forms";
   public static final String FORMS_WITH_VALIDATION = "formsWithValidation";
+  public static final String INPUTS = "inputs";
   public static final String BUTTONS = "buttons";
+  public static final String LINKS = "links";
   public static final String IMAGES = "images";
   public static final String RESPONSIVE_UTILITIES = "responsiveUtilities";
 
@@ -48,25 +50,19 @@ public class NameTokens {
   public static final String DROPDOWNS = "dropdowns";
   public static final String ICONS = "icons";
   public static final String INPUT_GROUPS = "inputGroups";
-  public static final String JUMBOTRON = "jumbotron";
-  public static final String LABELS = "labels";
   public static final String LIST_GROUP = "listGroup";
-  public static final String MEDIA_OBJECTS = "mediaObjects";
   public static final String NAVBAR = "navbar";
   public static final String NAVS = "navs";
-  public static final String PAGE_HEADER = "pageHeader";
   public static final String PAGINATION = "pagination";
-  public static final String PANELS = "panels";
+  public static final String CARD = "card";
   public static final String PROGRESS_BARS = "progressBars";
   public static final String SUGGEST_BOX = "suggestBox";
-  public static final String THUMBNAILS = "thumbnails";
-  public static final String WELLS = "wells";
 
   // JavaScript Pages
-  public static final String AFFIX = "affix";
   public static final String CAROUSEL = "carousel";
   public static final String COLLAPSE = "collapse";
   public static final String MODALS = "modals";
+  public static final String TOASTS = "toasts";
   public static final String POPOVER = "popover";
   public static final String TOOLTIPS = "tooltips";
   public static final String TABS = "tabs";
@@ -75,18 +71,15 @@ public class NameTokens {
   public static final String DATE_PICKER = "datePicker";
   public static final String DATETIME_PICKER = "dateTimePicker";
   public static final String BOOTBOX = "bootbox";
-  public static final String CARD = "card";
   public static final String SELECT = "select";
   public static final String SLIDER = "slider";
   public static final String SUMMERNOTE = "summernote";
   public static final String TOGGLESWITCH = "toggleswitch";
   public static final String TYPEAHEAD = "typeahead";
   public static final String OFFLINE = "offline";
-  public static final String NOTIFY = "notify";
   public static final String FULL_CALENDAR = "fullcalendar";
   public static final String ANIMATE = "animate";
   public static final String GALLERY = "gallery";
-  public static final String TAGSINPUT = "tagsInput";
 
   // Getters for UiBinders
 
@@ -122,8 +115,16 @@ public class NameTokens {
     return FORMS_WITH_VALIDATION;
   }
 
+  public static String getInputs() {
+    return INPUTS;
+  }
+
   public static String getButtons() {
     return BUTTONS;
+  }
+
+  public static String getLinks() {
+    return LINKS;
   }
 
   public static String getImages() {
@@ -162,10 +163,6 @@ public class NameTokens {
     return ICONS;
   }
 
-  public static String getNotify() {
-    return NOTIFY;
-  }
-
   public static String getFullCalendar() {
     return FULL_CALENDAR;
   }
@@ -174,20 +171,8 @@ public class NameTokens {
     return INPUT_GROUPS;
   }
 
-  public static String getJumbotron() {
-    return JUMBOTRON;
-  }
-
-  public static String getLabels() {
-    return LABELS;
-  }
-
   public static String getListGroup() {
     return LIST_GROUP;
-  }
-
-  public static String getMediaObjects() {
-    return MEDIA_OBJECTS;
   }
 
   public static String getNavbar() {
@@ -198,32 +183,16 @@ public class NameTokens {
     return NAVS;
   }
 
-  public static String getPageHeader() {
-    return PAGE_HEADER;
-  }
-
   public static String getPagination() {
     return PAGINATION;
   }
 
-  public static String getPanels() {
-    return PANELS;
+  public static String getCard() {
+    return CARD;
   }
 
   public static String getProgressBars() {
     return PROGRESS_BARS;
-  }
-
-  public static String getThumbnails() {
-    return THUMBNAILS;
-  }
-
-  public static String getWells() {
-    return WELLS;
-  }
-
-  public static String getAffix() {
-    return AFFIX;
   }
 
   public static String getCarousel() {
@@ -236,6 +205,10 @@ public class NameTokens {
 
   public static String getModals() {
     return MODALS;
+  }
+
+  public static String getToasts() {
+    return TOASTS;
   }
 
   public static String getPopover() {
@@ -290,19 +263,11 @@ public class NameTokens {
     return SELECT;
   }
 
-  public static String getCard() {
-    return CARD;
-  }
-
   public static String getAnimate() {
     return ANIMATE;
   }
 
   public static String getGallery() {
     return GALLERY;
-  }
-
-  public static String getTagsInput() {
-    return TAGSINPUT;
   }
 }

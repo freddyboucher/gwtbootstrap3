@@ -20,10 +20,14 @@ package org.gwtbootstrap3.client.ui.constants;
  * #L%
  */
 
+import com.google.gwt.dom.client.Document;
+import com.google.gwt.dom.client.Element;
+
 /**
  * @author Joshua Godi
  */
 public enum HeadingSize implements Size {
+  DIV(0),
   H1(1),
   H2(2),
   H3(3),
@@ -39,5 +43,18 @@ public enum HeadingSize implements Size {
 
   public int getHeadingSize() {
     return headingSize;
+  }
+
+  public String getTag() {
+    return name();
+  }
+
+  public Element createElement() {
+    switch (this) {
+      case DIV:
+        return Document.get().createDivElement();
+      default:
+        return Document.get().createHElement(headingSize);
+    }
   }
 }

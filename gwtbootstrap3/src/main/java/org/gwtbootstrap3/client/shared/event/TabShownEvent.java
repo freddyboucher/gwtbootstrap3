@@ -22,7 +22,7 @@ package org.gwtbootstrap3.client.shared.event;
 
 import com.google.gwt.event.shared.GwtEvent;
 import elemental2.dom.Event;
-import org.gwtbootstrap3.client.ui.TabListItem;
+import org.gwtbootstrap3.client.ui.ButtonNavItem;
 
 /**
  * @author Joshua Godi
@@ -31,21 +31,21 @@ public class TabShownEvent extends GwtEvent<TabShownHandler> implements TabEvent
 
   private static final Type<TabShownHandler> TYPE = new Type<>();
 
-  private final TabListItem tab;
+  private final ButtonNavItem buttonNavItem;
   private final Event nativeEvent;
 
   public static Type<TabShownHandler> getType() {
     return TYPE;
   }
 
-  public TabShownEvent(TabListItem tab, Event nativeEvent) {
-    this.tab = tab;
+  public TabShownEvent(ButtonNavItem buttonNavItem, Event nativeEvent) {
+    this.buttonNavItem = buttonNavItem;
     this.nativeEvent = nativeEvent;
   }
 
   @Override
-  public TabListItem getTab() {
-    return tab;
+  public ButtonNavItem getButtonNavItem() {
+    return buttonNavItem;
   }
 
   @Override

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE module SYSTEM "https://www.gwtproject.org/doctype/2.13.0/gwt-module.dtd">
 
 <module>
-  <inherits name='org.gwtbootstrap3.extras.notify.NotifyNoResources'/>
   <inherits name="org.gwtbootstrap3.extras.datepicker.DatePickerNoResources"/>
   <inherits name="org.gwtbootstrap3.extras.datetimepicker.DateTimePickerNoResources"/>
   <inherits name="org.gwtbootstrap3.extras.slider.SliderNoResources"/>

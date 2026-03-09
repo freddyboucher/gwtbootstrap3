@@ -37,9 +37,8 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  */
 public class Input extends ValueBoxBase<String> implements HasInputType {
 
-  private static final String MIN = "min";
-
-  private static final String MAX = "max";
+  protected static final String MIN = "min";
+  protected static final String MAX = "max";
 
   public Input() {
     this(PassthroughRenderer.instance(), PassthroughParser.instance());
@@ -57,11 +56,19 @@ public class Input extends ValueBoxBase<String> implements HasInputType {
   }
 
   public void setMin(String min) {
-    getElement().setAttribute(MIN, min);
+    if (min != null && !min.isEmpty()) {
+      getElement().setAttribute(MIN, min);
+    } else {
+      getElement().removeAttribute(MIN);
+    }
   }
 
   public void setMax(String max) {
-    getElement().setAttribute(MAX, max);
+    if (max != null && !max.isEmpty()) {
+      getElement().setAttribute(MAX, max);
+    } else {
+      getElement().removeAttribute(MAX);
+    }
   }
 
   @Override

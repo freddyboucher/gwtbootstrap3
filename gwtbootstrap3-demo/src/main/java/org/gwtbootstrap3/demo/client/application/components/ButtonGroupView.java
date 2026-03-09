@@ -21,12 +21,14 @@ package org.gwtbootstrap3.demo.client.application.components;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
-import org.gwtbootstrap3.client.ui.RadioButton;
+import org.gwtbootstrap3.client.ui.SimpleRadioButton;
+import org.gwtbootstrap3.client.ui.constants.Margin;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
 
 /**
@@ -39,30 +41,29 @@ public class ButtonGroupView extends Composite {
   }
 
   @UiField
-  RadioButton button1;
-
+  SimpleRadioButton radio1;
   @UiField
-  RadioButton button2;
-
+  SimpleRadioButton radio2;
   @UiField
-  RadioButton button3;
-
+  SimpleRadioButton radio3;
+  @UiField
+  SimpleRadioButton radio4;
   @UiField
   FlowPanel log;
 
   public ButtonGroupView() {
     initWidget(BINDER.createAndBindUi(this));
 
-    button1.addValueChangeHandler(event -> log("Value of button1 changed to: " + event.getValue().toString()));
-
-    button2.addValueChangeHandler(event -> log("Value of button2 changed to: " + event.getValue().toString()));
-
-    button3.addValueChangeHandler(event -> log("Value of button3 changed to: " + event.getValue().toString()));
+    radio1.addValueChangeHandler(event -> log("radio1", event));
+    radio2.addValueChangeHandler(event -> log("radio2", event));
+    radio3.addValueChangeHandler(event -> log("radio3", event));
+    radio4.addValueChangeHandler(event -> log("radio4", event));
   }
 
-  private void log(String msg) {
-    Paragraph p = new Paragraph();
-    p.setText(msg);
-    log.add(p);
+  private void log(String radio, ValueChangeEvent<Boolean> event) {
+    Paragraph paragraph = new Paragraph("Value of " + radio + " changed to: " + event.getValue());
+    paragraph.setMargin(Margin.M_0);
+    log.add(paragraph);
+    paragraph.getElement().scrollIntoView();
   }
 }

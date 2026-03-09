@@ -21,23 +21,27 @@ package org.gwtbootstrap3.client.ui.constants;
  */
 
 import com.google.gwt.dom.client.Style;
-import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
 
 /**
  * @author Joshua Godi
  */
 public enum Responsiveness implements Type, Style.HasCssName {
   DEFAULT(""),
-  VISIBLE_PRINT("visible-print"),
-  VISIBLE_XS("visible-xs"),
-  VISIBLE_SM("visible-sm"),
-  VISIBLE_MD("visible-md"),
-  VISIBLE_LG("visible-lg"),
-  HIDDEN_PRINT("hidden-print"),
-  HIDDEN_XS("hidden-xs"),
-  HIDDEN_SM("hidden-sm"),
-  HIDDEN_MD("hidden-md"),
-  HIDDEN_LG("hidden-lg");
+  VISIBLE_PRINT("d-print-block"),
+  VISIBLE_XS("d-block d-sm-none"),
+  VISIBLE_SM("d-none d-sm-block d-md-none"),
+  VISIBLE_MD("d-none d-md-block d-lg-none"),
+  VISIBLE_LG("d-none d-lg-block d-xl-none"),
+  VISIBLE_XL("d-none d-xl-block d-xxl-none"),
+  VISIBLE_XXL("d-none d-xxl-block"),
+  HIDDEN_PRINT("d-print-none"),
+  HIDDEN_ALL("d-none"),
+  HIDDEN_XS("d-none d-sm-block"),
+  HIDDEN_SM("d-sm-none d-md-block"),
+  HIDDEN_MD("d-md-none d-lg-block"),
+  HIDDEN_LG("d-lg-none d-xl-block"),
+  HIDDEN_XL("d-xl-none d-xxl-block"),
+  HIDDEN_XXL("d-xxl-none");
 
   private final String cssClass;
 
@@ -48,9 +52,5 @@ public enum Responsiveness implements Type, Style.HasCssName {
   @Override
   public String getCssName() {
     return cssClass;
-  }
-
-  public static Responsiveness fromStyleName(String styleName) {
-    return EnumHelper.fromStyleName(styleName, Responsiveness.class, DEFAULT);
   }
 }

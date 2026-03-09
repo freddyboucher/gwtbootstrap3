@@ -28,11 +28,12 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  */
 public enum IconSize implements Size, Style.HasCssName {
   NONE(""),
-  LARGE("fa-lg"),
-  TIMES2("fa-2x"),
-  TIMES3("fa-3x"),
-  TIMES4("fa-4x"),
-  TIMES5("fa-5x");
+  FS_6("fs-6"),
+  FS_5("fs-5"),
+  FS_4("fs-4"),
+  FS_3("fs-3"),
+  FS_2("fs-2"),
+  FS_1("fs-1");
 
   private final String cssClass;
 

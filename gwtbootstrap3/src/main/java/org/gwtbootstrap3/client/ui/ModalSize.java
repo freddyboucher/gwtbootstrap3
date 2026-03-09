@@ -29,7 +29,14 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
 public enum ModalSize implements Style.HasCssName {
   SMALL("modal-sm"),
   MEDIUM(""),
-  LARGE("modal-lg");
+  LARGE("modal-lg"),
+  EXTRA_LARGE("modal-xl"),
+  FULLSCREEN("modal-fullscreen"),
+  FULLSCREEN_SM_DOWN("modal-fullscreen-sm-down"),
+  FULLSCREEN_MD_DOWN("modal-fullscreen-md-down"),
+  FULLSCREEN_LG_DOWN("modal-fullscreen-lg-down"),
+  FULLSCREEN_XL_DOWN("modal-fullscreen-xl-down"),
+  FULLSCREEN_XXL_DOWN("modal-fullscreen-xxl-down");
 
   private final String cssClass;
 

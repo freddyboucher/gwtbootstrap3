@@ -21,9 +21,12 @@ package org.gwtbootstrap3.demo.client.application.components;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.event.dom.client.DomEvent;
 import com.google.gwt.uibinder.client.UiBinder;
-import com.google.gwt.user.client.ui.Composite;
+import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.user.client.ui.Widget;
+import org.gwtbootstrap3.client.ui.AnchorListItem;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 /**
  * @author Joshua Godi
@@ -34,7 +37,11 @@ public class NavbarView extends Composite {
   interface Binder extends UiBinder<Widget, NavbarView> {
   }
 
+  @UiField
+  AnchorListItem anchorListItem;
+
   public NavbarView() {
     initWidget(BINDER.createAndBindUi(this));
+    anchorListItem.addClickHandler(DomEvent::stopPropagation);
   }
 }

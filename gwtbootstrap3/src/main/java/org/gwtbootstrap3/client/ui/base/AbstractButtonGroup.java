@@ -24,10 +24,8 @@ import com.google.gwt.user.client.ui.HasName;
 import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.DataToggleMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.ButtonGroupSize;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.constants.Toggle;
 import org.gwtbootstrap3.client.ui.gwt.FlowPanel;
@@ -41,9 +39,8 @@ import org.gwtbootstrap3.client.ui.gwt.FlowPanel;
  * @see org.gwtbootstrap3.client.ui.VerticalButtonGroup
  */
 public abstract class AbstractButtonGroup extends FlowPanel
-    implements HasName, HasSize<ButtonGroupSize>, HasDataToggle, HasJustified, HasPull, HasResponsiveness {
+    implements HasName, HasSize<ButtonGroupSize>, HasDataToggle, HasFloat, HasResponsiveness {
 
-  private final PullMixin<AbstractButtonGroup> pullMixin = new PullMixin<>(this);
   private final DataToggleMixin<AbstractButtonGroup> toggleMixin = new DataToggleMixin<>(this);
   private String name;
 
@@ -97,37 +94,6 @@ public abstract class AbstractButtonGroup extends FlowPanel
     return toggleMixin.getDataToggle();
   }
 
-  /**
-   * Make a group of buttons stretch at the same size to span the entire width of its parent.
-   * <p/>
-   * <strong>Note:</strong> Justified button groups only work with {@link org.gwtbootstrap3.client.ui.AnchorButton} child elements!
-   *
-   * @param justified Stretch button group
-   */
-  @Override
-  public void setJustified(boolean justified) {
-    if (justified) {
-      addStyleName(Styles.BTN_GROUP_JUSTIFIED);
-    } else {
-      removeStyleName(Styles.BTN_GROUP_JUSTIFIED);
-    }
-  }
-
-  @Override
-  public boolean isJustified() {
-    return StyleHelper.containsStyle(getStyleName(), Styles.BTN_GROUP_JUSTIFIED);
-  }
-
-  @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
-  }
-
-  @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
-  }
-
   @Override
   public void setVisibleOn(DeviceSize deviceSize) {
     StyleHelper.setVisibleOn(this, deviceSize);
@@ -141,14 +107,10 @@ public abstract class AbstractButtonGroup extends FlowPanel
   /**
    * Makes this a "drop up" container for dropdown menus where the menu opens upwards.
    *
-   * @param dropUp display up or not
+   * @param dropup display up or not
    */
-  public void setDropUp(boolean dropUp) {
-    if (dropUp) {
-      addStyleName(Styles.DROP_UP);
-    } else {
-      removeStyleName(Styles.DROP_UP);
-    }
+  public void setDropup(boolean dropup) {
+    setStyleName(Styles.DROPUP, dropup);
   }
 
   @Override

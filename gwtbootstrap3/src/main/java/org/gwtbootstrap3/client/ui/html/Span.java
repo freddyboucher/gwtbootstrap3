@@ -1,7 +1,6 @@
 package org.gwtbootstrap3.client.ui.html;
 
 import com.google.gwt.dom.client.SpanElement;
-import org.gwtbootstrap3.client.ui.base.mixin.HTMLMixin;
 import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
 
 /*
@@ -30,30 +29,11 @@ import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
  */
 public class Span extends HTMLPanel {
 
-  private final HTMLMixin<Span> textMixin = new HTMLMixin<>(this);
-
   public Span() {
-    super(SpanElement.TAG, "");
+    this("");
   }
 
   public Span(String html) {
-    this();
-    setHTML(html);
-  }
-
-  public void setText(String text) {
-    textMixin.setText(text);
-  }
-
-  public String getText() {
-    return textMixin.getText();
-  }
-
-  public String getHTML() {
-    return textMixin.getHTML();
-  }
-
-  public void setHTML(String html) {
-    textMixin.setHTML(html);
+    super(SpanElement.TAG, html);
   }
 }

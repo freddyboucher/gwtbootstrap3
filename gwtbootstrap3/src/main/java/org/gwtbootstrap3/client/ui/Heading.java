@@ -20,24 +20,22 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.dom.client.Document;
 import com.google.gwt.uibinder.client.UiConstructor;
 import com.google.gwt.user.client.ui.HasText;
 import com.google.gwt.user.client.ui.HasWidgets;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
 import org.gwtbootstrap3.client.ui.base.HasAlignment;
-import org.gwtbootstrap3.client.ui.base.HasEmphasis;
-import org.gwtbootstrap3.client.ui.base.HasSubText;
+import org.gwtbootstrap3.client.ui.base.HasTextColor;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.Alignment;
-import org.gwtbootstrap3.client.ui.constants.Emphasis;
 import org.gwtbootstrap3.client.ui.constants.HeadingSize;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.TextColor;
 import org.gwtbootstrap3.client.ui.html.Small;
 import org.gwtbootstrap3.client.ui.html.Text;
 
 /**
- * Represents a Heading tag, has an optional subtext.
+ * Represents a Heading size, has an optional subtext.
  * <p/>
  * <h3>Bootstrap's Documentation</h3>
  * <a href="http://getbootstrap.com/css/#type">Typography</a>
@@ -77,10 +75,10 @@ import org.gwtbootstrap3.client.ui.html.Text;
  * @author Sven Jacobs
  * @author Joshua Godi
  */
-public class Heading extends ComplexWidget implements HasWidgets, HasText, HasEmphasis, HasAlignment, HasSubText {
+public class Heading extends ComplexWidget implements HasWidgets, HasText, HasTextColor, HasAlignment {
 
-  private final Small subText = new Small();
-  private final Text text = new Text();
+  protected final Small small = new Small();
+  protected final Text text = new Text();
 
   /**
    * Creates a Heading with the passed in size.
@@ -89,7 +87,8 @@ public class Heading extends ComplexWidget implements HasWidgets, HasText, HasEm
    */
   @UiConstructor
   public Heading(HeadingSize size) {
-    setElement(Document.get().createHElement(size.getHeadingSize()));
+    setElement(size.createElement());
+    small.addStyleName("text-body-secondary");
   }
 
   /**
@@ -116,17 +115,20 @@ public class Heading extends ComplexWidget implements HasWidgets, HasText, HasEm
   }
 
   /**
-   * Sets the subtext for the heading (wrapped in a Small tag).
+   * Sets the subtext for the heading (wrapped in a Small size).
    * <p/>
    * When using the setter for this, the subtext will be added after the text
    *
    * @param subText the subtext of the heading
    */
-  @Override
   public void setSubText(String subText) {
     // Force a space between the heading and the subText
-    this.subText.setText(" " + subText);
-    add(this.subText);
+    small.setText(" " + subText);
+    add(small);
+  }
+
+  public String getSubText() {
+    return small.getText();
   }
 
   /**
@@ -134,9 +136,8 @@ public class Heading extends ComplexWidget implements HasWidgets, HasText, HasEm
    *
    * @return subtext of the heading
    */
-  @Override
-  public String getSubText() {
-    return subText.getText();
+  public Small getSmall() {
+    return small;
   }
 
   /**
@@ -156,20 +157,14 @@ public class Heading extends ComplexWidget implements HasWidgets, HasText, HasEm
     insert(this.text, 0);
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  public void setEmphasis(Emphasis emphasis) {
-    StyleHelper.addUniqueEnumStyleName(this, Emphasis.class, emphasis);
+  public void setTextColor(TextColor textColor) {
+    StyleHelper.addUniqueEnumStyleName(this, TextColor.class, textColor);
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  public Emphasis getEmphasis() {
-    return Emphasis.fromStyleName(getStyleName());
+  public TextColor getTextColor() {
+    return TextColor.fromStyleName(getStyleName());
   }
 
   /**
@@ -196,14 +191,8 @@ public class Heading extends ComplexWidget implements HasWidgets, HasText, HasEm
     super.onAttach();
 
     // Adding styles to the heading depending on the parent
-    if (getParent() != null) {
-      if (getParent() instanceof LinkedGroupItem) {
-        addStyleName(Styles.LIST_GROUP_ITEM_HEADING);
-      } else if (getParent() instanceof PanelHeader) {
-        addStyleName(Styles.PANEL_TITLE);
-      } else if (getParent() instanceof MediaBody) {
-        addStyleName(Styles.MEDIA_HEADING);
-      }
+    if (getParent() instanceof Card) {
+      addStyleName(Styles.CARD_HEADER);
     }
   }
 }

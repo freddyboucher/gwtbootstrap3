@@ -22,7 +22,6 @@ package org.gwtbootstrap3.client.ui;
 
 import com.google.gwt.dom.client.Document;
 import org.gwtbootstrap3.client.ui.base.AbstractDropDown;
-import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
  * Dropdown parent container.
@@ -45,6 +44,5 @@ public class DropDown extends AbstractDropDown {
 
   public DropDown() {
     super(Document.get().createDivElement());
-    setStyleName(Styles.DROPDOWN);
   }
 }

@@ -25,6 +25,7 @@ package org.gwtbootstrap3.client.ui.base;
  */
 
 import org.gwtbootstrap3.client.ui.constants.BadgePosition;
+import org.gwtbootstrap3.client.ui.constants.TextBgColor;
 
 public interface HasBadge {
 
@@ -35,4 +36,8 @@ public interface HasBadge {
   void setBadgePosition(BadgePosition badgePosition);
 
   BadgePosition getBadgePosition();
+
+  void setBadgeTextBgColor(TextBgColor textBgColor);
+
+  TextBgColor getBadgeTextBgColor();
 }

@@ -27,11 +27,14 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  * @author Joshua Godi
  */
 public enum ListGroupItemType implements Type, Style.HasCssName {
-  DEFAULT(""),
+  PRIMARY("list-group-item-primary"),
+  SECONDARY("list-group-item-secondary"),
   SUCCESS("list-group-item-success"),
-  INFO("list-group-item-info"),
+  DANGER("list-group-item-danger"),
   WARNING("list-group-item-warning"),
-  DANGER("list-group-item-danger");
+  INFO("list-group-item-info"),
+  LIGHT("list-group-item-light"),
+  DARK("list-group-item-dark");
 
   private final String cssClass;
 
@@ -45,6 +48,6 @@ public enum ListGroupItemType implements Type, Style.HasCssName {
   }
 
   public static ListGroupItemType fromStyleName(String styleName) {
-    return EnumHelper.fromStyleName(styleName, ListGroupItemType.class, DEFAULT);
+    return EnumHelper.fromStyleName(styleName, ListGroupItemType.class, null);
   }
 }

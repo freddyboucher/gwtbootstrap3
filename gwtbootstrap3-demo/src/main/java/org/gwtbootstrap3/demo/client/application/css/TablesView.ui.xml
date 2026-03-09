@@ -22,81 +22,73 @@
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="Tables"/>
+    <b:Heading size="H1" text="Tables"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Cell Table"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b.gwt:CellTable bordered="true" condensed="true" striped="true" hover="true" height="300px" width="100%" ui:field="cellTable"/>
+    <b:Card>
+      <b:CardHeader size="H3" text="Cell Table"/>
+      <b:CardBody>
+        <b.gwt:CellTable bordered="true" small="true" striped="true" hover="true" ui:field="cellTable"/>
         <b:Pagination ui:field="cellTablePagination"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
-
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:CellTable bordered="true" condensed="true" striped="true" hover="true" height="..."
-          width="..."/&gt;\n
-        </d:PrettyPre>
-
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b.gwt:CellTable bordered="true" small="true" striped="true" hover="true" ui:field="cellTable"/>\n
+<b:Pagination ui:field="cellTablePagination"/>
+        ]]></d:PrettyPre>
         <b:Heading size="H4" text="Java code"/>
-
         <html:Paragraph>
           <strong>NOTE: The pagination.rebuild() after adding/removing data from the grid.</strong>
         </html:Paragraph>
+        <d:PrettyPre addStyleNames="lang-java"><![CDATA[
+// Adding / Removing data\n
+pagination.rebuild(simplePager);\n
+\n
+// Setting the RangeChangeHandler\n
+cellTable.addRangeChangeHandler(event -> pagination.rebuild(pager));
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-        <d:PrettyPre addStyleNames="lang-java">
-          // Adding / Removing data\n
-          pagination.rebuild(simplePager);\n\n
-
-          // Setting the RangeChangeHandler\n
-          cellTable.addRangeChangeHandler(new RangeChangeEvent.Handler() {\n
-          \s\s@Override\n
-          \s\spublic void onRangeChange(RangeChangeEvent event) {\n
-          \s\s\s\spagination.rebuild(simplePager);\n
-          \s\s}\n
-          });
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
-
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Data Grid"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b.gwt:DataGrid bordered="true" condensed="true" striped="true" hover="true" height="300px" width="100%" ui:field="dataGrid"/>
+    <b:Card>
+      <b:CardHeader size="H3" text="Data Grid"/>
+      <b:CardBody>
+        <b.gwt:DataGrid bordered="true" small="true" striped="true" hover="true" height="300px" ui:field="dataGrid"/>
         <b:Pagination ui:field="dataGridPagination"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
-
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:DataGrid bordered="true" condensed="true" striped="true" hover="true" height="..."
-          width="..."/&gt;\n
-        </d:PrettyPre>
-
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b.gwt:DataGrid bordered="true" small="true" striped="true" hover="true" height="300px" ui:field="dataGrid"/>\n
+<b:Pagination ui:field="dataGridPagination"/>
+        ]]></d:PrettyPre>
         <b:Heading size="H4" text="Java code"/>
-
         <html:Paragraph>
           <strong>NOTE: The pagination.rebuild() after adding/removing data from the grid.</strong>
         </html:Paragraph>
+        <d:PrettyPre addStyleNames="lang-java"><![CDATA[
+// Adding / Removing data\n
+pagination.rebuild(simplePager);\n
+\n
+// Setting the RangeChangeHandler\n
+dataGrid.addRangeChangeHandler(event -> pagination.rebuild(pager));
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-        <d:PrettyPre addStyleNames="lang-java">
-          // Adding / Removing data\n
-          pagination.rebuild(simplePager);\n\n
-
-          // Setting the RangeChangeHandler\n
-          dataGrid.addRangeChangeHandler(new RangeChangeEvent.Handler() {\n
-          \s\s@Override\n
-          \s\spublic void onRangeChange(RangeChangeEvent event) {\n
-          \s\s\s\spagination.rebuild(simplePager);\n
-          \s\s}\n
-          });
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Loading indicator"/>
+      <b:CardBody>
+        <b.gwt:CellTable bordered="true" small="true" striped="true" hover="true" ui:field="loadingCellTable"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <b:Heading size="H4" text="UiBinder"/>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b.gwt:CellTable bordered="true" small="true" striped="true" hover="true" ui:field="cellTable"/>\n
+<b:Pagination ui:field="cellTablePagination"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

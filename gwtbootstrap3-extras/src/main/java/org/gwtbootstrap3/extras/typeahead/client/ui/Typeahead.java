@@ -10,7 +10,6 @@ import elemental2.dom.Event;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 import jsinterop.annotations.JsFunction;
 import jsinterop.annotations.JsMethod;
 import jsinterop.annotations.JsOverlay;
@@ -48,8 +47,7 @@ public class Typeahead<T> extends TextBox {
   private int minLength = 1;
 
   public Typeahead() {
-    List<T> empty = Collections.emptyList();
-    setDatasets(new CollectionDataset<>(empty));
+    setDatasets(new CollectionDataset<>(Collections.emptyList()));
   }
 
   /**

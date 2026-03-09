@@ -23,10 +23,13 @@ package org.gwtbootstrap3.demo.client.application;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.SimplePanel;
 import com.google.gwt.user.client.ui.Widget;
+import elemental2.dom.DomGlobal;
+import elemental2.dom.HTMLStyleElement;
+import org.gwtbootstrap3.client.ui.DropdownItem;
 import org.gwtbootstrap3.client.ui.NavbarCollapse;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 /**
  * @author Joshua Godi
@@ -38,6 +41,10 @@ public class ApplicationView extends Composite {
   SimplePanel contentContainer;
   @UiField
   NavbarCollapse navbarCollapse;
+  @UiField
+  DropdownItem lightItem;
+  @UiField
+  DropdownItem darkItem;
 
   public NavbarCollapse getNavbarCollapse() {
     return navbarCollapse;
@@ -48,6 +55,18 @@ public class ApplicationView extends Composite {
 
   public ApplicationView() {
     initWidget(BINDER.createAndBindUi(this));
+    HTMLStyleElement style = (HTMLStyleElement) DomGlobal.document.createElement("style");
+    style.type = "text/css";
+    style.innerHTML = ".prettyprint{background-color:white;}";
+
+    lightItem.addClickHandler(event -> {
+      DomGlobal.document.body.setAttribute("data-bs-theme", "light");
+      style.remove();
+    });
+    darkItem.addClickHandler(event -> {
+      DomGlobal.document.body.setAttribute("data-bs-theme", "dark");
+      DomGlobal.document.head.appendChild(style);
+    });
   }
 
   public void setView(Widget slot) {

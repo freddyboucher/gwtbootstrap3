@@ -20,9 +20,6 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.user.client.ui.HasText;
 import com.google.gwt.user.client.ui.HasWidgets;
 import com.google.web.bindery.event.shared.HandlerRegistration;
@@ -31,7 +28,7 @@ import org.gwtbootstrap3.client.shared.event.AlertCloseEvent;
 import org.gwtbootstrap3.client.shared.event.AlertCloseHandler;
 import org.gwtbootstrap3.client.shared.event.AlertClosedEvent;
 import org.gwtbootstrap3.client.shared.event.AlertClosedHandler;
-import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.button.CloseButton;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
@@ -44,27 +41,28 @@ import org.gwtbootstrap3.client.ui.html.Text;
 /**
  * Alert block.
  * <p/>
- * Use {@link #setDismissable(boolean)} to add a close ("x") button.
+ * Use {@link #setDismissible(boolean)} to add a close ("x") button.
  *
  * @author Sven Jacobs
  * @author Joshua Godi
  * @see AlertCloseEvent
  * @see AlertClosedEvent
  */
-public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType>, HasResponsiveness {
-  private static final String CLOSE = "close";
-
+public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType> {
   private final Text text = new Text();
   private final CloseButton closeButton = new CloseButton();
-
   private final HandlerRegistration closedHandlerReg;
 
   /**
    * Builds a default alert
    */
   public Alert() {
+    this(AlertType.DEFAULT);
+  }
+
+  public Alert(AlertType alertType) {
     setStyleName(Styles.ALERT);
-    setType(AlertType.WARNING);
+    setType(alertType);
     closeButton.setDataDismiss(ButtonDismiss.ALERT);
     closedHandlerReg = addCloseHandler(new AlertCloseHandler() {
       @Override
@@ -86,15 +84,9 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     setText(text);
   }
 
-  /**
-   * Builds an alert with the desired text and type
-   *
-   * @param text text for the alert
-   * @param type type for the alert
-   */
-  public Alert(String text, AlertType type) {
-    this(text);
-    setType(type);
+  public Alert(String text, AlertType alertType) {
+    this(alertType);
+    setText(text);
   }
 
   @Override
@@ -102,7 +94,8 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     super.onLoad();
 
     // Bind the events
-    bindJavaScriptEvents();
+    asHTMLElement().addEventListener("close.bs.alert", this::onClose);
+    asHTMLElement().addEventListener("closed.bs.alert", this::onClosed);
   }
 
   @Override
@@ -110,7 +103,8 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     super.onUnload();
 
     // Unbind the events
-    unbindJavaScriptEvents();
+    asHTMLElement().removeEventListener("close.bs.alert", this::onClose);
+    asHTMLElement().removeEventListener("closed.bs.alert", this::onClosed);
   }
 
   /**
@@ -149,15 +143,15 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
   /**
    * Adds a close button to the alert
    *
-   * @param dismissable Adds close button when {@code true}
+   * @param dismissible Adds close button when {@code true}
    */
-  public void setDismissable(boolean dismissable) {
-    if (dismissable) {
-      insert(closeButton, (Element) getElement(), 0, true);
-      addStyleName(Styles.ALERT_DISMISSABLE);
+  public void setDismissible(boolean dismissible) {
+    if (dismissible) {
+      add(closeButton);
+      addStyleName(Styles.ALERT_DISMISSIBLE);
     } else {
       closeButton.removeFromParent();
-      removeStyleName(Styles.ALERT_DISMISSABLE);
+      removeStyleName(Styles.ALERT_DISMISSIBLE);
     }
   }
 
@@ -166,7 +160,7 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
    *
    * @return true = alert can be closed, false = alert cannot be closed
    */
-  public boolean isDismissable() {
+  public boolean isDismissible() {
     return closeButton.getParent() != null;
   }
 
@@ -176,13 +170,8 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
    * @param fade The alert will fade on close before it is removed when {@code true}
    */
   public void setFade(boolean fade) {
-    if (fade) {
-      addStyleName(Styles.FADE);
-      addStyleName(Styles.IN);
-    } else {
-      removeStyleName(Styles.FADE);
-      removeStyleName(Styles.IN);
-    }
+    setStyleName(Styles.FADE, fade);
+    setStyleName(Styles.SHOW, fade);
   }
 
   /**
@@ -198,7 +187,7 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
    * Closes alert.
    */
   public void close() {
-    alert(CLOSE);
+    asBootstrapAlert().close();
   }
 
   /**
@@ -239,17 +228,7 @@ public class Alert extends Div implements HasWidgets, HasText, HasType<AlertType
     return addHandler(handler, AlertClosedEvent.getType());
   }
 
-  private void alert(String arg) {
-    $(this).alert(arg);
-  }
-
-  private void bindJavaScriptEvents() {
-    $(this).on("close.bs.alert", (evt, param1) -> onClose(evt));
-    $(this).on("closed.bs.alert", (evt, param1) -> onClosed(evt));
-  }
-
-  private void unbindJavaScriptEvents() {
-    $(this).off("close.bs.alert");
-    $(this).off("closed.bs.alert");
+  public bootstrap.Alert asBootstrapAlert() {
+    return bootstrap.Alert.getOrCreateInstance(this);
   }
 }

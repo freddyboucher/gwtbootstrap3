@@ -21,53 +21,25 @@ package org.gwtbootstrap3.client.ui;
  */
 
 import com.google.gwt.dom.client.Document;
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.InputElement;
 import com.google.gwt.uibinder.client.UiConstructor;
-import com.google.gwt.user.client.ui.RootPanel;
-import org.gwtbootstrap3.client.ui.base.HasFormValue;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.base.HasId;
-import org.gwtbootstrap3.client.ui.base.HasPull;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
+import org.gwtbootstrap3.client.ui.base.mixin.FloatMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
-import org.gwtbootstrap3.client.ui.gwt.Widget;
+import org.gwtbootstrap3.client.ui.constants.Float;
 
 /**
  * A simple radio button widget, with no label.
  */
-public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadioButton
-    implements HasResponsiveness, HasId, HasPull, HasFormValue {
-
-  /**
-   * Creates a SimpleRadioButton widget that wraps an existing &lt;input
-   * type='radio'&gt; element.
-   * <p>
-   * This element must already be attached to the document. If the element is
-   * removed from the document, you must call
-   * {@link RootPanel#detachNow(Widget)}.
-   *
-   * @param element the element to be wrapped
-   */
-  public static SimpleRadioButton wrap(Element element) {
-    // Assert that the element is attached.
-    assert Document.get().getBody().isOrHasChild(element);
-
-    SimpleRadioButton radioButton = new SimpleRadioButton(InputElement.as(element));
-
-    // Mark it attached and remember it for cleanup.
-    radioButton.onAttach();
-    RootPanel.detachOnWindowClose(radioButton);
-
-    return radioButton;
-  }
+public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadioButton implements HasResponsiveness, HasId, HasFloat {
 
   private final IdMixin<SimpleRadioButton> idMixin = new IdMixin<>(this);
-  private final PullMixin<SimpleRadioButton> pullMixin = new PullMixin<>(this);
+  private final FloatMixin<SimpleRadioButton> pullMixin = new FloatMixin<>(this);
   private final EnabledMixin<SimpleRadioButton> enabledMixin = new EnabledMixin<>(this);
 
   /**
@@ -75,7 +47,7 @@ public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadio
    * buttons associated with the same group name belong to a
    * mutually-exclusive set.
    * <p>
-   * Radio buttons are grouped by their name attribute, so changing their name
+   * RadioFormCheck buttons are grouped by their name attribute, so changing their name
    * using the setName() method will also change their associated group.
    *
    * @param name the group name with which to associate the radio button
@@ -142,15 +114,15 @@ public class SimpleRadioButton extends com.google.gwt.user.client.ui.SimpleRadio
    * {@inheritDoc}
    */
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
+  public void setFloat(Float pull) {
+    pullMixin.setFloat(pull);
   }
 
   /**
    * {@inheritDoc}
    */
   @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+  public Float getFloat() {
+    return pullMixin.getFloat();
   }
 }

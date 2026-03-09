@@ -20,10 +20,9 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.user.client.ui.Widget;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.base.AbstractTooltip;
 
 /**
@@ -48,18 +47,11 @@ import org.gwtbootstrap3.client.ui.base.AbstractTooltip;
  */
 public class Popover extends AbstractTooltip {
 
-  private static final String TEMPLATE =
-      "<div class=\"popover\" role=\"tooltip\"><div class=\"arrow\"></div><h3 class=\"popover-title\"></h3><div " +
-          "class=\"popover-content\"></div></div>";
-
-  private String content;
-
   /**
    * Creates the empty Popover
    */
   public Popover() {
     super("bs.popover");
-    setAlternateTemplate(TEMPLATE);
   }
 
   /**
@@ -107,29 +99,26 @@ public class Popover extends AbstractTooltip {
     setContent(content);
   }
 
-  /**
-   * Call the native popover method with the given argument.
-   *
-   * @param e   the {@link Element}.
-   * @param arg the arg
-   */
-  private void call(Element e, String arg) {
-    $(e).popover(arg);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  protected void call(String arg) {
-    call(getWidget().getElement(), arg);
+  public void destroy() {
+    if (isInitialized()) {
+      asBootstrapPopover().dispose();
+    }
   }
 
-  /**
-   * @return the content of the popover.
-   */
-  public String getContent() {
-    return content == null ? "" : content;
+  @Override
+  public void hide() {
+    asBootstrapPopover().hide();
+  }
+
+  @Override
+  public void show() {
+    asBootstrapPopover().show();
+  }
+
+  @Override
+  public void toggle() {
+    asBootstrapPopover().toggle();
   }
 
   /**
@@ -137,37 +126,43 @@ public class Popover extends AbstractTooltip {
    */
   @Override
   public void init() {
-    Element element = getWidget().getElement();
-    createOptions(element, isAnimated(), isHtml(), getSelector(), getTrigger().getCssName(), getShowDelayMs(), getHideDelayMs(),
-        getContainer(), prepareTemplate(), getViewportSelector(), getViewportPadding());
-    popover(element, getContent());
-    bindJavaScriptEvents(element);
-    setInitialized(true);
-  }
-
-  /**
-   * Create the popover.
-   */
-  private void popover(Element e, String content) {
-    e.setAttribute("data-content", content);
-    $(e).popover();
+    getWidget().getElement().setAttribute("data-bs-toggle", "popover");
+    populateDataBsConfig();
+    new bootstrap.Popover(asWidget().getElement(), options);
+    bindJavaScriptEvents();
   }
 
   /**
    * @param content the content of the popover to set
    */
   public void setContent(String content) {
-    this.content = content;
-    if (initialized) {
-      updateString(widget.getElement(), "content", content);
+    options.set("content", content);
+    if (isInitialized()) {
+      populateDataBsConfig();
+      if (showing) {
+        updateWhenShowing();
+      }
     }
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  protected void updateTitleWhenShowing() {
-    $(getWidget().getElement()).popover("fixTitle").popover("show");
+  public boolean isInitialized() {
+    return bootstrap.Popover.getInstance(this).isPresent();
+  }
+
+  @Override
+  protected void updateWhenShowing() {
+    JsPropertyMap<String> map = JsPropertyMap.of();
+    if (options.has("title")) {
+      map.set(".popover-header", options.getAsAny("title").asString());
+    }
+    if (options.has("content")) {
+      map.set(".popover-body", options.getAsAny("content").asString());
+    }
+    asBootstrapPopover().setContent(map);
+  }
+
+  public bootstrap.Popover asBootstrapPopover() {
+    return bootstrap.Popover.getOrCreateInstance(this);
   }
 }

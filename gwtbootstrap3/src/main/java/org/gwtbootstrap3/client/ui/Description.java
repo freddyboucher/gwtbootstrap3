@@ -35,8 +35,8 @@ public class Description extends ComplexWidget {
     setElement(Document.get().createDLElement());
   }
 
-  public void setHorizontal(boolean horizontal) {
-    setStyleName(Styles.DL_HORIZONTAL, horizontal);
+  public void setRow(boolean row) {
+    setStyleName(Styles.ROW, row);
   }
 
   @Override

@@ -29,9 +29,9 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  */
 public enum NavbarPosition implements Type, Style.HasCssName {
   DEFAULT(""),
-  FIXED_TOP("navbar-fixed-top"),
-  FIXED_BOTTOM("navbar-fixed-bottom"),
-  STATIC_TOP("navbar-static-top");
+  FIXED_TOP("fixed-top"),
+  FIXED_BOTTOM("fixed-bottom"),
+  STICKY_TOP("sticky-top");
 
   private final String cssClass;
 

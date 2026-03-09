@@ -28,9 +28,9 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  */
 public enum Alignment implements Style.HasCssName {
   DEFAULT(""),
-  LEFT("text-left"),
+  START("text-start"),
   CENTER("text-center"),
-  RIGHT("text-right");
+  END("text-end");
 
   private final String cssClass;
 

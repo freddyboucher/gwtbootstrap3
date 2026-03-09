@@ -20,41 +20,28 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.dom.client.Document;
-import org.gwtbootstrap3.client.ui.base.ComplexWidget;
+import org.gwtbootstrap3.client.ui.base.HasActive;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
+import org.gwtbootstrap3.client.ui.base.mixin.ActiveMixin;
 import org.gwtbootstrap3.client.ui.constants.ListGroupItemType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
-import org.gwtbootstrap3.client.ui.html.Span;
+import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
 
 /**
  * @author Joshua Godi
  */
-public class ListGroupItem extends ComplexWidget implements HasType<ListGroupItemType> {
-  private final Span span = new Span();
+public class ListGroupItem extends HTMLPanel implements HasType<ListGroupItemType>, HasActive {
+
+  private final ActiveMixin<ListGroupItem> activeMixin = new ActiveMixin<>(this);
 
   public ListGroupItem() {
-    setElement(Document.get().createLIElement());
+    this("");
+  }
+
+  public ListGroupItem(String html) {
+    super("LI", html);
     setStyleName(Styles.LIST_GROUP_ITEM);
-
-    add(span);
-  }
-
-  public String getText() {
-    return span.getText();
-  }
-
-  public void setText(String text) {
-    span.setText(text);
-  }
-
-  public String getHTML() {
-    return span.getHTML();
-  }
-
-  public void setHTML(String html) {
-    span.setHTML(html);
   }
 
   @Override
@@ -65,5 +52,15 @@ public class ListGroupItem extends ComplexWidget implements HasType<ListGroupIte
   @Override
   public ListGroupItemType getType() {
     return ListGroupItemType.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public void setActive(boolean active) {
+    activeMixin.setActive(active);
+  }
+
+  @Override
+  public boolean isActive() {
+    return activeMixin.isActive();
   }
 }

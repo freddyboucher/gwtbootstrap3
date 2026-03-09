@@ -36,7 +36,7 @@ public class ListGroup extends UnorderedList {
 
   @Override
   public void add(Widget child) {
-    if (!(child instanceof ListGroupItem)) {
+    if (!child.getStyleName().contains(Styles.LIST_GROUP_ITEM)) {
       throw new IllegalArgumentException("Only ListGroupItems can be inside a ListGroup.");
     }
 

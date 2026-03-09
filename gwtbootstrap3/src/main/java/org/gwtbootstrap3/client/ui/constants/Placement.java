@@ -27,7 +27,6 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  * @author Joshua Godi
  */
 public enum Placement implements Type, Style.HasCssName {
-  DEFAULT(""),
   TOP("top"),
   BOTTOM("bottom"),
   LEFT("left"),
@@ -46,6 +45,6 @@ public enum Placement implements Type, Style.HasCssName {
   }
 
   public static Placement fromStyleName(String styleName) {
-    return EnumHelper.fromStyleName(styleName, Placement.class, DEFAULT);
+    return EnumHelper.fromStyleName(styleName, Placement.class, null);
   }
 }

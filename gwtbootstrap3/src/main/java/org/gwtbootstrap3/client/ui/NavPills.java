@@ -20,7 +20,7 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import org.gwtbootstrap3.client.ui.base.HasStacked;
+import org.gwtbootstrap3.client.ui.base.HasVertical;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
@@ -28,23 +28,19 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @author Sven Jacobs
  * @see AnchorListItem
  */
-public class NavPills extends Nav implements HasStacked {
+public class NavPills extends Nav implements HasVertical {
 
   public NavPills() {
     addStyleName(Styles.NAV_PILLS);
   }
 
   @Override
-  public void setStacked(boolean stacked) {
-    if (stacked) {
-      addStyleName(Styles.NAV_STACKED);
-    } else {
-      removeStyleName(Styles.NAV_STACKED);
-    }
+  public void setVertical(boolean vertical) {
+    setStyleName(Styles.FLEX_COLUMN, vertical);
   }
 
   @Override
-  public boolean isStacked() {
-    return StyleHelper.containsStyle(getStyleName(), Styles.NAV_STACKED);
+  public boolean isVertical() {
+    return StyleHelper.containsStyle(getStyleName(), Styles.FLEX_COLUMN);
   }
 }

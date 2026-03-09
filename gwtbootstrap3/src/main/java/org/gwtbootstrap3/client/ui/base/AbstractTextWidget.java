@@ -27,11 +27,6 @@ import com.google.gwt.editor.client.LeafValueEditor;
 import com.google.gwt.editor.ui.client.adapters.HasTextEditor;
 import com.google.gwt.user.client.ui.HasHTML;
 import com.google.gwt.user.client.ui.Widget;
-import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
-import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
-import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
 
 /**
  * Base class for {@link Widget} that just contains text.
@@ -39,24 +34,12 @@ import org.gwtbootstrap3.client.ui.constants.Pull;
  * @author Sven Jacobs
  * @author Joshua Godi
  */
-public abstract class AbstractTextWidget extends Widget
-    implements HasId, HasHTML, HasResponsiveness, HasInlineStyle, IsEditor<LeafValueEditor<String>>, HasPull {
-  private final PullMixin<AbstractTextWidget> pullMixin = new PullMixin<>(this);
-  private final IdMixin<AbstractTextWidget> idMixin = new IdMixin<>(this);
+public abstract class AbstractTextWidget extends org.gwtbootstrap3.client.ui.gwt.Widget
+    implements HasHTML, HasInlineStyle, IsEditor<LeafValueEditor<String>> {
   private LeafValueEditor<String> editor;
 
   protected AbstractTextWidget(Element element) {
     setElement(element);
-  }
-
-  @Override
-  public void setId(String id) {
-    idMixin.setId(id);
-  }
-
-  @Override
-  public String getId() {
-    return idMixin.getId();
   }
 
   @Override
@@ -77,16 +60,6 @@ public abstract class AbstractTextWidget extends Widget
   @Override
   public void setHTML(String html) {
     getElement().setInnerHTML(html);
-  }
-
-  @Override
-  public void setVisibleOn(DeviceSize deviceSize) {
-    StyleHelper.setVisibleOn(this, deviceSize);
-  }
-
-  @Override
-  public void setHiddenOn(DeviceSize deviceSize) {
-    StyleHelper.setHiddenOn(this, deviceSize);
   }
 
   @Override
@@ -143,21 +116,5 @@ public abstract class AbstractTextWidget extends Widget
       editor = HasTextEditor.of(this);
     }
     return editor;
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
   }
 }

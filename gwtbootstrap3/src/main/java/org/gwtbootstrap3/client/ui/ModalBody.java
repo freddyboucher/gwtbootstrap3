@@ -21,14 +21,14 @@ package org.gwtbootstrap3.client.ui;
  */
 
 import org.gwtbootstrap3.client.ui.constants.Styles;
-import org.gwtbootstrap3.client.ui.gwt.FlowPanel;
+import org.gwtbootstrap3.client.ui.html.Div;
 
 /**
  * @author Sven Jacobs
  * @author Joshua Godi
  * @see Modal
  */
-public class ModalBody extends FlowPanel implements ModalComponent {
+public class ModalBody extends Div implements ModalComponent {
 
   public ModalBody() {
     setStyleName(Styles.MODAL_BODY);

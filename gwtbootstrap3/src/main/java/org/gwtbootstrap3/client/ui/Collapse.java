@@ -20,9 +20,6 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
-import com.google.gwt.dom.client.Element;
 import com.google.gwt.event.shared.HandlerRegistration;
 import elemental2.dom.Event;
 import org.gwtbootstrap3.client.shared.event.HiddenEvent;
@@ -33,8 +30,8 @@ import org.gwtbootstrap3.client.shared.event.ShowEvent;
 import org.gwtbootstrap3.client.shared.event.ShowHandler;
 import org.gwtbootstrap3.client.shared.event.ShownEvent;
 import org.gwtbootstrap3.client.shared.event.ShownHandler;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
-import org.gwtbootstrap3.client.ui.constants.CollapseParam;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Div;
 
@@ -42,9 +39,6 @@ import org.gwtbootstrap3.client.ui.html.Div;
  * @author Grant Slender
  */
 public class Collapse extends Div {
-
-  // Default shown
-  private boolean toggle = true;
 
   public Collapse() {
     // Set the default styles
@@ -56,12 +50,10 @@ public class Collapse extends Div {
     super.onLoad();
 
     // Bind jquery events
-    bindJavaScriptEvents(getElement());
-
-    // Configure the collapse
-    if (toggle) {
-      addStyleName(Styles.IN);
-    }
+    asHTMLElement().addEventListener("show.bs.collapse", this::onShow);
+    asHTMLElement().addEventListener("shown.bs.collapse", this::onShown);
+    asHTMLElement().addEventListener("hide.bs.collapse", this::onHide);
+    asHTMLElement().addEventListener("hidden.bs.collapse", this::onHidden);
   }
 
   @Override
@@ -69,54 +61,48 @@ public class Collapse extends Div {
     super.onUnload();
 
     // Unbind the events
-    unbindJavaScriptEvents(getElement());
-  }
-
-  /**
-   * Sets the default state to show or hide. Show is true.
-   *
-   * @param toggle toggle the collapse
-   */
-  public void setToggle(boolean toggle) {
-    this.toggle = toggle;
+    asHTMLElement().removeEventListener("show.bs.collapse", this::onShow);
+    asHTMLElement().removeEventListener("shown.bs.collapse", this::onShown);
+    asHTMLElement().removeEventListener("hide.bs.collapse", this::onHide);
+    asHTMLElement().removeEventListener("hidden.bs.collapse", this::onHidden);
   }
 
   /**
    * Causes the collapse to show or hide without animation and events
    *
-   * @param in show or hide the collapse
+   * @param show show or hide the collapse
    */
-  public void setIn(boolean in) {
-    if (in) {
-      addStyleName(Styles.IN);
-    } else {
-      removeStyleName(Styles.IN);
-    }
+  public void setShow(boolean show) {
+    setStyleName(Styles.SHOW, show);
   }
 
   /**
    * Causes the collapse to show or hide
    */
   public void toggle() {
-    fireMethod(getElement(), CollapseParam.TOGGLE);
+    asBootstrapCollapse().toggle();
   }
 
   /**
    * Causes the collapse to show
    */
   public void show() {
-    fireMethod(getElement(), CollapseParam.SHOW);
+    asBootstrapCollapse().show();
   }
 
   /**
    * Causes the collapse to hide
    */
   public void hide() {
-    fireMethod(getElement(), CollapseParam.HIDE);
+    // Bootstrap v5.3.8 issue, check if it's shown before calling asBootstrapCollapse().hide() otherwise it the collapse will be shown
+    // instead of hidden
+    if (isShown()) {
+      asBootstrapCollapse().hide();
+    }
   }
 
   public boolean isShown() {
-    return StyleHelper.containsStyle(getStyleName(), Styles.IN);
+    return StyleHelper.containsStyle(getStyleName(), Styles.SHOW);
   }
 
   public boolean isHidden() {
@@ -171,21 +157,7 @@ public class Collapse extends Div {
     fireEvent(new HiddenEvent(evt));
   }
 
-  private void bindJavaScriptEvents(Element e) {
-    $(e).on("show.bs.collapse", (evt, param1) -> onShow(evt));
-    $(e).on("shown.bs.collapse", (evt, param1) -> onShown(evt));
-    $(e).on("hide.bs.collapse", (evt, param1) -> onHide(evt));
-    $(e).on("hidden.bs.collapse", (evt, param1) -> onHidden(evt));
-  }
-
-  private void unbindJavaScriptEvents(Element e) {
-    $(e).off("show.bs.collapse");
-    $(e).off("shown.bs.collapse");
-    $(e).off("hide.bs.collapse");
-    $(e).off("hidden.bs.collapse");
-  }
-
-  private void fireMethod(Element e, String method) {
-    $(e).collapse(method);
+  public bootstrap.Collapse asBootstrapCollapse() {
+    return bootstrap.Collapse.getOrCreateInstance(this);
   }
 }

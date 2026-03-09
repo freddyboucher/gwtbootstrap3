@@ -20,10 +20,9 @@ package org.gwtbootstrap3.client.ui.base;
  * #L%
  */
 
-import org.gwtbootstrap3.client.ui.constants.IconFlip;
-import org.gwtbootstrap3.client.ui.constants.IconRotate;
 import org.gwtbootstrap3.client.ui.constants.IconSize;
 import org.gwtbootstrap3.client.ui.constants.IconType;
+import org.gwtbootstrap3.client.ui.constants.Margin;
 
 /**
  * Interface for all the properties of Icons
@@ -40,33 +39,9 @@ public interface HasIcon {
 
   IconSize getIconSize();
 
-  void setIconFlip(IconFlip iconFlip);
-
-  IconFlip getIconFlip();
-
-  void setIconRotate(IconRotate iconRotate);
-
-  IconRotate getIconRotate();
-
-  void setIconBordered(boolean iconBordered);
-
-  boolean isIconBordered();
-
-  void setIconInverse(boolean iconInverse);
-
-  boolean isIconInverse();
-
-  void setIconSpin(boolean iconSpin);
-
-  boolean isIconSpin();
-
-  void setIconPulse(boolean iconPulse);
-
-  boolean isIconPulse();
-
-  void setIconFixedWidth(boolean iconFixedWidth);
-
-  boolean isIconFixedWidth();
+  void setIconMargin(Margin margin);
 
   void setIconColor(String iconColor);
+
+  void setIconStyleName(String styleName);
 }

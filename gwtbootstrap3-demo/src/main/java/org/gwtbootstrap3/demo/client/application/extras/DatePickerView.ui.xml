@@ -32,24 +32,6 @@
       margin-right: 10px;
     }
 
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
-    .spacing {
-      margin-left: 3px;
-    }
-
-    .spacing2 {
-      margin-top: 5px;
-      margin-bottom: 5px;
-    }
-
     .buttons > button {
       margin-right: 5px;
       margin-bottom: 5px;
@@ -57,19 +39,19 @@
   </ui:style>
 
   <html:Div>
-    <b:PageHeader text="DatePicker"/>
+    <b:Heading size="H1" text="DatePicker"/>
 
-    <b:BlockQuote>
+    <b:Blockquote>
       <html:Strong>Original Library Link:</html:Strong>
-      <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="https://github.com/eternicode/bootstrap-datepicker">
+      <b:Anchor target="_blank" addStyleNames="ms-2" href="https://github.com/eternicode/bootstrap-datepicker">
         Bootstrap DatePicker
       </b:Anchor>
       <html:Br/>
       <html:Strong>Current Version Supported: 1.10.0</html:Strong>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:BlockQuote addStyleNames="{style.danger}">
-      <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
+    <b:Blockquote addStyleNames="alert alert-warning">
+      <b:Heading size="H4" text="Required for use"/>
       <html:Paragraph>
         To use the DatePicker, you must first add the extras module to your project. In Maven:
       </html:Paragraph>
@@ -95,19 +77,17 @@
       <d:PrettyPre addStyleNames="lang-xml">
         xmlns:b2="urn:import:org.gwtbootstrap3.extras.datepicker.client.ui"
       </d:PrettyPre>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
 
-        <b:FormGroup>
+        <b:html.Div>
           <b:FormLabel showRequiredIndicator="true">Basic</b:FormLabel>
-          <b:InlineHelpBlock iconType="EXCLAMATION_TRIANGLE"/>
           <b2:DatePicker allowBlank="false" validateOnBlur="true"/>
-        </b:FormGroup>
+          <b:Feedback/>
+        </b:html.Div>
 
         <b:Modal title="DatePicker in Modal" closable="true" fade="true" dataBackdrop="STATIC" dataKeyboard="true" b:id="myModal"
             ui:field="modal">
@@ -119,9 +99,9 @@
           </b:ModalFooter>
         </b:Modal>
 
-        <b:Button addStyleNames="{style.spacing2}" dataTarget="#myModal" dataToggle="MODAL" type="PRIMARY" text="DatePicker in Modal"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+        <b:Button addStyleNames="ms-1" dataTarget="#myModal" dataToggle="MODAL" type="PRIMARY" text="DatePicker in Modal"/>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b2:DatePicker/&gt;\n\n &lt;b:Modal title="..." closable="..." fade="..." dataBackdrop="STATIC" b:id="..."&gt;\n\s\s&lt;b:ModalBody&gt;\n
           \s\s&lt;b:ModalBody&gt;\n
@@ -131,31 +111,27 @@
           \s\s\s\s&lt;b:Button type="DANGER" dataDismiss="MODAL"&gt;Close&lt;/b:Button&gt;\n
           \s\s&lt;/b:ModalFooter&gt;\n &lt;/b:Modal&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Setting Languages"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Setting Languages"/>
+      <b:CardBody>
         <html:Paragraph>
           Change the language for the DatePicker.
         </html:Paragraph>
         <b2:DatePicker autoClose="true" language="FR"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b2:DatePicker autoClose="true" language="FR"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Position"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Position"/>
+      <b:CardBody>
         <html:Paragraph>
           Change the position of the popup: TOP_LEFT, BOTTOM_LEFT, TOP_RIGHT, BOTTOM_RIGHT(**Default**)
         </html:Paragraph>
@@ -163,50 +139,44 @@
           The position is the position of the arrow in relation to the date picker.
         </html:Paragraph>
         <b2:DatePicker autoClose="true" position="TOP_RIGHT"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b2:DatePicker autoClose="true" position="TOP_RIGHT"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Auto Close"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Auto Close"/>
+      <b:CardBody>
         <html:Paragraph>
           Automatically close the selector after selecting a date.
         </html:Paragraph>
         <b2:DatePicker autoClose="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b2:DatePicker autoClose="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="With Today Button / Today Highlights"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="With Today Button / Today Highlights"/>
+      <b:CardBody>
         <b2:DatePicker highlightToday="true" showTodayButton="true"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b2:DatePicker highlightToday="true" showTodayButton="true"/&gt;\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Methods"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Methods"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6">
             <b2:DatePicker ui:field="methods"/>
@@ -227,21 +197,19 @@
             <b:Button type="PRIMARY" text="Set Format" ui:field="setFormat"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;b2:DatePicker/&gt;\n
         </d:PrettyPre>
 
-        <html:Paragraph emphasis="DANGER" text="** In order to setFormat, you must call box.refresh() after to set on the JS object!"/>
-      </b:PanelFooter>
-    </b:Panel>
+        <html:Paragraph textColor="DANGER" text="** In order to setFormat, you must call box.refresh() after to set on the JS object!"/>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Events"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Events"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6 MD_4">
             <html:Div marginBottom="10" ui:field="eventDatePickerDiv">
@@ -257,8 +225,8 @@
             <g:FlowPanel ui:field="logRow"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

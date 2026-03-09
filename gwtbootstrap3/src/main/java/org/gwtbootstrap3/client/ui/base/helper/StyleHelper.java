@@ -159,7 +159,11 @@ public final class StyleHelper {
         case LG:
           addEnumStyleName(uiObject, Responsiveness.HIDDEN_LG);
           break;
-        default:
+        case XL:
+          addEnumStyleName(uiObject, Responsiveness.HIDDEN_XL);
+          break;
+        case XXL:
+          addEnumStyleName(uiObject, Responsiveness.HIDDEN_XXL);
           break;
       }
     }
@@ -195,7 +199,11 @@ public final class StyleHelper {
         case LG:
           addEnumStyleName(uiObject, Responsiveness.VISIBLE_LG);
           break;
-        default:
+        case XL:
+          addEnumStyleName(uiObject, Responsiveness.VISIBLE_XL);
+          break;
+        case XXL:
+          addEnumStyleName(uiObject, Responsiveness.VISIBLE_XXL);
           break;
       }
     }

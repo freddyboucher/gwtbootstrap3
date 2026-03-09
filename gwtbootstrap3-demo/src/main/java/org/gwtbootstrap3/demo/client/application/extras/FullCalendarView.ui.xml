@@ -21,34 +21,19 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:b.gwt="urn:import:org.gwtbootstrap3.client.ui.gwt"
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui" xmlns:fullcalendar="urn:import:org.gwtbootstrap3.extras.fullcalendar.client.ui">
 
-  <ui:style>
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
-    .spacing {
-      margin-left: 5px;
-    }
-  </ui:style>
-
   <html:Div>
-    <b:PageHeader text="FullCalendar"/>
+    <b:Heading size="H1" text="FullCalendar"/>
 
-    <b:BlockQuote>
+    <b:Blockquote>
       <html:Strong>Original Library Link:</html:Strong>
-      <b:Anchor target="_blank" addStyleNames="{style.spacing}" href="https://fullcalendar.io/">FullCalendar
+      <b:Anchor target="_blank" addStyleNames="ms-2" href="https://fullcalendar.io/">FullCalendar
       </b:Anchor>
       <html:Br/>
       <html:Strong>Current Version Supported: 6.1.19</html:Strong>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:BlockQuote addStyleNames="{style.danger}">
-      <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
+    <b:Blockquote addStyleNames="alert alert-warning">
+      <b:Heading size="H4" text="Required for use"/>
       <html:Paragraph>
         To use FullCalendar, you must first add the extras module to your project. In Maven:
       </html:Paragraph>
@@ -75,16 +60,14 @@
       <d:PrettyPre addStyleNames="lang-java">
         \s\sFullCalendar calendar = new FullCalendar(new Option());
       </d:PrettyPre>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic Calendar"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic Calendar"/>
+      <b:CardBody>
         <fullcalendar:FullCalendar ui:field="basicCalendar"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="Java"/>
         <d:PrettyPre addStyleNames="lang-java">
           \s\sOption option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarSelectable));\n
@@ -92,17 +75,15 @@
         </d:PrettyPre>
         <b:Heading size="H4" text="Javascript"/>
         <d:PrettyPre addStyleNames="lang-javascript" ui:field="basicJs"/>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Localization"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Localization"/>
+      <b:CardBody>
         <fullcalendar:FullCalendar ui:field="localizedCalendar"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="Java"/>
         <d:PrettyPre addStyleNames="lang-java">
           \s\sOption option = new Option();\n
@@ -128,17 +109,15 @@
           \s\s});\n
           \s\slocalizedCalendar = new FullCalendar(option);
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Background events"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Background events"/>
+      <b:CardBody>
         <fullcalendar:FullCalendar ui:field="backgroundEventsCalendar"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="Java"/>
         <d:PrettyPre addStyleNames="lang-java">
           \s\sOption option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarBackgroundEvents));\n
@@ -146,17 +125,15 @@
         </d:PrettyPre>
         <b:Heading size="H4" text="Javascript"/>
         <d:PrettyPre addStyleNames="lang-javascript" ui:field="backgroundEventsJs"/>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Multimonth View"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Multimonth View"/>
+      <b:CardBody>
         <fullcalendar:FullCalendar ui:field="multimonthViewCalendar"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="Java"/>
         <d:PrettyPre addStyleNames="lang-java">
           \s\sOption option = Option.create(readText(GwtBootstrap3DemoClientBundle::calendarBackgroundEvents));\n
@@ -164,8 +141,8 @@
         </d:PrettyPre>
         <b:Heading size="H4" text="Javascript"/>
         <d:PrettyPre addStyleNames="lang-javascript" ui:field="multimonthViewJs"/>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
   </html:Div>
 

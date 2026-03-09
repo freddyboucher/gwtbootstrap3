@@ -21,177 +21,225 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="Navs"/>
+    <b:Heading size="H1" text="Navs and tabs"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Tabs"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Tabs"/>
+      <b:CardBody>
         <b:NavTabs>
-          <b:AnchorListItem active="true" badgeText="1">Item 1</b:AnchorListItem>
-          <b:AnchorListItem badgeText="2" badgePosition="LEFT">Item 2</b:AnchorListItem>
-          <b:AnchorListItem icon="CAR">Item 3</b:AnchorListItem>
-          <b:AnchorListItem enabled="false" icon="TRUCK" iconPosition="RIGHT">Item 4</b:AnchorListItem>
-          <b:AnchorListItem pull="RIGHT">Pulled right</b:AnchorListItem>
+          <b:ButtonNavItem active="true" badgeText="1" text="Item 1"/>
+          <b:ButtonNavItem badgeText="2" badgePosition="LEFT" text="Item 2"/>
+          <b:ButtonNavItem icon="_CAR_FRONT" text="Item 3"/>
+          <b:ButtonNavItem enabled="false" icon="_TRUCK" iconPosition="RIGHT" text="Item 4"/>
+          <b:ButtonNavItem float="END" text="Pulled right"/>
         </b:NavTabs>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:NavTabs&gt;\n
-          \s\s&lt;b:AnchorListItem active="true" badgeText="..."&gt;Item 1&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem badgeText="..." badgePosition="LEFT"&gt;Item 2&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem icon="..."&gt;Item 3&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem enabled="false" icon="..." iconPosition="RIGHT"&gt;Item 4&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem pull="RIGHT"&gt;Pulled right&lt;/b:AnchorListItem&gt;\n &lt;/b:NavTabs&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavTabs>\n
+\s<b:ButtonNavItem active="true" badgeText="1" text="Item 1"/>\n
+\s<b:ButtonNavItem badgeText="2" badgePosition="LEFT" text="Item 2"/>\n
+\s<b:ButtonNavItem icon="_CAR_FRONT" text="Item 3"/>\n
+\s<b:ButtonNavItem enabled="false" icon="_TRUCK" iconPosition="RIGHT" text="Item 4"/>\n
+\s<b:ButtonNavItem float="END" text="Pulled right"/>\n
+</b:NavTabs>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Pills"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Pills"/>
+      <b:CardBody>
         <b:NavPills>
-          <b:AnchorListItem active="true" badgeText="1">Item 1</b:AnchorListItem>
-          <b:AnchorListItem badgeText="2" badgePosition="LEFT">Item 2</b:AnchorListItem>
-          <b:AnchorListItem icon="CAR">Item 3</b:AnchorListItem>
-          <b:AnchorListItem enabled="false" icon="TRUCK" iconPosition="RIGHT">Item 4</b:AnchorListItem>
-          <b:AnchorListItem pull="RIGHT">Pulled right</b:AnchorListItem>
+          <b:ButtonNavItem active="true" badgeText="1" text="Item 1"/>
+          <b:ButtonNavItem badgeText="2" badgePosition="LEFT" text="Item 2"/>
+          <b:ButtonNavItem icon="_CAR_FRONT" text="Item 3"/>
+          <b:ButtonNavItem enabled="false" icon="_TRUCK" iconPosition="RIGHT" text="Item 4"/>
+          <b:ButtonNavItem float="END" text="Pulled right"/>
         </b:NavPills>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:NavPills&gt;\n
-          \s\s&lt;b:AnchorListItem active="true" badgeText="..."&gt;Item 1&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem badgeText="..." badgePosition="RIGHT"&gt;Item 2&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem icon="..."&gt;Item 3&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem enabled="false" icon="..." iconPosition="RIGHT"&gt;Item 4&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem pull="RIGHT"&gt;Pulled right&lt;/b:AnchorListItem&gt;\n &lt;/b:NavPills&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavPills>\n
+\s<b:ButtonNavItem active="true" badgeText="1" text="Item 1"/>\n
+\s<b:ButtonNavItem badgeText="2" badgePosition="LEFT" text="Item 2"/>\n
+\s<b:ButtonNavItem icon="_CAR_FRONT" text="Item 3"/>\n
+\s<b:ButtonNavItem enabled="false" icon="_TRUCK" iconPosition="RIGHT" text="Item 4"/>\n
+\s<b:ButtonNavItem float="END" text="Pulled right"/>\n
+</b:NavPills>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Stacked Pills"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:NavPills stacked="true">
-          <b:AnchorListItem active="true">Item 1</b:AnchorListItem>
-          <b:AnchorListItem>Item 2</b:AnchorListItem>
-          <b:AnchorListItem>Item 3</b:AnchorListItem>
+    <b:Card>
+      <b:CardHeader size="H3" text="Underline"/>
+      <b:CardBody>
+        <b:NavUnderline>
+          <b:ButtonNavItem active="true" badgeText="1" text="Item 1"/>
+          <b:ButtonNavItem badgeText="2" badgePosition="LEFT" text="Item 2"/>
+          <b:ButtonNavItem icon="_CAR_FRONT" text="Item 3"/>
+          <b:ButtonNavItem enabled="false" icon="_TRUCK" iconPosition="RIGHT" text="Item 4"/>
+          <b:ButtonNavItem float="END" text="Pulled right"/>
+        </b:NavUnderline>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavUnderline>\n
+\s<b:ButtonNavItem active="true" badgeText="1" text="Item 1"/>\n
+\s<b:ButtonNavItem badgeText="2" badgePosition="LEFT" text="Item 2"/>\n
+\s<b:ButtonNavItem icon="_CAR_FRONT" text="Item 3"/>\n
+\s<b:ButtonNavItem enabled="false" icon="_TRUCK" iconPosition="RIGHT" text="Item 4"/>\n
+\s<b:ButtonNavItem float="END" text="Pulled right"/>\n
+</b:NavUnderline>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Vertical"/>
+      <b:CardBody>
+        <b:NavPills vertical="true">
+          <b:ButtonNavItem active="true" text="Item 1"/>
+          <b:ButtonNavItem text="Item 2"/>
+          <b:ButtonNavItem text="Item 3"/>
         </b:NavPills>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:NavPills stacked="true"&gt;\n
-          \s\s&lt;b:AnchorListItem active="true"&gt;Item 1&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem&gt;Item 2&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem&gt;Item 3&lt;/b:AnchorListItem&gt;\n &lt;/b:NavPills&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavPills vertical="true">\n
+\s<b:ButtonNavItem active="true" text="Item 1"/>\n
+\s<b:ButtonNavItem text="Item 2"/>\n
+\s<b:ButtonNavItem text="Item 3"/>\n
+</b:NavPills>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Justified Nav"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Justified Nav"/>
+      <b:CardBody>
         <b:NavTabs justified="true">
-          <b:AnchorListItem active="true">Item 1</b:AnchorListItem>
-          <b:AnchorListItem>Item 2</b:AnchorListItem>
-          <b:AnchorListItem>Item 3</b:AnchorListItem>
+          <b:ButtonNavItem active="true" text="Item 1"/>
+          <b:ButtonNavItem text="Item 2"/>
+          <b:ButtonNavItem text="Item 3"/>
         </b:NavTabs>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:NavTabs justified="true"&gt;\n
-          \s\s&lt;b:AnchorListItem active="true"&gt;Item 1&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem&gt;Item 2&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem&gt;Item 3&lt;/b:AnchorListItem&gt;\n &lt;/b:NavTabs&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavTabs justified="true">\n
+\s<b:ButtonNavItem active="true" text="Item 1"/>\n
+\s<b:ButtonNavItem text="Item 2"/>\n
+\s<b:ButtonNavItem text="Item 3"/>\n
+</b:NavTabs>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Using Dropdowns"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Using Dropdowns"/>
+      <b:CardBody>
         <b:NavTabs>
-          <b:AnchorListItem active="true">Item 1</b:AnchorListItem>
-          <b:AnchorListItem>Item 2</b:AnchorListItem>
-
-          <b:ListDropDown>
-            <b:AnchorButton dataToggle="DROPDOWN">Dropdown</b:AnchorButton>
+          <b:ButtonNavItem active="true" text="Item 1"/>
+          <b:ButtonNavItem text="Item 2"/>
+          <b:DropdownNavItem text="Dropdown">
             <b:DropDownMenu>
-              <b:AnchorListItem>Dropdown 1</b:AnchorListItem>
-              <b:AnchorListItem>Dropdown 2</b:AnchorListItem>
-              <b:AnchorListItem>Dropdown 3</b:AnchorListItem>
+              <b:DropdownItem text="Dropdown 1"/>
+              <b:DropdownItem text="Dropdown 2"/>
+              <b:DropdownItem text="Dropdown 3"/>
             </b:DropDownMenu>
-          </b:ListDropDown>
-
-          <b:AnchorListItem>Item 3</b:AnchorListItem>
+          </b:DropdownNavItem>
+          <b:ButtonNavItem text="Item 3"/>
         </b:NavTabs>
         <html:Br/>
         <b:NavPills>
-          <b:AnchorListItem active="true">Item 1</b:AnchorListItem>
-          <b:AnchorListItem>Item 2</b:AnchorListItem>
-
-          <b:ListDropDown>
-            <b:AnchorButton dataToggle="DROPDOWN">Dropdown</b:AnchorButton>
+          <b:ButtonNavItem active="true" text="Item 1"/>
+          <b:ButtonNavItem text="Item 2"/>
+          <b:DropdownNavItem text="Dropdown">
             <b:DropDownMenu>
-              <b:AnchorListItem>Dropdown 1</b:AnchorListItem>
-              <b:AnchorListItem>Dropdown 2</b:AnchorListItem>
-              <b:AnchorListItem>Dropdown 3</b:AnchorListItem>
+              <b:DropdownItem text="Dropdown 1"/>
+              <b:DropdownItem text="Dropdown 2"/>
+              <b:DropdownItem text="Dropdown 3"/>
             </b:DropDownMenu>
-          </b:ListDropDown>
-
-          <b:AnchorListItem>Item 3</b:AnchorListItem>
+          </b:DropdownNavItem>
+          <b:ButtonNavItem text="Item 3"/>
         </b:NavPills>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:NavTabs&gt;\n
-          \s\s&lt;b:AnchorListItem active="true"&gt;Item 1&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem&gt;Item 2&lt;/b:AnchorListItem&gt;\n
-          \n
-          \s\s&lt;b:ListDropDown&gt;\n
-          \s\s\s\s&lt;b:AnchorButton dataToggle="DROPDOWN"&gt;Dropdown&lt;/b:AnchorButton&gt;\n
-          \s\s\s\s&lt;b:DropDownMenu&gt;\n
-          \s\s\s\s\s\s&lt;b:AnchorListItem&gt;Dropdown 1&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s\s\s&lt;b:AnchorListItem&gt;Dropdown 2&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s\s\s&lt;b:AnchorListItem&gt;Dropdown 3&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s&lt;/b:DropDownMenu&gt;\n
-          \s\s&lt;/b:ListDropDown&gt;\n
-          \n
-          \s\s&lt;b:AnchorListItem&gt;Item 3&lt;/b:AnchorListItem&gt;\n &lt;/b:NavTabs&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+        <html:Br/>
+        <b:NavUnderline>
+          <b:ButtonNavItem active="true" text="Item 1"/>
+          <b:ButtonNavItem text="Item 2"/>
+          <b:DropdownNavItem text="Dropdown">
+            <b:DropDownMenu>
+              <b:DropdownItem text="Dropdown 1"/>
+              <b:DropdownItem text="Dropdown 2"/>
+              <b:DropdownItem text="Dropdown 3"/>
+            </b:DropDownMenu>
+          </b:DropdownNavItem>
+          <b:ButtonNavItem text="Item 3"/>
+        </b:NavUnderline>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavTabs>\n
+\s<b:ButtonNavItem active="true" text="Item 1"/>\n
+\s<b:ButtonNavItem text="Item 2"/>\n
+\s<b:DropdownNavItem text="Dropdown">\n
+\s\s<b:DropDownMenu>\n
+\s\s\s<b:DropdownItem text="Dropdown 1"/>\n
+\s\s\s<b:DropdownItem text="Dropdown 2"/>\n
+\s\s\s<b:DropdownItem text="Dropdown 3"/>\n
+\s\s</b:DropDownMenu>\n
+\s</b:DropdownNavItem>\n
+\s<b:ButtonNavItem text="Item 3"/>\n
+</b:NavTabs>\n
+<html:Br/>\n
+<b:NavPills>\n
+\s<b:ButtonNavItem active="true" text="Item 1"/>\n
+\s<b:ButtonNavItem text="Item 2"/>\n
+\s<b:DropdownNavItem text="Dropdown">\n
+\s\s<b:DropDownMenu>\n
+\s\s\s<b:DropdownItem text="Dropdown 1"/>\n
+\s\s\s<b:DropdownItem text="Dropdown 2"/>\n
+\s\s\s<b:DropdownItem text="Dropdown 3"/>\n
+\s\s</b:DropDownMenu>\n
+\s</b:DropdownNavItem>\n
+\s<b:ButtonNavItem text="Item 3"/>\n
+</b:NavPills>\n
+<html:Br/>\n
+<b:NavUnderline>\n
+\s<b:ButtonNavItem active="true" text="Item 1"/>\n
+\s<b:ButtonNavItem text="Item 2"/>\n
+\s<b:DropdownNavItem text="Dropdown">\n
+\s\s<b:DropDownMenu>\n
+\s\s\s<b:DropdownItem text="Dropdown 1"/>\n
+\s\s\s<b:DropdownItem text="Dropdown 2"/>\n
+\s\s\s<b:DropdownItem text="Dropdown 3"/>\n
+\s\s</b:DropDownMenu>\n
+\s</b:DropdownNavItem>\n
+\s<b:ButtonNavItem text="Item 3"/>\n
+</b:NavUnderline>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Navs With Icons And Fixed Width"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:NavPills stacked="true">
-          <b:AnchorListItem icon="BOLT" iconFixedWidth="true" active="true">Item 1</b:AnchorListItem>
-          <b:AnchorListItem icon="GEAR" iconFixedWidth="true">Item 2</b:AnchorListItem>
-          <b:AnchorListItem icon="BARCODE" iconFixedWidth="true">Item 3</b:AnchorListItem>
+    <b:Card>
+      <b:CardHeader size="H3" text="Navs With Icons And Fixed Width"/>
+      <b:CardBody>
+        <b:NavPills vertical="true">
+          <b:ButtonNavItem icon="_LIGHTNING" iconMargin="MX_1" active="true" text="Item 1"/>
+          <b:ButtonNavItem icon="_GEAR" iconMargin="MX_1" text="Item 2"/>
+          <b:ButtonNavItem icon="_UPC" iconMargin="MX_1" text="Item 3"/>
         </b:NavPills>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:NavPills stacked="true"&gt;\n
-          \s\s&lt;b:AnchorListItem icon="..." iconFixedWidth="true" active="true"&gt;Item 1&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem icon="..." iconFixedWidth="true"&gt;Item 2&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;b:AnchorListItem icon="..." iconFixedWidth="true"&gt;Item 3&lt;/b:AnchorListItem&gt;\n &lt;/b:NavPills&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:NavPills vertical="true">\n
+\s<b:ButtonNavItem icon="_LIGHTNING" iconMargin="MX_1" active="true" text="Item 1"/>\n
+\s<b:ButtonNavItem icon="_GEAR" iconMargin="MX_1" text="Item 2"/>\n
+\s<b:ButtonNavItem icon="_UPC" iconMargin="MX_1" text="Item 3"/>\n
+</b:NavPills>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

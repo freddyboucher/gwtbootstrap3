@@ -81,6 +81,7 @@
               <includeTestResources>true</includeTestResources>
               <includeTestSourceDirectory>true</includeTestSourceDirectory>
               <violationSeverity>warning</violationSeverity>
+              <excludes>com/google/gwt/**</excludes>
             </configuration>
             <goals>
               <goal>check</goal>

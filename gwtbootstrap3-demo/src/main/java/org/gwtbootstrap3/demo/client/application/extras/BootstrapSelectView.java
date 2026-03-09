@@ -22,29 +22,22 @@ package org.gwtbootstrap3.demo.client.application.extras;
 
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.event.dom.client.ClickEvent;
-import com.google.gwt.event.logical.shared.ValueChangeEvent;
+import com.google.gwt.i18n.client.NumberFormat;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
 import com.google.gwt.user.client.Window;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
-import elemental2.core.JsArray;
+import elemental2.core.JsMath;
 import java.util.Arrays;
-import java.util.List;
+import java.util.stream.IntStream;
 import org.gwtbootstrap3.client.ui.Button;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
 import org.gwtbootstrap3.extras.select.client.ui.MultipleSelect;
+import org.gwtbootstrap3.extras.select.client.ui.Option;
 import org.gwtbootstrap3.extras.select.client.ui.Select;
-import org.gwtbootstrap3.extras.select.client.ui.event.HasAllSelectHandlers;
-import org.gwtbootstrap3.extras.select.client.ui.event.HiddenEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.HideEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.LoadedEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.RefreshedEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.RenderedEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.ShowEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.ShownEvent;
 
 /**
  * @author godi
@@ -53,21 +46,17 @@ public class BootstrapSelectView extends Composite {
   private static final Binder BINDER = GWT.create(Binder.class);
 
   @UiField
-  MultipleSelect maxOptionsSelect;
-  @UiField
   Select simpleSelect;
+  @UiField
+  Select firstSelect;
+  @UiField
+  Select perfSelect;
   @UiField
   MultipleSelect multiSelect;
   @UiField
   Button setValueSimple;
   @UiField
   Button setValueMultiple;
-  @UiField
-  Button deselectAll;
-  @UiField
-  Button showHideSimple;
-  @UiField
-  Button showHideMultiple;
   @UiField
   Button disableEnableSimple;
   @UiField
@@ -80,26 +69,31 @@ public class BootstrapSelectView extends Composite {
 
   public BootstrapSelectView() {
     initWidget(BINDER.createAndBindUi(this));
-    maxOptionsSelect.setMaxOptionsTextHandler(
-        (maxSelectOptions, maxGroupOptions) -> JsArray.of("Only " + maxSelectOptions + " options are allowed",
-            "No more than " + maxGroupOptions + " options in group"));
+    simpleSelect.addValueChangeHandler(event -> addEventLog(true, "valuechange", event.getValue()));
+    multiSelect.addValueChangeHandler(event -> addEventLog(false, "valuechange", String.join(", ", event.getValue())));
+
+    NumberFormat numberFormat = NumberFormat.getFormat("00000");
+    IntStream.range(0, 20000).forEach(value -> {
+      Option option = new Option(numberFormat.format(value) + " " + generateString(JsMath.random() * 300));
+      option.getAnchor().addStyleName("font-monospace");
+      perfSelect.add(option);
+    });
+  }
+
+  private String generateString(double length) {
+    String result = "";
+    String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ";
+    var charactersLength = characters.length();
+    for (var i = 0; i < length; i++) {
+      result += characters.charAt(JsMath.floor(JsMath.random() * charactersLength));
+    }
+    return result;
   }
 
   @UiHandler("disableEnableSimple")
   void onClickDisableEnableSimple(ClickEvent event) {
     disableEnableSimple.setText(simpleSelect.isEnabled() ? "Enable" : "Disable");
     simpleSelect.setEnabled(!simpleSelect.isEnabled());
-  }
-
-  @UiHandler("showHideSimple")
-  void onClickShowHideSimple(ClickEvent event) {
-    showHideSimple.setText(simpleSelect.isVisible() ? "Show" : "Hide");
-    simpleSelect.setVisible(!simpleSelect.isVisible());
-  }
-
-  @UiHandler("toggleSimple")
-  void onClickToggleSimple(ClickEvent event) {
-    simpleSelect.toggle();
   }
 
   @UiHandler("getValueSimple")
@@ -112,71 +106,10 @@ public class BootstrapSelectView extends Composite {
     simpleSelect.setValue("2", true);
   }
 
-  @UiHandler("renderedSimple")
-  void onClickRenderedSimple(ClickEvent event) {
-    simpleSelect.render();
-  }
-
-  @UiHandler("refreshSimple")
-  void onClickRefreshSimple(ClickEvent event) {
-    simpleSelect.refresh();
-  }
-
-  @UiHandler("simpleSelect")
-  void onLoadedSimpleSelect(LoadedEvent event) {
-    addEventLog(true, HasAllSelectHandlers.LOADED_EVENT, "");
-  }
-
-  @UiHandler("simpleSelect")
-  void onValueChangeSimple(ValueChangeEvent<String> event) {
-    addEventLog(true, HasAllSelectHandlers.CHANGED_EVENT, "New value: " + event.getValue());
-  }
-
-  @UiHandler("simpleSelect")
-  void onShowSimple(ShowEvent event) {
-    addEventLog(true, HasAllSelectHandlers.SHOW_EVENT, "");
-  }
-
-  @UiHandler("simpleSelect")
-  void onShownSimple(ShownEvent event) {
-    addEventLog(true, HasAllSelectHandlers.SHOWN_EVENT, "");
-  }
-
-  @UiHandler("simpleSelect")
-  void onHideSimple(HideEvent event) {
-    addEventLog(true, HasAllSelectHandlers.HIDE_EVENT, "");
-  }
-
-  @UiHandler("simpleSelect")
-  void onHiddenSimple(HiddenEvent event) {
-    addEventLog(true, HasAllSelectHandlers.HIDDEN_EVENT, "");
-  }
-
-  @UiHandler("simpleSelect")
-  void onRenderSimple(RenderedEvent event) {
-    addEventLog(true, HasAllSelectHandlers.RENDERED_EVENT, "");
-  }
-
-  @UiHandler("simpleSelect")
-  void onRefrechSimple(RefreshedEvent event) {
-    addEventLog(true, HasAllSelectHandlers.REFRESHED_EVENT, "");
-  }
-
   @UiHandler("disableEnableMultiple")
   void onClickDisableEnableMultiple(ClickEvent event) {
     disableEnableMultiple.setText(multiSelect.isEnabled() ? "Enable" : "Disable");
     multiSelect.setEnabled(!multiSelect.isEnabled());
-  }
-
-  @UiHandler("showHideMultiple")
-  void onClickShowHideMultiple(ClickEvent event) {
-    showHideMultiple.setText(multiSelect.isVisible() ? "Show" : "Hide");
-    multiSelect.setVisible(!multiSelect.isVisible());
-  }
-
-  @UiHandler("toggleMultiple")
-  void onClickToggleMultiple(ClickEvent event) {
-    multiSelect.toggle();
   }
 
   @UiHandler("getValueMultiple")
@@ -187,66 +120,6 @@ public class BootstrapSelectView extends Composite {
   @UiHandler("setValueMultiple")
   void onClickSetValueMultiple(ClickEvent event) {
     multiSelect.setValue(Arrays.asList("2", "Relish"), true);
-  }
-
-  @UiHandler("renderMultiple")
-  void onClickRenderMultiple(ClickEvent event) {
-    multiSelect.render();
-  }
-
-  @UiHandler("refreshMultiple")
-  void onClickrRefreshMultiple(ClickEvent event) {
-    multiSelect.refresh();
-  }
-
-  @UiHandler("selectAll")
-  void onClickSelectAll(ClickEvent event) {
-    multiSelect.selectAll();
-  }
-
-  @UiHandler("deselectAll")
-  void onClickDeselectAll(ClickEvent event) {
-    multiSelect.deselectAll();
-  }
-
-  @UiHandler("multiSelect")
-  void onLoadedMultiple(LoadedEvent event) {
-    addEventLog(false, HasAllSelectHandlers.LOADED_EVENT, "");
-  }
-
-  @UiHandler("multiSelect")
-  void onValueChangeMultiple(ValueChangeEvent<List<String>> event) {
-    addEventLog(false, HasAllSelectHandlers.CHANGED_EVENT, "New value: " + event.getValue());
-  }
-
-  @UiHandler("multiSelect")
-  void onShowMultiple(ShowEvent event) {
-    addEventLog(false, HasAllSelectHandlers.SHOW_EVENT, "");
-  }
-
-  @UiHandler("multiSelect")
-  void onShownMultiple(ShownEvent event) {
-    addEventLog(false, HasAllSelectHandlers.SHOWN_EVENT, "");
-  }
-
-  @UiHandler("multiSelect")
-  void onHideMultiple(HideEvent event) {
-    addEventLog(false, HasAllSelectHandlers.HIDE_EVENT, "");
-  }
-
-  @UiHandler("multiSelect")
-  void onHiddenMultiple(HiddenEvent event) {
-    addEventLog(false, HasAllSelectHandlers.HIDDEN_EVENT, "");
-  }
-
-  @UiHandler("multiSelect")
-  void onRenderMultiple(RenderedEvent event) {
-    addEventLog(false, HasAllSelectHandlers.RENDERED_EVENT, "");
-  }
-
-  @UiHandler("multiSelect")
-  void onRefreshMultiple(RefreshedEvent event) {
-    addEventLog(false, HasAllSelectHandlers.REFRESHED_EVENT, "");
   }
 
   private void addEventLog(boolean simple, String eventName, String logSuffix) {

@@ -20,25 +20,14 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import org.gwtbootstrap3.client.ui.base.HasPull;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
+import com.google.gwt.user.client.ui.Widget;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
-import org.gwtbootstrap3.client.ui.constants.Pull;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.UnorderedList;
 
-/**
- * Container for drop down menu items.
- * <p/>
- * <strong>Must</strong> be encapsulated in a {@link ButtonGroup} to build button dropdowns.
- *
- * @author Sven Jacobs
- * @see ButtonGroup
- */
-public class DropDownMenu extends UnorderedList implements HasPull {
+public class DropDownMenu extends UnorderedList implements HasFloat {
   private static final String MENU = "menu";
-
-  private final PullMixin<DropDownMenu> pullMixin = new PullMixin<>(this);
 
   public DropDownMenu() {
     setStyleName(Styles.DROPDOWN_MENU);
@@ -46,12 +35,18 @@ public class DropDownMenu extends UnorderedList implements HasPull {
   }
 
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
+  public void add(Widget child) {
+    if (child instanceof AnchorListItem) {
+      ((AnchorListItem) child).getAnchor().addStyleName(Styles.DROPDOWN_ITEM);
+    }
+    super.add(child);
   }
 
-  @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+  public boolean isShow() {
+    return getStyleName().contains(Styles.SHOW);
+  }
+
+  public void setShow(boolean show) {
+    setStyleName(Styles.SHOW, show);
   }
 }

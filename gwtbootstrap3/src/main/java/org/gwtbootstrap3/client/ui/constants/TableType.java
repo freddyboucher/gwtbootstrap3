@@ -31,7 +31,7 @@ public enum TableType implements Type, Style.HasCssName {
   STRIPED("table-striped"),
   BORDERED("table-bordered"),
   HOVER("table-hover"),
-  CONDENSED("table-condensed");
+  SM("table-sm");
 
   private final String cssClass;
 

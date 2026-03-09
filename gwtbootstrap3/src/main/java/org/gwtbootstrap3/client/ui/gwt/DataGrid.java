@@ -28,6 +28,7 @@ import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
 import org.gwtbootstrap3.client.ui.constants.TableType;
+import org.gwtbootstrap3.client.ui.html.Div;
 
 /**
  * @author Joshua Godi
@@ -61,8 +62,7 @@ public class DataGrid<T> extends com.google.gwt.user.cellview.client.DataGrid<T>
    *                    object should act as its own key
    */
   public DataGrid(int pageSize, ProvidesKey<T> keyProvider) {
-    super(pageSize, getDefaultResources(), keyProvider);
-    getTableBodyElement().getParentElement().addClassName(TableType.DEFAULT.getCssName());
+    this(pageSize, getDefaultResources(), keyProvider);
   }
 
   /**
@@ -73,8 +73,20 @@ public class DataGrid<T> extends com.google.gwt.user.cellview.client.DataGrid<T>
    * @param resources the resources to use for this widget
    */
   public DataGrid(int pageSize, DataGrid.Resources resources) {
-    super(pageSize, resources, null);
-    getTableBodyElement().getParentElement().addClassName(TableType.DEFAULT.getCssName());
+    this(pageSize, resources, null);
+  }
+
+  /**
+   * Constructs a table with the given page size, the specified
+   * {@link Resources}, and the given key provider.
+   *
+   * @param pageSize    the page size
+   * @param resources   the resources to use for this widget
+   * @param keyProvider an instance of ProvidesKey<T>, or null if the record
+   *                    object should act as its own key
+   */
+  public DataGrid(int pageSize, Resources resources, ProvidesKey<T> keyProvider) {
+    this(pageSize, resources, keyProvider, createDefaultLoadingIndicator(resources));
   }
 
   /**
@@ -102,6 +114,19 @@ public class DataGrid<T> extends com.google.gwt.user.cellview.client.DataGrid<T>
    */
   public DataGrid(ProvidesKey<T> keyProvider) {
     this(DEFAULT_PAGESIZE, keyProvider);
+  }
+
+  /**
+   * Create the default loading indicator using the loading image in the
+   * specified {@link Resources}.
+   *
+   * @param resources the resources containing the loading image
+   * @return a widget loading indicator
+   */
+  public static Widget createDefaultLoadingIndicator(Resources resources) {
+    Div spinner = new Div();
+    spinner.addStyleName("spinner-border text-secondary spinner-border-sm");
+    return spinner;
   }
 
   private static DataGrid.Resources getDefaultResources() {
@@ -138,11 +163,11 @@ public class DataGrid<T> extends com.google.gwt.user.cellview.client.DataGrid<T>
     }
   }
 
-  public void setCondensed(boolean condensed) {
-    if (condensed) {
-      addToDataGrid(TableType.CONDENSED);
+  public void setSmall(boolean small) {
+    if (small) {
+      addToDataGrid(TableType.SM);
     } else {
-      removeFromDataGrid(TableType.CONDENSED);
+      removeFromDataGrid(TableType.SM);
     }
   }
 
@@ -260,12 +285,12 @@ public class DataGrid<T> extends com.google.gwt.user.cellview.client.DataGrid<T>
 
     @Override
     public String dataGridHoveredRow() {
-      return "active";
+      return DUMMY;
     }
 
     @Override
     public String dataGridHoveredRowCell() {
-      return "active";
+      return DUMMY;
     }
 
     @Override
@@ -310,7 +335,7 @@ public class DataGrid<T> extends com.google.gwt.user.cellview.client.DataGrid<T>
 
     @Override
     public String dataGridSelectedRow() {
-      return "info";
+      return "table-active";
     }
 
     @Override

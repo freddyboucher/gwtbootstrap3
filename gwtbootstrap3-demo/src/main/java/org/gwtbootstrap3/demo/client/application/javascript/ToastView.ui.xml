@@ -1,0 +1,156 @@
+<!--
+  #%L
+  GwtBootstrap3
+  %%
+  Copyright (C) 2013 GwtBootstrap3
+  %%
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  #L%
+  -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui"
+    xmlns:b="urn:import:org.gwtbootstrap3.client.ui" xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html"
+    xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
+  <html:Div>
+    <b:Heading size="H1" text="Toasts"/>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
+        <b:Toast title="Bootstrap" show="true">
+          <html:Text text="Hello, world! This is a toast message."/>
+        </b:Toast>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Toast title="Bootstrap" show="true">\n
+\s<html:Text text=" Hello, world! This is a toast message."/>\n
+</b:Toast>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Live example"/>
+      <b:CardBody>
+        <b:Button type="PRIMARY" ui:field="showToastBtn" addStyleNames="mb-3">Click to show toast</b:Button>
+        <b:Toast title="Bootstrap" ui:field="toast">
+          <html:Text text="Hello, world! This is a toast message."/>
+        </b:Toast>
+      </b:CardBody>
+      <b:CardFooter>
+        <b:Heading size="H4" text="UiBinder"/>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Button type="PRIMARY" ui:field="showToastBtn" addStyleNames="mb-3">Click to show toast</b:Button>\n
+<b:Toast title="Bootstrap" ui:field="toast">\n
+\s<html:Text text="Hello, world! This is a toast message."/>\n
+</b:Toast>
+        ]]></d:PrettyPre>
+        <b:Heading size="H4" text="Java code"/>
+        <d:PrettyPre addStyleNames="lang-java"><![CDATA[
+showToastBtn.addClickHandler(event -> toast.show());
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Colors"/>
+      <b:CardBody addStyleNames="d-flex flex-wrap gap-2">
+        <b:Toast title="Bootstrap" show="true">
+          <html:Text text="Hello, world! This is a toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="PRIMARY">
+          <html:Text text="Hello, world! This is a PRIMARY toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="SECONDARY">
+          <html:Text text="Hello, world! This is a SECONDARY toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="SUCCESS">
+          <html:Text text="Hello, world! This is a SUCCESS toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="DANGER">
+          <html:Text text="Hello, world! This is a DANGER toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="WARNING">
+          <html:Text text="Hello, world! This is a WARNING toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="INFO">
+          <html:Text text="Hello, world! This is a INFO toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="LIGHT">
+          <html:Text text="Hello, world! This is a LIGHT toast message."/>
+        </b:Toast>
+        <b:Toast title="Bootstrap" show="true" textBgColor="DARK">
+          <html:Text text="Hello, world! This is a DARK toast message."/>
+        </b:Toast>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Toast title="Bootstrap" show="true">\n
+\s<html:Text text="Hello, world! This is a toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="PRIMARY">\n
+\s<html:Text text="Hello, world! This is a PRIMARY toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="SECONDARY">\n
+\s<html:Text text="Hello, world! This is a SECONDARY toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="SUCCESS">\n
+\s<html:Text text="Hello, world! This is a SUCCESS toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="DANGER">\n
+\s<html:Text text="Hello, world! This is a DANGER toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="WARNING">\n
+\s<html:Text text="Hello, world! This is a WARNING toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="INFO">\n
+\s<html:Text text="Hello, world! This is a INFO toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="LIGHT">\n
+\s<html:Text text="Hello, world! This is a LIGHT toast message."/>\n
+</b:Toast>\n
+<b:Toast title="Bootstrap" show="true" textBgColor="DARK">\n
+\s<html:Text text="Hello, world! This is a DARK toast message."/>\n
+</b:Toast>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Stacking"/>
+      <b:CardBody>
+        <b:Button type="PRIMARY" ui:field="addToastBtn">Click to add toast</b:Button>
+      </b:CardBody>
+      <b:CardFooter>
+        <b:Heading size="H4" text="UiBinder"/>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Button type="PRIMARY" ui:field="addToastBtn">Click to add toast</b:Button>
+        ]]></d:PrettyPre>
+        <b:Heading size="H4" text="Java code"/>
+        <d:PrettyPre addStyleNames="lang-java"><![CDATA[
+ToastContainer toastContainer = new ToastContainer();\n
+toastContainer.addStyleName("position-fixed bottom-0 end-0 p-3");\n
+RootPanel.get().add(toastContainer);\n
+addToastBtn.addClickHandler(event -> {\n
+\sToast _toast = new Toast("Bootstrap", "Hello, world! This is a toast message.");\n
+\s_toast.addHiddenHandler(evt -> _toast.removeFromParent());\n
+\s_toast.setAutohide(false);\n
+\s_toast.show();\n
+\stoastContainer.add(_toast);\n
+});
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+  </html:Div>
+
+</ui:UiBinder>

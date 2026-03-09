@@ -20,8 +20,8 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_TICK;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectBase.SelectJQuery.$;
+import com.google.gwt.event.logical.shared.ValueChangeEvent;
+import java.util.Objects;
 
 /**
  * Standard select box.
@@ -38,33 +38,16 @@ public class Select extends SelectBase<String> {
     return false;
   }
 
-  /**
-   * Set to <code>true</code> to show check mark icon on
-   * standard select boxes.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param showTick
-   */
-  public void setShowTick(boolean showTick) {
-    if (showTick) {
-      attrMixin.setAttribute(SHOW_TICK, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(SHOW_TICK);
-    }
-  }
-
   @Override
   public String getValue() {
-    return selectElement.getValue();
+    Option option = getSelectedOption();
+    return option != null ? option.getValue() : selectElement.value;
   }
 
   @Override
   protected void setSelectedValue(String value) {
-    selectElement.setValue(value);
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.RENDER);
-    }
+    selectElement.value = value;
+    updateTextBoxPlaceholder();
   }
 
   /**
@@ -72,13 +55,16 @@ public class Select extends SelectBase<String> {
    *
    * @return the selected items list
    */
-  public Option getSelectedItem() {
-    int selectedIndex = selectElement.getSelectedIndex();
-    return selectedIndex != -1 ? getItems().get(selectedIndex) : null;
+  public Option getSelectedOption() {
+    return optionStream(false).filter(Option::isSelected).findFirst().orElse(null);
   }
 
-  @Override
-  public void setTitle(String title) {
-    throw new UnsupportedOperationException("Cannot set title on a Select");
+  public void setValueIfExist(String value, boolean fireEvents) {
+    if (optionStream(false).anyMatch(option -> Objects.equals(option.getValue(), value))) {
+      setSelectedValue(value);
+      if (fireEvents) {
+        ValueChangeEvent.fire(this, value);
+      }
+    }
   }
 }

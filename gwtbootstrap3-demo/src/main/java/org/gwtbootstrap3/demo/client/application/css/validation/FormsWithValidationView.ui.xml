@@ -22,47 +22,18 @@
     xmlns:b2="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:b3="urn:import:org.gwtbootstrap3.extras.toggleswitch.client.ui"
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
   <ui:with field="nameTokens" type="org.gwtbootstrap3.demo.client.place.NameTokens"/>
-  <ui:style>
-    .footer button {
-      margin-right: 5px;
-    }
-
-    .resultHeader {
-      text-decoration: underline;
-    }
-
-    .resultBody {
-      color: blue;
-    }
-
-    .validateBtn, .validateBtnNext {
-      width: 80px;
-    }
-
-    .validateBtnNext {
-      margin-left: 5px;
-    }
-
-    .hr {
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-    }
-  </ui:style>
   <html:Div>
-    <b:PageHeader text="Forms with Validation"/>
-    <b:Form ui:field="form">
-      <b:Panel>
-        <b:PanelHeader>
-          <b:Heading size="H3" text="Input Validators"/>
-        </b:PanelHeader>
-        <b:PanelBody>
-          <b:Row addStyleNames="{style.hr}">
+    <b:Heading size="H1" text="Forms with Validation"/>
+    <b:Card>
+      <b:Form ui:field="form">
+        <b:CardHeader size="H3" text="Input Validators"/>
+        <b:CardBody>
+          <b:Row>
             <b:Column size="SM_6">
-              <b:FormGroup>
+              <b:html.Div>
                 <b:FormLabel for="validateOnBlur">Submit On Enter:&#160;</b:FormLabel>
                 <b3:ToggleSwitch ui:field="submitOnEnterToggle" size="MINI" value="true"/>
-              </b:FormGroup>
+              </b:html.Div>
             </b:Column>
             <b:Column size="SM_6">
               <b:Heading size="H5" text="Submit On Enter"/>
@@ -75,12 +46,13 @@ form.setSubmitOnEnter(true);
                          ]]></d:PrettyPre>
             </b:Column>
           </b:Row>
-          <b:Row addStyleNames="{style.hr}">
+          <html:Hr/>
+          <b:Row>
             <b:Column size="SM_6">
-              <b:FormGroup>
+              <b:html.Div>
                 <b:FormLabel for="validateOnBlur">Validate on Blur:&#160;</b:FormLabel>
                 <b3:ToggleSwitch ui:field="validateOnBlurToggle" size="MINI" value="true"/>
-              </b:FormGroup>
+              </b:html.Div>
             </b:Column>
             <b:Column size="SM_6">
               <b:Heading size="H5" text="Validate on Blur"/>
@@ -93,15 +65,16 @@ input.setValidateOnBlur(true);
                          ]]></d:PrettyPre>
             </b:Column>
           </b:Row>
-          <b:Row addStyleNames="{style.hr}">
+          <html:Hr/>
+          <b:Row>
             <b:Column size="SM_6">
-              <b:FormGroup>
+              <b:html.Div>
                 <b:FormLabel for="allowBlank" showRequiredIndicator="true">Allow Blank
                   Validator
                 </b:FormLabel>
-                <b:InlineHelpBlock iconType="EXCLAMATION_TRIANGLE"/>
                 <b:TextBox ui:field="allowBlankTextBox" allowBlank="false" validateOnBlur="true"/>
-              </b:FormGroup>
+                <b:Feedback/>
+              </b:html.Div>
             </b:Column>
             <b:Column size="SM_6">
               <b:Heading size="H5" text="Java Code"/>
@@ -114,13 +87,14 @@ input.setAllowBlank(true);
                          ]]></d:PrettyPre>
             </b:Column>
           </b:Row>
+          <html:Hr/>
           <b:Row>
             <b:Column size="SM_6">
-              <b:FormGroup>
+              <b:html.Div>
                 <b:FormLabel for="allowBlank" showRequiredIndicator="true">Custom Validator</b:FormLabel>
-                <b:InlineHelpBlock iconType="EXCLAMATION_TRIANGLE"/>
                 <b:TextBox ui:field="yesNoTextBox" allowBlank="false" validateOnBlur="true"/>
-              </b:FormGroup>
+                <b:Feedback/>
+              </b:html.Div>
             </b:Column>
             <b:Column size="SM_6">
               <b:Heading size="H5" text="Java Code"/>
@@ -130,7 +104,7 @@ yesNoTextBox.addValidator(new Validator() {\n
 \s\spublic List<EditorError> validate(Editor editor, Object value) {\n
 \s\s\s\sList<EditorError> result = new ArrayList<EditorError>();\n
 \s\s\s\sString valueStr = value == null ? "" : value.toString();\n
-\s\s\s\sif (!("Yes".equalsIgnoreCase(valueStr)\n 
+\s\s\s\sif (!("Yes".equalsIgnoreCase(valueStr)\n
 \s\s\s\s\s\s|| "No".equalsIgnoreCase(valueStr))) {\n
 \s\s\s\s\s\sresult.add(new BasicEditorError(yesNoTextBox, value, "Must be \"Yes\" or \"No\""));\n
 \s\s\s\s}\n
@@ -140,12 +114,12 @@ yesNoTextBox.addValidator(new Validator() {\n
                          ]]></d:PrettyPre>
             </b:Column>
           </b:Row>
-        </b:PanelBody>
-        <b:PanelFooter>
+        </b:CardBody>
+        <b:CardFooter>
           <b:Row>
             <b:Column size="SM_6">
-              <b:Button addStyleNames="{style.validateBtn}" ui:field="formValidateButton" text="Validate"/>
-              <b:Button addStyleNames="{style.validateBtnNext}" ui:field="formResetButton" text="Reset"/>
+              <b:Button type="PRIMARY" ui:field="formValidateButton" text="Validate"/>
+              <b:Button type="DANGER" ui:field="formResetButton" text="Reset" margin="MS_2"/>
             </b:Column>
             <b:Column size="SM_6">
               <b:Heading size="H5" text="Java Code"/>
@@ -161,35 +135,31 @@ public void onFormValidateClick(ClickEvent event) {\n
                          ]]></d:PrettyPre>
             </b:Column>
           </b:Row>
-        </b:PanelFooter>
-      </b:Panel>
-    </b:Form>
+        </b:CardFooter>
+      </b:Form>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="JSR-303 Bean Validation"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:Column size="SM_6">
-          <b:Panel>
-            <b:PanelHeader>
-              <b:Heading size="H3" text="Login"/>
-            </b:PanelHeader>
-            <b:PanelBody ui:field="body"/>
-            <b:PanelFooter addStyleNames="{style.footer}">
-              <b:Button type="PRIMARY" ui:field="loginButton">Login</b:Button>
-              <b:Button type="DANGER" ui:field="resetButton">Reset</b:Button>
-            </b:PanelFooter>
-          </b:Panel>
-        </b:Column>
-        <b:Column size="SM_6">
-          <b:Heading size="H4" addStyleNames="{style.resultHeader}" text="Login Result"/>
-          <g:HTMLPanel>
-            <div class="{style.resultBody}" ui:field="result"/>
-          </g:HTMLPanel>
-        </b:Column>
-      </b:PanelBody>
-      <b:PanelFooter>
+    <b:Card>
+      <b:CardHeader size="H3" text="JSR-303 Bean Validation"/>
+      <b:CardBody>
+        <b:Row>
+          <b:Column size="SM_6">
+            <b:Card>
+              <b:CardHeader size="H3" text="Login"/>
+              <b:CardBody ui:field="body"/>
+              <b:CardFooter>
+                <b:Button type="PRIMARY" ui:field="loginButton">Login</b:Button>
+                <b:Button type="DANGER" ui:field="resetButton" margin="MS_2">Reset</b:Button>
+              </b:CardFooter>
+            </b:Card>
+          </b:Column>
+          <b:Column size="SM_6">
+            <b:Heading size="H4" text="Login Result"/>
+            <html:Paragraph ui:field="result" textColor="PRIMARY"/>
+          </b:Column>
+        </b:Row>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H5" text="Bean with JSR-303 validation annotations:"/>
         <d:PrettyPre addStyleNames="lang-java"><![CDATA[
 public class Credentials implements Serializable {\n\n
@@ -254,16 +224,16 @@ public class CredentialsEditor extends Composite implements Editor<Credentials> 
         <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
 <b:Form>\n
 \s\s<b:FieldSet>\n
-\s\s\s\s<b:FormGroup>\n
+\s\s\s\s<b:html.Div>\n
 \s\s\s\s\s\s<b:FormLabel for="username">User</b:FormLabel>\n
 \s\s\s\s\s\s<b:InlineHelpBlock iconType="EXCLAMATION_TRIANGLE" />\n
 \s\s\s\s\s\s<b:TextBox b:id="username" ui:field="username" />\n
-\s\s\s\s</b:FormGroup>\n
-\s\s\s\s<b:FormGroup>\n
+\s\s\s\s</b:html.Div>\n
+\s\s\s\s<b:html.Div>\n
 \s\s\s\s\s\s<b:FormLabel for="password">Password</b:FormLabel>\n
 \s\s\s\s\s\s<b:InlineHelpBlock iconType="EXCLAMATION_TRIANGLE" />\n
 \s\s\s\s\s\s<b:Input type="PASSWORD" ui:field="password" b:id="password" />\n
-\s\s\s\s</b:FormGroup>\n
+\s\s\s\s</b:html.Div>\n
 \s\s</b:FieldSet>\n
 </b:Form>\n
                     ]]></d:PrettyPre>
@@ -312,14 +282,12 @@ public class FormsWithValidationView extends Composite {
 \s\s}\n\n
 }
                      ]]></d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Validation Messages"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Validation Messages"/>
+      <b:CardBody>
         <b2:Text>Validation messages can be customized by creating a custom ValidatorMessageMixin. The
           following example utilizes the javax.validation style messages:
         </b2:Text>
@@ -353,13 +321,11 @@ public class CustomValidationMixin extends ValidatorMessageMixin {\n\n
 \s\s<when-type-is class="org.gwtbootstrap3.client.ui.form.validator.ValidatorMessageMixin" />\n
 </replace-with>\n
                     ]]></d:PrettyPre>
-      </b:PanelBody>
-    </b:Panel>
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Validation Messages - i18N Localization"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+      </b:CardBody>
+    </b:Card>
+    <b:Card>
+      <b:CardHeader size="H3" text="Validation Messages - i18N Localization"/>
+      <b:CardBody>
         <g:HTMLPanel>
           Localization can be accomplished by adding ValidationMessages_{locale}.properties files in
           the
@@ -376,10 +342,10 @@ public class CustomValidationMixin extends ValidatorMessageMixin {\n\n
           This page has enabled the english and french locales for validation messages only. Try it out:
           <br/>
           <br/>
-          <a class="btn btn-default" href="?locale=en#{nameTokens.getFormsWithValidation}">English</a>
-          <a class="btn btn-default" href="?locale=fr#{nameTokens.getFormsWithValidation}">French</a>
+          <a class="btn btn-secondary" href="?locale=en#{nameTokens.getFormsWithValidation}">English</a>
+          <a class="btn btn-secondary" href="?locale=fr#{nameTokens.getFormsWithValidation}">French</a>
         </g:HTMLPanel>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
   </html:Div>
 </ui:UiBinder>

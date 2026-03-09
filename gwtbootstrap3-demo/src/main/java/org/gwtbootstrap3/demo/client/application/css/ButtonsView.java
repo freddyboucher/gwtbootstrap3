@@ -21,14 +21,9 @@ package org.gwtbootstrap3.demo.client.application.css;
  */
 
 import com.google.gwt.core.client.GWT;
-import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
-import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.uibinder.client.UiHandler;
-import com.google.gwt.user.client.Timer;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
-import org.gwtbootstrap3.client.ui.Button;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 /**
  * @author Joshua Godi
@@ -39,22 +34,7 @@ public class ButtonsView extends Composite {
   interface Binder extends UiBinder<Widget, ButtonsView> {
   }
 
-  @UiField
-  Button button;
-
   public ButtonsView() {
     initWidget(BINDER.createAndBindUi(this));
-  }
-
-  @UiHandler("button")
-  public void onButtonClick(ClickEvent event) {
-    button.state().loading();
-
-    new Timer() {
-      @Override
-      public void run() {
-        button.state().reset();
-      }
-    }.schedule(2000);
   }
 }

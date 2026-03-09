@@ -61,24 +61,16 @@ public class TabPane extends Div implements HasActive {
    * @param fade true=fade content in/out, false=don't fade
    */
   public void setFade(boolean fade) {
-    if (fade) {
-      addStyleName(Styles.FADE);
-    } else {
-      removeStyleName(Styles.FADE);
-    }
+    setStyleName(Styles.FADE, fade);
   }
 
   /**
-   * When using fade, but set the first tabpane with in="true" to work properly
+   * When using fade, but set the first tabpane with show="true" to work properly
    *
-   * @param in whether or not the first tab pane will be faded properly
+   * @param show whether or not the first tab pane will be faded properly
    */
-  public void setIn(boolean in) {
-    if (in) {
-      addStyleName(Styles.IN);
-    } else {
-      removeStyleName(Styles.IN);
-    }
+  public void setShow(boolean show) {
+    setStyleName(Styles.SHOW, show);
   }
 
   /**

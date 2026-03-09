@@ -27,7 +27,6 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  * @author Joshua Godi
  */
 public enum Trigger implements Type, Style.HasCssName {
-  DEFAULT(""),
   CLICK("click"),
   HOVER("hover"),
   FOCUS("focus"),
@@ -45,6 +44,6 @@ public enum Trigger implements Type, Style.HasCssName {
   }
 
   public static Trigger fromStyleName(String styleName) {
-    return EnumHelper.fromStyleName(styleName, Trigger.class, DEFAULT);
+    return EnumHelper.fromStyleName(styleName, Trigger.class, null);
   }
 }

@@ -29,7 +29,6 @@ import com.google.gwt.user.client.ui.UIObject;
 import java.util.ArrayList;
 import jsinterop.base.Js;
 import jsinterop.base.JsPropertyMap;
-import org.gwtbootstrap3.client.shared.js.JQuery;
 import org.gwtbootstrap3.extras.animate.client.ui.constants.Animation;
 
 /**
@@ -238,13 +237,12 @@ public class Animate {
       if (count >= 0) {
 
         styleSheet += "-webkit-animation-iteration-count: " + count + ";" + "-moz-animation-iteration-count:" + count + ";" +
-                          "-ms-animation-iteration-count:" + count + ";" + "-o-animation-iteration-count:" + count + ";" +
-                          "animation-iteration-count:" + count + ";";
+            "-ms-animation-iteration-count:" + count + ";" + "-o-animation-iteration-count:" + count + ";" + "animation-iteration-count:" +
+            count + ";";
       } else {
 
         styleSheet += "-webkit-animation-iteration-count: infinite;" + "-moz-animation-iteration-count: infinite;" +
-                          "-ms-animation-iteration-count: infinite;" + "-o-animation-iteration-count: infinite;" +
-                          "animation-iteration-count: infinite;";
+            "-ms-animation-iteration-count: infinite;" + "-o-animation-iteration-count: infinite;" + "animation-iteration-count: infinite;";
       }
 
       // if not default (any negative -> use default)
@@ -290,7 +288,7 @@ public class Animate {
     if (widget != null && animation != null) {
       Element element = widget.getElement();
       $(element).one("webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend", JsPropertyMap.of("elem", element),
-          (event, param1) -> ((JQuery) Js.asPropertyMap(event).getAsAny("data").asPropertyMap().getAsAny("elem").cast()).removeClass(
+          (event, param1) -> ((Element) Js.asPropertyMap(event).getAsAny("data").asPropertyMap().getAsAny("elem").cast()).removeClassName(
               animation));
     }
   }

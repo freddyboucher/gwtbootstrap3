@@ -20,9 +20,11 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.base.HasJustified;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.Toggle;
 import org.gwtbootstrap3.client.ui.html.UnorderedList;
 
 /**
@@ -41,15 +43,19 @@ public class Nav extends UnorderedList implements HasJustified {
 
   @Override
   public void setJustified(boolean justified) {
-    if (justified) {
-      addStyleName(Styles.NAV_JUSTIFIED);
-    } else {
-      removeStyleName(Styles.NAV_JUSTIFIED);
-    }
+    setStyleName(Styles.NAV_JUSTIFIED, justified);
   }
 
   @Override
   public boolean isJustified() {
     return StyleHelper.containsStyle(getStyleName(), Styles.NAV_JUSTIFIED);
+  }
+
+  @Override
+  public void add(Widget child) {
+    super.add(child);
+    if (child instanceof AnchorNavItem) {
+      ((AnchorNavItem) child).setDataToggle(Toggle.TAB);
+    }
   }
 }

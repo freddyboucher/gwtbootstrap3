@@ -28,9 +28,9 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  */
 public enum InputSize implements Size, Style.HasCssName {
 
-  LARGE("input-lg"),
+  LARGE("form-control-lg"),
   DEFAULT(""),
-  SMALL("input-sm");
+  SMALL("form-control-sm");
 
   private final String cssClass;
 

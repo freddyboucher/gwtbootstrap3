@@ -55,18 +55,18 @@ public class Pagination extends UnorderedList implements HasResponsiveness, HasP
     return PaginationSize.fromStyleName(getStyleName());
   }
 
-  public AnchorListItem addPreviousLink() {
-    AnchorListItem listItem = new AnchorListItem();
-    listItem.setIcon(IconType.ANGLE_DOUBLE_LEFT);
-    insert(listItem, 0);
-    return listItem;
+  public PageItem addPreviousLink() {
+    PageItem pageItem = new PageItem();
+    pageItem.setIcon(IconType._CHEVRON_DOUBLE_LEFT);
+    insert(pageItem, 0);
+    return pageItem;
   }
 
-  public AnchorListItem addNextLink() {
-    AnchorListItem listItem = new AnchorListItem();
-    listItem.setIcon(IconType.ANGLE_DOUBLE_RIGHT);
-    add(listItem);
-    return listItem;
+  public PageItem addNextLink() {
+    PageItem pageItem = new PageItem();
+    pageItem.setIcon(IconType._CHEVRON_DOUBLE_RIGHT);
+    add(pageItem);
+    return pageItem;
   }
 
   /**
@@ -88,7 +88,7 @@ public class Pagination extends UnorderedList implements HasResponsiveness, HasP
       return;
     }
 
-    AnchorListItem prev = addPreviousLink();
+    PageItem prev = addPreviousLink();
     prev.addClickHandler(event -> {
       pager.previousPage();
       updatePaginationState(pager);
@@ -97,20 +97,20 @@ public class Pagination extends UnorderedList implements HasResponsiveness, HasP
 
     for (int i = 0; i < pager.getPageCount(); i++) {
       int display = i + 1;
-      AnchorListItem page = new AnchorListItem(String.valueOf(display));
-      page.addClickHandler(event -> {
+      PageItem pageItem = new PageItem(String.valueOf(display));
+      pageItem.addClickHandler(event -> {
         pager.setPage(display - 1);
         updatePaginationState(pager);
       });
 
       if (i == pager.getPage()) {
-        page.setActive(true);
+        pageItem.setActive(true);
       }
 
-      add(page);
+      add(pageItem);
     }
 
-    AnchorListItem next = addNextLink();
+    PageItem next = addNextLink();
     next.addClickHandler(event -> {
       pager.nextPage();
       updatePaginationState(pager);
@@ -129,17 +129,29 @@ public class Pagination extends UnorderedList implements HasResponsiveness, HasP
 
     for (int i = 0; i < getWidgetCount(); i++) {
       if (i == 0) { //previous button
-        ((AnchorListItem) getWidget(i)).setEnabled(pager.hasPreviousPage());
+        ((PageItem) getWidget(i)).setEnabled(pager.hasPreviousPage());
       } else if (i == getWidgetCount() - 1) { //next button
-        ((AnchorListItem) getWidget(i)).setEnabled(pager.hasNextPage());
+        ((PageItem) getWidget(i)).setEnabled(pager.hasNextPage());
       } else {
         int index = i - 1;
         if (index == pager.getPage()) {
-          ((AnchorListItem) getWidget(i)).setActive(true);
+          ((PageItem) getWidget(i)).setActive(true);
         } else {
-          ((AnchorListItem) getWidget(i)).setActive(false);
+          ((PageItem) getWidget(i)).setActive(false);
         }
       }
+    }
+  }
+
+  public static class PageItem extends AnchorListItem {
+    public PageItem() {
+      this(null);
+    }
+
+    public PageItem(String text) {
+      super(text);
+      setStyleName(Styles.PAGE_ITEM);
+      anchor.setStyleName(Styles.PAGE_LINK);
     }
   }
 }

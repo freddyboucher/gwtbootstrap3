@@ -20,142 +20,253 @@ package org.gwtbootstrap3.extras.select.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.CONTAINER;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DROPDOWN_ALIGN_RIGHT;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.DROPUP_AUTO;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.HEADER;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.HIDE_DISABLED;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH_NORMALIZE;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH_PLACEHOLDER;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.LIVE_SEARCH_STYLE;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.MOBILE;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.NONE_SELECTED_TEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SELECT_ON_TAB;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_CONTENT;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_ICON;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SHOW_SUBTEXT;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.SIZE;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.STYLE;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.STYLE_BASE;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.WIDTH;
-import static org.gwtbootstrap3.extras.select.client.ui.CoreOptions.WINDOW_PADDING;
-import static org.gwtbootstrap3.extras.select.client.ui.SelectBase.SelectJQuery.$;
-
-import com.google.gwt.core.client.ScriptInjector;
-import com.google.gwt.dom.client.Document;
+import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.dom.client.Element;
-import com.google.gwt.dom.client.OptionElement;
-import com.google.gwt.dom.client.SelectElement;
+import com.google.gwt.dom.client.StyleInjector;
 import com.google.gwt.editor.client.IsEditor;
 import com.google.gwt.editor.client.LeafValueEditor;
 import com.google.gwt.editor.client.adapters.TakesValueEditor;
+import com.google.gwt.event.dom.client.KeyCodes;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.logical.shared.ValueChangeHandler;
 import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.user.client.ui.Focusable;
 import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasValue;
-import com.google.gwt.user.client.ui.IsWidget;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.gwt.user.client.ui.impl.FocusImpl;
-import elemental2.core.Global;
-import elemental2.core.JsArray;
+import elemental2.dom.DOMRect;
+import elemental2.dom.DomGlobal;
+import elemental2.dom.EventListener;
+import elemental2.dom.HTMLInputElement;
+import elemental2.dom.HTMLSelectElement;
+import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
-import jsinterop.annotations.JsMethod;
-import jsinterop.annotations.JsOverlay;
-import jsinterop.annotations.JsPackage;
-import jsinterop.annotations.JsType;
-import org.gwtbootstrap3.client.shared.js.JQuery;
-import org.gwtbootstrap3.client.ui.base.ComplexWidget;
+import jsinterop.base.Js;
+import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.ui.DropDown;
+import org.gwtbootstrap3.client.ui.DropDownMenu;
+import org.gwtbootstrap3.client.ui.TextBox;
+import org.gwtbootstrap3.client.ui.base.HasPlaceholder;
 import org.gwtbootstrap3.client.ui.base.HasSize;
-import org.gwtbootstrap3.client.ui.base.HasType;
-import org.gwtbootstrap3.client.ui.base.mixin.AttributeMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
-import org.gwtbootstrap3.client.ui.constants.ButtonSize;
-import org.gwtbootstrap3.client.ui.constants.ButtonType;
+import org.gwtbootstrap3.client.ui.base.HasValidation;
+import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.InputSize;
 import org.gwtbootstrap3.client.ui.constants.Styles;
-import org.gwtbootstrap3.extras.select.client.ui.constants.DropdownAlignRight;
-import org.gwtbootstrap3.extras.select.client.ui.constants.LiveSearchStyle;
-import org.gwtbootstrap3.extras.select.client.ui.constants.MenuSize;
-import org.gwtbootstrap3.extras.select.client.ui.constants.SelectStyles;
-import org.gwtbootstrap3.extras.select.client.ui.constants.SelectWidth;
-import org.gwtbootstrap3.extras.select.client.ui.event.HasAllSelectHandlers;
-import org.gwtbootstrap3.extras.select.client.ui.event.HiddenEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.HiddenHandler;
-import org.gwtbootstrap3.extras.select.client.ui.event.HideEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.HideHandler;
-import org.gwtbootstrap3.extras.select.client.ui.event.LoadedEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.LoadedHandler;
-import org.gwtbootstrap3.extras.select.client.ui.event.RefreshedEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.RefreshedHandler;
-import org.gwtbootstrap3.extras.select.client.ui.event.RenderedEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.RenderedHandler;
-import org.gwtbootstrap3.extras.select.client.ui.event.ShowEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.ShowHandler;
-import org.gwtbootstrap3.extras.select.client.ui.event.ShownEvent;
-import org.gwtbootstrap3.extras.select.client.ui.event.ShownHandler;
+import org.gwtbootstrap3.client.ui.constants.Validation;
 
 /**
- * Bootstrap select widget base
+ * Select widget base
  *
  * @param <T> select value type
  * @author Xiaodong Sun
- * @see http://silviomoreto.github.io/bootstrap-select/
  */
-public abstract class SelectBase<T> extends ComplexWidget
-    implements HasValue<T>, HasEnabled, Focusable, HasType<ButtonType>, HasSize<ButtonSize>, IsEditor<LeafValueEditor<T>>,
-                   HasAllSelectHandlers<T> {
+public abstract class SelectBase<T> extends DropDown
+    implements HasValue<T>, HasEnabled, Focusable, HasSize<InputSize>, IsEditor<LeafValueEditor<T>>, HasPlaceholder,
+    HasValidation<Validation> {
 
+  public static final String SELECT_HAS_VALUE = "select-has-value";
   private LeafValueEditor<T> editor;
-  private ButtonType type;
-  private ButtonSize size;
+  protected final HTMLSelectElement selectElement;
+  protected final TextBox textBox;
+  protected final DropDownMenu dropDownMenu;
+  protected final EventListener onresizeFn;
 
-  /**
-   * Default language: {@link SelectLanguage#EN}
-   */
-  private static final SelectLanguage DEFAULT_LANGUAGE = SelectLanguage.EN;
-
-  /**
-   * Language; defaults to {@value #DEFAULT_LANGUAGE}
-   */
-  private SelectLanguage language = DEFAULT_LANGUAGE;
-
-  protected final SelectElement selectElement;
-  protected final AttributeMixin<SelectBase<T>> attrMixin = new AttributeMixin<>(this);
-  private final EnabledMixin<SelectBase<T>> enabledMixin = new EnabledMixin<>(this);
-  private final FocusImpl focusImpl = FocusImpl.getFocusImplForWidget();
-
-  /**
-   * Initialize options
-   */
-  protected final CoreOptions coreOptions = CoreOptions.newCoreOptions();
-
-  protected SelectBase() {
-    selectElement = Document.get().createSelectElement();
-    setElement(selectElement);
-    setStyleName(SelectStyles.SELECT_PICKER);
-    setBtnGroup(false);
+  static {
+    StyleInjector.inject("." + SELECT_HAS_VALUE + "::placeholder{color:var(--bs-body-color);}");
   }
 
-  /**
-   * Sets the text that is displayed when a multiple select
-   * has no selected options.<br>
-   * <br>
-   * Defaults to <code>Nothing Selected</code>.
-   *
-   * @param noneSelectedText
-   */
-  public void setNoneSelectedText(String noneSelectedText) {
-    if (noneSelectedText != null) {
-      attrMixin.setAttribute(NONE_SELECTED_TEXT, noneSelectedText);
-    } else {
-      attrMixin.removeAttribute(NONE_SELECTED_TEXT);
+  protected SelectBase() {
+    selectElement = Js.cast(DomGlobal.document.createElement("select"));
+    selectElement.multiple = isMultiple();
+    textBox = new TextBox() {
+      protected String initialPlaceholder;
+
+      @Override
+      public void setPlaceholder(String placeHolder) {
+        super.setPlaceholder(placeHolder);
+        initialPlaceholder = placeHolder;
+      }
+
+      @Override
+      public String getPlaceholder() {
+        return initialPlaceholder;
+      }
+    };
+    textBox.setAutoComplete(false);
+    textBox.getElement().setAttribute("data-bs-toggle", "dropdown");
+    textBox.setStyleName(Styles.FORM_SELECT);
+    dropDownMenu = new DropDownMenu();
+    dropDownMenu.addStyleName("overflow-y-auto");
+    dropDownMenu.getElement().getStyle().setProperty("minWidth", "100%");
+    // 1030 matches .fixed-top z-index
+    dropDownMenu.getElement().getStyle().setZIndex(1030);
+    onresizeFn = evt -> {
+      DOMRect boundingClientRect = Js.<HTMLInputElement>cast(textBox.getElement()).getBoundingClientRect();
+      dropDownMenu.getElement().getStyle().setPropertyPx("maxWidth", (int) (DomGlobal.window.innerWidth - boundingClientRect.left - 1));
+      int bottomMaxHeight = (int) (DomGlobal.window.innerHeight - 1 - boundingClientRect.bottom);
+      int topMaxHeight = (int) boundingClientRect.top - 1;
+      dropDownMenu.getElement().getStyle().setPropertyPx("maxHeight", Math.max(bottomMaxHeight, topMaxHeight));
+      setStyleName("dropup", topMaxHeight > bottomMaxHeight);
+      asBootstrapDropdown().update();
+    };
+    super.add(textBox);
+    super.add(dropDownMenu);
+    asHTMLElement().addEventListener("hide.bs.dropdown", evt -> {
+      // clicking inside the textBox to move the text cursor should NOT close the dropdown
+      if (DomGlobal.document.activeElement == Js.cast(textBox.getElement()) && !getElement().equals(evt.target)) {
+        evt.preventDefault();
+      } else {
+        Scheduler.get().scheduleDeferred(() -> {
+          // when we type inside the textBox, in order to refresh the Dropdown menu options, we hide the Dropdown but instantly show it
+          // again so since we are in a deferred ScheduledCommand, the Dropdown will already be shown. In the other cases we want to
+          // execute the ScheduledCommand to reset the textBox
+          if (!dropDownMenu.isShow()) {
+            textBox.setText("");
+            updateTextBoxPlaceholder();
+          }
+        });
+      }
+    });
+    asHTMLElement().addEventListener("show.bs.dropdown", evt -> {
+      onresizeFn.handleEvent(null);
+      if (textBox.getText().isEmpty()) {
+        optionStream(false).forEach(option -> {
+          option.setSelected(option.isSelected(), false);
+          option.setCurrent(false, false);
+          option.setVisible(true);
+          option.getSpan().setText(option.getText());
+        });
+      } else {
+        optionStream(false).forEach(option -> {
+          option.setSelected(option.isSelected(), false);
+          option.setCurrent(false, false);
+          option.refreshEnabled();
+          option.highlight(textBox.getText());
+        });
+      }
+      setCurrentFirstOption();
+    });
+    textBox.addKeyUpHandler(event -> {
+      switch (event.getNativeKeyCode()) {
+        case KeyCodes.KEY_LEFT:
+        case KeyCodes.KEY_RIGHT:
+        case KeyCodes.KEY_ALT:
+        case KeyCodes.KEY_CTRL:
+        case KeyCodes.KEY_END:
+        case KeyCodes.KEY_ESCAPE:
+        case KeyCodes.KEY_PAGEDOWN:
+        case KeyCodes.KEY_PAGEUP:
+        case KeyCodes.KEY_SHIFT:
+        case KeyCodes.KEY_HOME:
+        case KeyCodes.KEY_TAB:
+          break;
+        case KeyCodes.KEY_ENTER:
+          findCurrentOption().ifPresent(option -> {
+            option.setSelected(!isMultiple() || !option.isSelected(), true);
+            option.setCurrent(option.isSelected(), dropDownMenu.getElement().getOffsetHeight() != 0);
+            if (!isMultiple()) {
+              asBootstrapDropdown().hide();
+            }
+          });
+          break;
+        case KeyCodes.KEY_UP: {
+          if (dropDownMenu.isShow()) {
+            Optional<Option> activeOption = findCurrentOption();
+            if (activeOption.isPresent()) {
+              setCurrentPreviousOption();
+            } else {
+              setCurrentFirstOption();
+            }
+          } else {
+            asBootstrapDropdown().show();
+          }
+        }
+        break;
+        case KeyCodes.KEY_DOWN: {
+          if (dropDownMenu.isShow()) {
+            Optional<Option> activeOption = findCurrentOption();
+            if (activeOption.isPresent()) {
+              setCurrentNextOption();
+            } else {
+              setCurrentFirstOption();
+            }
+          } else {
+            asBootstrapDropdown().show();
+          }
+        }
+        break;
+        default:
+          // due to popper performance issue we cannot update the dropDownMenu while it's being shown
+          asBootstrapDropdown().hide();
+          asBootstrapDropdown().show();
+          break;
+      }
+    });
+    textBox.addKeyDownHandler(e -> {
+      switch (e.getNativeKeyCode()) {
+        case KeyCodes.KEY_TAB:
+          asBootstrapDropdown().hide();
+          break;
+        case KeyCodes.KEY_DOWN:
+        case KeyCodes.KEY_UP:
+          e.preventDefault();
+          break;
+      }
+    });
+    // Needed for tab navigation
+    textBox.addFocusHandler(event -> {
+      if (!hasDropdownMenuAsParent(event.getNativeEvent().getRelatedEventTarget())) {
+        Scheduler.get().scheduleDeferred(() -> {
+          if (!dropDownMenu.isShow()) {
+            asBootstrapDropdown().show();
+          }
+        });
+      }
+    });
+    textBox.addBlurHandler(event -> {
+      if (!hasDropdownMenuAsParent(event.getNativeEvent().getRelatedEventTarget())) {
+        Scheduler.get().scheduleDeferred(() -> {
+          if (dropDownMenu.isShow()) {
+            asBootstrapDropdown().hide();
+          }
+        });
+      }
+    });
+  }
+
+  private boolean hasDropdownMenuAsParent(Object obj) {
+    return dropDownMenu.getElement().equals(obj) || obj instanceof Element && hasDropdownMenuAsParent(((Element) obj).getParentElement());
+  }
+
+  private void setCurrentFirstOption() {
+    optionStream(true).findFirst().ifPresent(option -> option.setCurrent(true, dropDownMenu.getElement().getOffsetHeight() != 0));
+  }
+
+  private Optional<Option> findCurrentOption() {
+    return optionStream(true).filter(Option::isCurrent).findFirst();
+  }
+
+  private void setCurrentNextOption(Iterator<Option> iterator) {
+    while (iterator.hasNext()) {
+      Option option = iterator.next();
+      if (option.isCurrent() && iterator.hasNext()) {
+        option.setCurrent(false, false);
+        iterator.next().setCurrent(true, dropDownMenu.getElement().getOffsetHeight() != 0);
+        return;
+      }
     }
+  }
+
+  private void setCurrentNextOption() {
+    setCurrentNextOption(optionStream(true).iterator());
+  }
+
+  private void setCurrentPreviousOption() {
+    setCurrentNextOption(options(true).descendingIterator());
   }
 
   /**
@@ -165,33 +276,27 @@ public abstract class SelectBase<T> extends ComplexWidget
    */
   public abstract boolean isMultiple();
 
-  @Override
-  protected void onLoad() {
-    super.onLoad();
-    // Inject the language JS is necessary
-    if (language.getJs() != null && !language.isInjected()) {
-      ScriptInjector.fromString(language.getJs().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
-      language.setInjected(true);
-    }
-    // bootstrap-select requires the <select> to be attached to the DOM before the selectpicker() method is called on it.
-    $(this).selectpicker(coreOptions);
-    selectElement.getParentElement().insertFirst(selectElement.getParentElement().getElementsByTagName("button").getItem(0));
-    bindSelectEvents();
-  }
-
-  @Override
-  protected void onUnload() {
-    super.onUnload();
-    unbindSelectEvents();
-    $(this).selectpicker(SelectCommand.DESTROY);
-  }
+  protected Scheduler.ScheduledCommand scheduledCommand;
 
   @Override
   public void add(Widget child) {
     if (!(child instanceof Option) && !(child instanceof OptGroup)) {
       throw new IllegalArgumentException("Only Option or OptGroup widgets can be added");
     }
-    super.add(child);
+    dropDownMenu.add(child);
+    if (child instanceof Option) {
+      selectElement.appendChild(((Option) child).optionElement);
+    } else {
+      selectElement.appendChild(((OptGroup) child).optGroupElement);
+    }
+    // populateTextBox only once after adding all Options
+    if (scheduledCommand == null) {
+      scheduledCommand = () -> {
+        updateTextBoxPlaceholder();
+        scheduledCommand = null;
+      };
+      Scheduler.get().scheduleDeferred(scheduledCommand);
+    }
   }
 
   @Override
@@ -199,486 +304,56 @@ public abstract class SelectBase<T> extends ComplexWidget
     if (!(child instanceof Option) && !(child instanceof OptGroup)) {
       throw new IllegalArgumentException("Only Option or OptGroup widgets can be added");
     }
-    super.insert(child, beforeIndex);
-  }
-
-  /**
-   * Set the select language.
-   *
-   * @param language
-   */
-  public void setLanguage(SelectLanguage language) {
-    this.language = language == null ? DEFAULT_LANGUAGE : language;
-  }
-
-  /**
-   * Returns the select language.
-   *
-   * @return
-   */
-  public SelectLanguage getLanguage() {
-    return language;
-  }
-
-  /**
-   * Sets a container to which the select will be appended.
-   *
-   * @param container specific element or selector, e.g., "body", ".my-container"
-   */
-  public void setContainer(String container) {
-    if (container != null) {
-      attrMixin.setAttribute(CONTAINER, container);
+    dropDownMenu.insert(child, beforeIndex);
+    if (child instanceof Option) {
+      selectElement.insertBefore(((Option) child).optionElement, selectElement.childNodes.getAt(beforeIndex));
     } else {
-      attrMixin.removeAttribute(CONTAINER);
+      selectElement.append(((OptGroup) child).optGroupElement, selectElement.childNodes.getAt(beforeIndex));
+    }
+    // populateTextBox only once after adding all Options
+    if (scheduledCommand == null) {
+      scheduledCommand = () -> {
+        updateTextBoxPlaceholder();
+        scheduledCommand = null;
+      };
+      Scheduler.get().scheduleDeferred(scheduledCommand);
     }
   }
 
-  /**
-   * Sets the handler to get the text displayed when selectedTextFormat
-   * is <code>count</code> or <code>count > #</code>, or <code>null</code>
-   * to use the default text: <code>X of Y selected</code>.
-   *
-   * @param handler
-   */
-  public void setCountSelectedTextHandler(CountSelectedTextHandler handler) {
-    coreOptions.countSelectedText = handler;
-  }
-
-  public void setVirtualScroll(Object virtualScroll) {
-    coreOptions.virtualScroll = virtualScroll;
-  }
-
-  /**
-   * Sets the drop-down menu right alignment.<br>
-   * <br>
-   * Defaults to {@link DropdownAlignRight#FALSE}.
-   *
-   * @param dropdownAlignRight
-   * @see DropdownAlignRight
-   */
-  public void setDropdownAlignRight(DropdownAlignRight dropdownAlignRight) {
-    if (dropdownAlignRight != null) {
-      attrMixin.setAttribute(DROPDOWN_ALIGN_RIGHT, dropdownAlignRight.getValue());
+  protected void updateTextBoxPlaceholder() {
+    String placeholder;
+    List<Option> options = optionStream(false).filter(Option::isSelected).collect(Collectors.toList());
+    if (options.isEmpty()) {
+      placeholder = textBox.getPlaceholder() != null ? textBox.getPlaceholder() : "";
+      textBox.removeStyleName(SELECT_HAS_VALUE);
     } else {
-      attrMixin.removeAttribute(DROPDOWN_ALIGN_RIGHT);
+      placeholder = options.stream().map(Option::getText).collect(Collectors.joining(", "));
+      textBox.addStyleName(SELECT_HAS_VALUE);
     }
+    textBox.getElement().setAttribute(PLACEHOLDER, placeholder);
   }
 
-  /**
-   * Checks to see which has more room, above or below.
-   * If the drop-up has enough room to fully open normally,
-   * but there is more room above, the drop-up still opens
-   * normally. Otherwise, it becomes a drop-up.
-   * If dropupAuto is set to <code>false</code>, drop-ups
-   * must be called manually.<br>
-   * <br>
-   * Defaults to <code>true</code>.
-   *
-   * @param dropupAuto
-   */
-  public void setDropupAuto(boolean dropupAuto) {
-    if (!dropupAuto) {
-      attrMixin.setAttribute(DROPUP_AUTO, Boolean.toString(false));
-    } else {
-      attrMixin.removeAttribute(DROPUP_AUTO);
-    }
-  }
-
-  /**
-   * If drop-up auto is set to <code>false</code>, force to make
-   * the select a drop-up menu if set to <code>true</code>.
-   *
-   * @param forceDropup
-   * @see #setDropupAuto(boolean)
-   */
-  public void setForceDropup(boolean forceDropup) {
-    if (forceDropup) {
-      addStyleName(SelectStyles.DROPUP);
-    } else {
-      removeStyleName(SelectStyles.DROPUP);
-    }
-  }
-
-  public void setBtnGroup(boolean btnGroup) {
-    setStyleName(Styles.FORM_CONTROL, !btnGroup);
-    setStyleName(Styles.BTN_GROUP, btnGroup);
-  }
-
-  /**
-   * Adds a header to the top of the menu; includes
-   * a close button by default.<br>
-   * <br>
-   * No header by default.
-   *
-   * @param header
-   */
-  public void setHeader(String header) {
-    if (header != null) {
-      attrMixin.setAttribute(HEADER, header);
-    } else {
-      attrMixin.removeAttribute(HEADER);
-    }
-  }
-
-  /**
-   * Removes disabled options and optgroups from the menu<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param hideDisabled
-   */
-  public void setHideDisabled(boolean hideDisabled) {
-    if (hideDisabled) {
-      attrMixin.setAttribute(HIDE_DISABLED, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(HIDE_DISABLED);
-    }
-  }
-
-  /**
-   * When set to <code>true</code>, adds a search box to the
-   * top of the select picker drop-down.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param liveSearch
-   */
-  public void setLiveSearch(boolean liveSearch) {
-    if (liveSearch) {
-      attrMixin.setAttribute(LIVE_SEARCH, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(LIVE_SEARCH);
-    }
-  }
-
-  /**
-   * Setting liveSearchNormalize to <code>true</code> allows for
-   * accent-insensitive searching.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param liveSearchNormalize
-   */
-  public void setLiveSearchNormalize(boolean liveSearchNormalize) {
-    if (liveSearchNormalize) {
-      attrMixin.setAttribute(LIVE_SEARCH_NORMALIZE, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(LIVE_SEARCH_NORMALIZE);
-    }
-  }
-
-  /**
-   * Set live search style.<br>
-   * <br>
-   * Defaults to {@link LiveSearchStyle#CONTAINS}.
-   *
-   * @param liveSearchStyle
-   * @see LiveSearchStyle
-   */
-  public void setLiveSearchStyle(LiveSearchStyle liveSearchStyle) {
-    if (liveSearchStyle != null) {
-      attrMixin.setAttribute(LIVE_SEARCH_STYLE, liveSearchStyle.getValue());
-    } else {
-      attrMixin.removeAttribute(LIVE_SEARCH_STYLE);
-    }
-  }
-
-  /**
-   * Set a placeholder to the live search input.<br>
-   * <br>
-   * Defaults to <code>null</code>.
-   *
-   * @param liveSearchPlaceholder
-   */
-  public void setLiveSearchPlaceholder(String liveSearchPlaceholder) {
-    if (liveSearchPlaceholder != null) {
-      attrMixin.setAttribute(LIVE_SEARCH_PLACEHOLDER, liveSearchPlaceholder);
-    } else {
-      attrMixin.removeAttribute(LIVE_SEARCH_PLACEHOLDER);
-    }
-  }
-
-  /**
-   * When set to <code>true</code>, enables the device's native
-   * menu for select menus.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param mobile
-   */
-  public void setMobile(boolean mobile) {
-    if (mobile) {
-      attrMixin.setAttribute(MOBILE, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(MOBILE);
-    }
-  }
-
-  /**
-   * When set to <code>true</code>, treats the tab character like the
-   * <code>enter</code> or <code>Space</code> characters within the
-   * select picker drop-down.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param selectOnTab
-   */
-  public void setSelectOnTab(boolean selectOnTab) {
-    if (selectOnTab) {
-      attrMixin.setAttribute(SELECT_ON_TAB, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(SELECT_ON_TAB);
-    }
-  }
-
-  /**
-   * When set to <code>true</code>, display custom HTML associated with
-   * selected option(s) in the button. When set to <code>false</code>,
-   * the option value will be displayed instead.<br>
-   * <br>
-   * Defaults to <code>true</code>.
-   *
-   * @param showContent
-   */
-  public void setShowContent(boolean showContent) {
-    if (!showContent) {
-      attrMixin.setAttribute(SHOW_CONTENT, Boolean.toString(false));
-    } else {
-      attrMixin.removeAttribute(SHOW_CONTENT);
-    }
-  }
-
-  /**
-   * When set to <code>true</code>, display icon(s) associated with
-   * selected option(s) in the button.<br>
-   * <br>
-   * Defaults to <code>true</code>.
-   *
-   * @param showIcon
-   */
-  public void setShowIcon(boolean showIcon) {
-    if (!showIcon) {
-      attrMixin.setAttribute(SHOW_ICON, Boolean.toString(false));
-    } else {
-      attrMixin.removeAttribute(SHOW_ICON);
-    }
-  }
-
-  /**
-   * When set to <code>true</code>, display sub-text associated with a
-   * selected option in the button.<br>
-   * <br>
-   * Defaults to <code>false</code>.
-   *
-   * @param showSubtext
-   */
-  public void setShowSubtext(boolean showSubtext) {
-    if (showSubtext) {
-      attrMixin.setAttribute(SHOW_SUBTEXT, Boolean.toString(true));
-    } else {
-      attrMixin.removeAttribute(SHOW_SUBTEXT);
-    }
-  }
-
-  /**
-   * Specifies the number of visible menu items.<br>
-   * <br>
-   * Defaults to {@link MenuSize#AUTO}.
-   *
-   * @param size
-   * @see MenuSize
-   */
-  public void setMenuSize(MenuSize size) {
-    if (size != null) {
-      attrMixin.setAttribute(SIZE, size.getValue());
-    } else {
-      attrMixin.removeAttribute(SIZE);
-    }
-  }
-
-  /**
-   * The menu will show the given number of items, even if
-   * the drop-down is cut off.<br>
-   * <br>
-   * Defaults to {@link MenuSize#AUTO}.
-   *
-   * @param size
-   */
-  public void setFixedMenuSize(int size) {
-    attrMixin.setAttribute(SIZE, Integer.toString(size));
-  }
-
-  /**
-   * Sets the {@link ButtonType} of the select.<br>
-   * <br>
-   * <b>IMPORTANT</b>: This method will override the style set by
-   * {@link #setStyle(String)}.
-   */
   @Override
-  public void setType(ButtonType type) {
-    this.type = type;
-    updateStyle();
-  }
-
-  /**
-   * Returns the {@link ButtonType} of the select; may be <code>null</code>.
-   *
-   * @return the {@link ButtonType} of the select
-   */
-  @Override
-  public ButtonType getType() {
-    return type;
-  }
-
-  /**
-   * Sets the {@link ButtonSize} of the select.<br>
-   * <br>
-   * <b>IMPORTANT</b>: This method will override the style set by
-   * {@link #setStyle(String)}.
-   */
-  @Override
-  public void setSize(ButtonSize size) {
-    this.size = size;
-    updateStyle();
-  }
-
-  /**
-   * Returns the {@link ButtonSize} of the select; may be <code>null</code>.
-   *
-   * @return the {@link ButtonSize} of the select
-   */
-  @Override
-  public ButtonSize getSize() {
-    return size;
-  }
-
-  private void updateStyle() {
-    removeStyleName(InputSize.SMALL.getCssName());
-    removeStyleName(InputSize.LARGE.getCssName());
-    StringBuilder sb = new StringBuilder();
-    if (type != null) {
-      sb.append(type.getCssName());
-    }
-    if (size != null) {
-      if (!sb.toString().isEmpty()) {
-        sb.append(" ");
-      }
-      sb.append(size.getCssName());
-      switch (size) {
-        case EXTRA_SMALL:
-        case SMALL:
-          addStyleName(InputSize.SMALL.getCssName());
-          break;
-        case LARGE:
-          addStyleName(InputSize.LARGE.getCssName());
-          break;
+  public boolean remove(Widget child) {
+    boolean removed = dropDownMenu.remove(child);
+    if (removed) {
+      if (child instanceof Option) {
+        selectElement.removeChild(((Option) child).optionElement);
+      } else if (child instanceof OptGroup) {
+        selectElement.removeChild(((OptGroup) child).optGroupElement);
       }
     }
-    setStyle(sb.toString());
+    return removed;
   }
 
-  /**
-   * Set the customized style name to the select.<br>
-   * <br>
-   * Defaults to <code>null</code>.<br>
-   * <br>
-   * <b>IMPORTANT</b>: This method will override the style set by
-   * {@link #setType(ButtonType)} and/or {@link #setSize(ButtonSize)}.
-   *
-   * @param styleName
-   */
-  public void setStyle(String styleName) {
-    if (styleName != null) {
-      attrMixin.setAttribute(STYLE, styleName);
-    } else {
-      attrMixin.removeAttribute(STYLE);
-    }
-  }
-
-  /**
-   * Returns the style name applied to the select.
-   *
-   * @return
-   */
-  public String getStyle() {
-    return attrMixin.getAttribute(STYLE);
-  }
-
-  public void setStyleBase(String styleName) {
-    if (styleName != null) {
-      attrMixin.setAttribute(STYLE_BASE, styleName);
-    } else {
-      attrMixin.removeAttribute(STYLE_BASE);
-    }
-  }
-
-  public String getStyleBase() {
-    return attrMixin.getAttribute(STYLE_BASE);
-  }
-
-  /**
-   * Set the specified width to the select.<br>
-   * <br>
-   * Defaults to {@link SelectWidth#NONE}.
-   *
-   * @param width
-   * @see #setWidth(String)
-   * @see SelectWidth
-   */
-  public void setSelectWidth(SelectWidth width) {
-    setWidth(width != null ? width.getValue() : null);
-  }
-
-  /**
-   * Set the select width witch is forced inline to the given value.
-   *
-   * @param cssWidth a CSS width with units, e.g. 100px
-   */
   @Override
-  public void setWidth(String cssWidth) {
-    if (cssWidth != null) {
-      attrMixin.setAttribute(WIDTH, cssWidth);
-    } else {
-      attrMixin.removeAttribute(WIDTH);
-    }
+  public void setSize(InputSize size) {
+    textBox.setSize(size);
   }
 
-  /**
-   * Sets the window padding to all sides. This is useful in cases where
-   * the window has areas that the drop-down menu should not cover - for
-   * instance a fixed header.
-   *
-   * @param padding
-   */
-  public void setWindowPadding(int padding) {
-    attrMixin.setAttribute(WINDOW_PADDING, Integer.toString(padding));
-  }
-
-  /**
-   * Sets the window padding to top, right, bottom, and right sides. This
-   * is useful in cases where the window has areas that the drop-down menu
-   * should not cover - for instance a fixed header.
-   *
-   * @param top
-   * @param right
-   * @param bottom
-   * @param left
-   */
-  public void setWindowPaddingTopRightBottomLeft(int top, int right, int bottom, int left) {
-    attrMixin.setAttribute(WINDOW_PADDING, Global.JSON.stringify(JsArray.of(top, right, bottom, left)));
-  }
-
-  /**
-   * Set to <code>true</code> to add the Bootstrap menu arrow.
-   *
-   * @param showMenuArrow
-   */
-  public void setShowMenuArrow(boolean showMenuArrow) {
-    if (showMenuArrow) {
-      addStyleName(SelectStyles.SHOW_MENU_ARROW);
-    } else {
-      removeStyleName(SelectStyles.SHOW_MENU_ARROW);
-    }
+  @Override
+  public InputSize getSize() {
+    return textBox.getSize();
   }
 
   @Override
@@ -706,14 +381,6 @@ public abstract class SelectBase<T> extends ComplexWidget
   }
 
   /**
-   * Fires {@link ValueChangeEvent} with the current value.
-   */
-  private void onValueChange() {
-    T newValue = getValue();
-    ValueChangeEvent.fire(this, newValue);
-  }
-
-  /**
    * Selects the given value. If the value is <code>null</code>
    * or does not match any option, no option will be selected.
    *
@@ -723,92 +390,46 @@ public abstract class SelectBase<T> extends ComplexWidget
 
   @Override
   public void setEnabled(boolean enabled) {
-    enabledMixin.setEnabled(enabled);
-    refresh();
+    textBox.setEnabled(enabled);
   }
 
   @Override
   public boolean isEnabled() {
-    return enabledMixin.isEnabled();
+    return textBox.isEnabled();
   }
 
   @Override
   public int getTabIndex() {
-    return focusImpl.getTabIndex(getFocusElement());
+    return textBox.getTabIndex();
   }
 
   @Override
   public void setAccessKey(char key) {
-    focusImpl.setAccessKey(getFocusElement(), key);
+    textBox.setAccessKey(key);
   }
 
   @Override
   public void setFocus(boolean focused) {
-    if (focused) {
-      focusImpl.focus(getFocusElement());
-    } else {
-      focusImpl.blur(getFocusElement());
-    }
+    textBox.setFocus(focused);
   }
 
   @Override
   public void setTabIndex(int index) {
-    focusImpl.setTabIndex(getFocusElement(), index);
+    textBox.setTabIndex(index);
   }
 
-  protected Element getFocusElement() {
-    if (!isAttached()) {
-      return selectElement;
-    }
-    return selectElement.getPreviousSiblingElement();
+  public LinkedList<Option> options() {
+    return options(false);
   }
 
-  /**
-   * Returns the number of items present in the select.
-   *
-   * @return the number of items
-   */
-  public int getItemCount() {
-    return selectElement.getOptions().getLength();
+  public LinkedList<Option> options(boolean onlyVisible) {
+    return optionStream(onlyVisible).collect(Collectors.toCollection(LinkedList::new));
   }
 
-  /**
-   * Returns the item list.
-   *
-   * @return the item list
-   */
-  public List<Option> getItems() {
-    return StreamSupport.stream(spliterator(), false).flatMap(w -> {
-      if (w instanceof Option) {
-        return Stream.of((Option) w);
-      } else {
-        return ((OptGroup) w).getItems().stream();
-      }
-    }).collect(Collectors.toList());
-  }
-
-  /**
-   * Returns <code>true</code> if the item at the given index is selected.<br>
-   * <br>
-   * <b>Note</b>: if the item at the given index is a divider, this method
-   * always returns <code>false</code>.
-   *
-   * @param index
-   * @return
-   */
-  public boolean isItemSelected(int index) {
-    OptionElement item = selectElement.getOptions().getItem(index);
-    return item.isSelected();
-  }
-
-  /**
-   * Returns the {@link Option} at the given index.
-   *
-   * @param index
-   * @return
-   */
-  public Option getItem(int index) {
-    return (Option) getWidget(index);
+  public Stream<Option> optionStream(boolean onlyVisible) {
+    return selectElement.getElementsByTagName("option").asList().stream()
+        .map(option -> (Option) Js.<JsPropertyMap>cast(option).getAsAny(Option.__OPTION).cast())
+        .filter(option -> !onlyVisible || option.isVisible() && option.isEnabled());
   }
 
   @Override
@@ -816,165 +437,51 @@ public abstract class SelectBase<T> extends ComplexWidget
     return addHandler(handler, ValueChangeEvent.getType());
   }
 
-  @Override
-  public HandlerRegistration addLoadedHandler(LoadedHandler handler) {
-    return addHandler(handler, LoadedEvent.getType());
+  public TextBox getTextBox() {
+    return textBox;
+  }
+
+  public DropDownMenu getDropDownMenu() {
+    return dropDownMenu;
   }
 
   @Override
-  public HandlerRegistration addShowHandler(ShowHandler handler) {
-    return addHandler(handler, ShowEvent.getType());
+  public void setPlaceholder(String placeholder) {
+    textBox.setPlaceholder(placeholder);
   }
 
   @Override
-  public HandlerRegistration addShownHandler(ShownHandler handler) {
-    return addHandler(handler, ShownEvent.getType());
+  public String getPlaceholder() {
+    return textBox.getPlaceholder();
   }
 
   @Override
-  public HandlerRegistration addHideHandler(HideHandler handler) {
-    return addHandler(handler, HideEvent.getType());
+  public void clear() {
+    dropDownMenu.clear();
+    selectElement.innerHTML = "";
+    updateTextBoxPlaceholder();
   }
 
   @Override
-  public HandlerRegistration addHiddenHandler(HiddenHandler handler) {
-    return addHandler(handler, HiddenEvent.getType());
+  public void setValidation(Validation state) {
+    StyleHelper.addUniqueEnumStyleName(textBox, Validation.class, state);
   }
 
   @Override
-  public HandlerRegistration addRenderedHandler(RenderedHandler handler) {
-    return addHandler(handler, RenderedEvent.getType());
+  public Validation getValidation() {
+    return Validation.fromStyleName(textBox.getStyleName());
   }
 
   @Override
-  public HandlerRegistration addRefreshedHandler(RefreshedHandler handler) {
-    return addHandler(handler, RefreshedEvent.getType());
-  }
-
-  /**
-   * Force a re-render of the bootstrap-select UI. This is useful if you programmatically
-   * change any underlying values that affect the layout of the element.
-   */
-  public void render() {
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.RENDER);
-    }
-  }
-
-  /**
-   * Toggles the select menu open/closed.
-   */
-  public void toggle() {
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.TOGGLE);
-    }
-  }
-
-  /**
-   * Enables the device's native menu for select menus.
-   */
-  public void mobile() {
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.MOBILE);
-    }
-  }
-
-  /**
-   * WHEN CHANGING ANY SETTINGS CALL REFRESH AFTER!!
-   */
-  public void refresh() {
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.REFRESH);
-    }
-  }
-
-  /**
-   * Shows the select. This only affects the visibility of
-   * the select itself.
-   */
-  public void show() {
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.SHOW);
-    } else {
-      super.setVisible(true);
-    }
-  }
-
-  /**
-   * Hides the select. This only affects the visibility of
-   * the select itself.
-   */
-  public void hide() {
-    if (isAttached()) {
-      $(this).selectpicker(SelectCommand.HIDE);
-    } else {
-      super.setVisible(false);
-    }
+  protected void onUnload() {
+    super.onUnload();
+    onresizeFn.handleEvent(null);
+    DomGlobal.window.removeEventListener("resize", onresizeFn);
   }
 
   @Override
-  public void setVisible(boolean visible) {
-    if (visible) {
-      show();
-    } else {
-      hide();
-    }
-  }
-
-  @Override
-  public boolean isVisible() {
-    if (isAttached()) {
-      return isVisible(selectElement.getParentElement());
-    }
-    return super.isVisible();
-  }
-
-  /**
-   * Binds the select events.
-   */
-  private void bindSelectEvents() {
-    $(this).on(HasAllSelectHandlers.LOADED_EVENT, (event, param1) -> LoadedEvent.fire(this));
-    $(this).on(HasAllSelectHandlers.CHANGED_EVENT, (event, param1) -> onValueChange());
-    $(this).on(HasAllSelectHandlers.SHOW_EVENT, (event, param1) -> ShowEvent.fire(this));
-    $(this).on(HasAllSelectHandlers.SHOWN_EVENT, (event, param1) -> ShownEvent.fire(this));
-    $(this).on(HasAllSelectHandlers.HIDE_EVENT, (event, param1) -> HideEvent.fire(this));
-    $(this).on(HasAllSelectHandlers.HIDDEN_EVENT, (event, param1) -> HiddenEvent.fire(this));
-    $(this).on(HasAllSelectHandlers.RENDERED_EVENT, (event, param1) -> RenderedEvent.fire(this));
-    $(this).on(HasAllSelectHandlers.REFRESHED_EVENT, (event, param1) -> RefreshedEvent.fire(this));
-  }
-
-  /**
-   * Unbinds the select events.
-   */
-  private void unbindSelectEvents() {
-    $(this).off(HasAllSelectHandlers.LOADED_EVENT);
-    $(this).off(HasAllSelectHandlers.CHANGED_EVENT);
-    $(this).off(HasAllSelectHandlers.SHOW_EVENT);
-    $(this).off(HasAllSelectHandlers.SHOWN_EVENT);
-    $(this).off(HasAllSelectHandlers.HIDE_EVENT);
-    $(this).off(HasAllSelectHandlers.HIDDEN_EVENT);
-    $(this).off(HasAllSelectHandlers.RENDERED_EVENT);
-    $(this).off(HasAllSelectHandlers.REFRESHED_EVENT);
-  }
-
-  public CoreOptions getCoreOptions() {
-    return coreOptions;
-  }
-
-  @JsType(isNative = true, namespace = JsPackage.GLOBAL)
-  public static class SelectJQuery extends JQuery {
-    @JsMethod(namespace = JsPackage.GLOBAL, name = "$")
-    public static native SelectJQuery $(Element element);
-
-    @JsOverlay
-    public static SelectJQuery $(IsWidget widget) {
-      return $(widget.asWidget().getElement());
-    }
-
-    public native SelectJQuery selectpicker(CoreOptions obj);
-
-    public native SelectJQuery selectpicker(String command);
-
-    public native SelectJQuery selectpicker(String command, Object obj);
+  protected void onLoad() {
+    super.onLoad();
+    DomGlobal.window.addEventListener("resize", onresizeFn);
   }
 }

@@ -27,17 +27,16 @@ import com.google.gwt.event.dom.client.HasClickHandlers;
 import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.uibinder.client.UiConstructor;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
-import org.gwtbootstrap3.client.ui.base.HasEmphasis;
 import org.gwtbootstrap3.client.ui.base.HasSize;
+import org.gwtbootstrap3.client.ui.base.HasTextColor;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.ElementTags;
-import org.gwtbootstrap3.client.ui.constants.Emphasis;
 import org.gwtbootstrap3.client.ui.constants.IconFlip;
-import org.gwtbootstrap3.client.ui.constants.IconRotate;
 import org.gwtbootstrap3.client.ui.constants.IconSize;
 import org.gwtbootstrap3.client.ui.constants.IconType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.TextColor;
 
 /**
  * Simple put, an icon.
@@ -46,11 +45,11 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @see IconType
  * @see IconSize
  */
-public class Icon extends ComplexWidget implements HasType<IconType>, HasSize<IconSize>, HasEmphasis, HasClickHandlers {
+public class Icon extends ComplexWidget implements HasType<IconType>, HasSize<IconSize>, HasTextColor, HasClickHandlers {
 
   public Icon() {
     setElement(Document.get().createElement(ElementTags.I));
-    addStyleName(Styles.FONT_AWESOME_BASE);
+    addStyleName(Styles.BOOTSTRAP_ICON_BASE);
   }
 
   @UiConstructor
@@ -67,73 +66,6 @@ public class Icon extends ComplexWidget implements HasType<IconType>, HasSize<Ic
   @Override
   public IconType getType() {
     return IconType.fromStyleName(getStyleName());
-  }
-
-  public void setBorder(boolean border) {
-    StyleHelper.toggleStyleName(this, border, Styles.ICON_BORDER);
-  }
-
-  public boolean isBorder() {
-    return StyleHelper.containsStyle(Styles.ICON_BORDER, getStyleName());
-  }
-
-  public void setStackBase(boolean stackBase) {
-    StyleHelper.toggleStyleName(this, stackBase, Styles.ICON_STACK_BASE);
-  }
-
-  public boolean isStackBase() {
-    return StyleHelper.containsStyle(Styles.ICON_STACK_BASE, getStyleName());
-  }
-
-  public void setFixedWidth(boolean fixedWidth) {
-    StyleHelper.toggleStyleName(this, fixedWidth, Styles.ICON_FIXED_WIDTH);
-  }
-
-  public boolean isFixedWidth() {
-    return StyleHelper.containsStyle(Styles.ICON_FIXED_WIDTH, getStyleName());
-  }
-
-  public void setStackTop(boolean stackTop) {
-    StyleHelper.toggleStyleName(this, stackTop, Styles.ICON_STACK_TOP);
-  }
-
-  public boolean isStackTop() {
-    return StyleHelper.containsStyle(Styles.ICON_STACK_TOP, getStyleName());
-  }
-
-  public void setInverse(boolean inverse) {
-    StyleHelper.toggleStyleName(this, inverse, Styles.ICON_INVERSE);
-  }
-
-  public boolean isInverse() {
-    return StyleHelper.containsStyle(Styles.ICON_INVERSE, getStyleName());
-  }
-
-  public void setSpin(boolean spin) {
-    StyleHelper.toggleStyleName(this, spin, Styles.ICON_SPIN);
-  }
-
-  public boolean isSpin() {
-    return StyleHelper.containsStyle(Styles.ICON_SPIN, getStyleName());
-  }
-
-  public void setPulse(boolean pulse) {
-    StyleHelper.toggleStyleName(this, pulse, Styles.ICON_PULSE);
-  }
-
-  public boolean isPulse() {
-    return StyleHelper.containsStyle(Styles.ICON_PULSE, getStyleName());
-  }
-
-  public void setRotate(IconRotate iconRotate) {
-    if (iconRotate == null) {
-      return;
-    }
-    StyleHelper.addUniqueEnumStyleName(this, IconRotate.class, iconRotate);
-  }
-
-  public IconRotate getRotate() {
-    return IconRotate.fromStyleName(getStyleName());
   }
 
   public void setFlip(IconFlip iconFlip) {
@@ -159,13 +91,13 @@ public class Icon extends ComplexWidget implements HasType<IconType>, HasSize<Ic
   }
 
   @Override
-  public void setEmphasis(Emphasis emphasis) {
-    StyleHelper.addUniqueEnumStyleName(this, Emphasis.class, emphasis);
+  public void setTextColor(TextColor textColor) {
+    StyleHelper.addUniqueEnumStyleName(this, TextColor.class, textColor);
   }
 
   @Override
-  public Emphasis getEmphasis() {
-    return Emphasis.fromStyleName(getStyleName());
+  public TextColor getTextColor() {
+    return TextColor.fromStyleName(getStyleName());
   }
 
   @Override

@@ -25,11 +25,17 @@ import com.google.gwt.dom.client.Style;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.ui.ComplexPanel;
 import com.google.gwt.user.client.ui.Widget;
+import elemental2.dom.HTMLElement;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
+import org.gwtbootstrap3.client.ui.base.mixin.FloatMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
+import org.gwtbootstrap3.client.ui.constants.Float;
+import org.gwtbootstrap3.client.ui.constants.Margin;
+import org.gwtbootstrap3.client.ui.constants.Padding;
+import org.gwtbootstrap3.client.ui.constants.TextBgColor;
+import org.gwtbootstrap3.client.ui.constants.Theme;
 import org.gwtbootstrap3.client.ui.html.Text;
 
 /**
@@ -37,9 +43,10 @@ import org.gwtbootstrap3.client.ui.html.Text;
  *
  * @author Sven Jacobs
  */
-public class ComplexWidget extends ComplexPanel implements HasId, HasResponsiveness, HasInlineStyle, HasPull {
+public class ComplexWidget extends ComplexPanel
+    implements HasId, HasResponsiveness, HasInlineStyle, HasFloat, HasSpacing, HasTheme, HasTextBgColor {
   private final IdMixin<ComplexWidget> idMixin = new IdMixin<>(this);
-  private final PullMixin<ComplexWidget> pullMixin = new PullMixin<>(this);
+  private final FloatMixin<ComplexWidget> floatMixin = new FloatMixin<>(this);
 
   /**
    * {@inheritDoc}
@@ -234,15 +241,48 @@ public class ComplexWidget extends ComplexPanel implements HasId, HasResponsiven
    * {@inheritDoc}
    */
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
+  public void setFloat(Float pull) {
+    floatMixin.setFloat(pull);
   }
 
   /**
    * {@inheritDoc}
    */
   @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+  public Float getFloat() {
+    return floatMixin.getFloat();
+  }
+
+  @Override
+  public void setMargin(Margin margin) {
+    StyleHelper.addEnumStyleName(this, margin);
+  }
+
+  @Override
+  public void setPadding(Padding padding) {
+    StyleHelper.addEnumStyleName(this, padding);
+  }
+
+  @Override
+  public void setTheme(Theme theme) {
+    if (theme != null) {
+      getElement().setAttribute("data-bs-theme", theme.getValue());
+    } else {
+      getElement().removeAttribute("data-bs-theme");
+    }
+  }
+
+  public HTMLElement asHTMLElement() {
+    return Js.cast(getElement());
+  }
+
+  @Override
+  public void setTextBgColor(TextBgColor textBgColor) {
+    StyleHelper.addUniqueEnumStyleName(this, TextBgColor.class, textBgColor);
+  }
+
+  @Override
+  public TextBgColor getTextBgColor() {
+    return TextBgColor.fromStyleName(getStyleName());
   }
 }

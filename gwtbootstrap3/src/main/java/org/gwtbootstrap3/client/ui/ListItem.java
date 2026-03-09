@@ -27,7 +27,6 @@ import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.user.client.ui.HasText;
 import com.google.gwt.user.client.ui.HasWidgets;
 import org.gwtbootstrap3.client.ui.base.AbstractListItem;
-import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Text;
 
 /**
@@ -79,24 +78,10 @@ public class ListItem extends AbstractListItem implements HasWidgets, HasText, H
    * {@inheritDoc}
    */
   @Override
-  protected void onAttach() {
-    super.onAttach();
-    // Adding styles to the list item depending on the parent
-    if (getParent() != null) {
-      if (getParent() instanceof MediaList) {
-        addStyleName(Styles.MEDIA);
-      }
-    }
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public void setText(String text) {
     if (this.text == null) {
       this.text = new Text(text);
-      add(this.text);
+      insert(this.text, 0);
     } else {
       this.text.setText(text);
     }

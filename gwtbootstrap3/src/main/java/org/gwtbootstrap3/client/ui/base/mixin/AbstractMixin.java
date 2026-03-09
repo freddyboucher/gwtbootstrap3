@@ -27,7 +27,7 @@ import com.google.gwt.user.client.ui.UIObject;
  */
 abstract class AbstractMixin {
 
-  UIObject uiObject;
+  public UIObject uiObject;
 
   AbstractMixin(UIObject uiObject) {
     this.uiObject = uiObject;

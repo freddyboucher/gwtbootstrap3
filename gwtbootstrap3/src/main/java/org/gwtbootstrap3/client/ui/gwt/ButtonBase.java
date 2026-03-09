@@ -21,21 +21,21 @@ package org.gwtbootstrap3.client.ui.gwt;
  */
 
 import com.google.gwt.dom.client.Element;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.base.HasId;
-import org.gwtbootstrap3.client.ui.base.HasPull;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
+import org.gwtbootstrap3.client.ui.base.mixin.FloatMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
+import org.gwtbootstrap3.client.ui.constants.Float;
 
-public abstract class ButtonBase extends com.google.gwt.user.client.ui.ButtonBase implements HasResponsiveness, HasId, HasPull {
+public abstract class ButtonBase extends com.google.gwt.user.client.ui.ButtonBase implements HasResponsiveness, HasId, HasFloat {
 
   private final IdMixin<ButtonBase> idMixin = new IdMixin<>(this);
-  private final PullMixin<ButtonBase> pullMixin = new PullMixin<>(this);
   private final EnabledMixin<ButtonBase> enabledMixin = new EnabledMixin<>(this);
+  private final FloatMixin<ButtonBase> floatMixin = new FloatMixin<>(this);
 
   protected ButtonBase(Element elem) {
     super(elem);
@@ -83,19 +83,13 @@ public abstract class ButtonBase extends com.google.gwt.user.client.ui.ButtonBas
     StyleHelper.setHiddenOn(this, deviceSize);
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
+  public void setFloat(Float _float) {
+    floatMixin.setFloat(_float);
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+  public Float getFloat() {
+    return floatMixin.getFloat();
   }
 }

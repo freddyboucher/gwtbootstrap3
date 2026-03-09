@@ -29,10 +29,14 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  */
 public enum AlertType implements Type, Style.HasCssName {
   DEFAULT(""),
+  PRIMARY("alert-primary"),
+  SECONDARY("alert-secondary"),
   SUCCESS("alert-success"),
-  INFO("alert-info"),
+  DANGER("alert-danger"),
   WARNING("alert-warning"),
-  DANGER("alert-danger");
+  INFO("alert-info"),
+  LIGHT("alert-light"),
+  DARK("alert-dark");
 
   private final String cssClass;
 

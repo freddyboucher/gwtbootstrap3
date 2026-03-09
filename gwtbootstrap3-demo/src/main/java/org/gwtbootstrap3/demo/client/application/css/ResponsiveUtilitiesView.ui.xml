@@ -20,87 +20,78 @@
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:b="urn:import:org.gwtbootstrap3.client.ui"
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
-  <ui:style>
-    .visible {
-      color: #468847;
-      background-color: #dff0d8;
-      border: 1px solid #d6e9c6
-    }
-
-    .column {
-      margin-bottom: 10px;
-    }
-
-    .column > span {
-      border-radius: 4px;
-      border: 1px solid #CCC;
-      padding: 10px;
-      text-align: center;
-    }
-  </ui:style>
-
   <html:Div>
-    <b:PageHeader text="Responsive Utilities"/>
+    <b:Heading size="H1" text="Responsive Utilities"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Visible / Hidden on..."/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:Row>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_3">
-            <html:Span addStyleNames="{style.visible}" visibleOn="XS" text="Visible on x-small"/>
-            <html:Span hiddenOn="XS" text="Extra small"/>
+    <b:Card>
+      <b:CardHeader size="H3" text="Visible / Hidden on..."/>
+      <b:CardBody>
+        <html:Paragraph>
+          <span class="bg-success-subtle text-success-emphasis">Green</span>
+          indicate the element <strong>is visible</strong> in your current viewport.
+        </html:Paragraph>
+        <b:Row addStyleNames="text-center">
+          <b:Column size="SM_6 LG_2">
+            <html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="XS" text="Visible on XS"/>
+            <html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="XS" text="Hidden on XS"/>
           </b:Column>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_3">
-            <html:Span addStyleNames="{style.visible}" visibleOn="SM" text="Visible on small"/>
-            <html:Span hiddenOn="SM" text="Small"/>
+          <b:Column size="SM_6 LG_2">
+            <html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="SM" text="Visible on SM"/>
+            <html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="SM" text="Hidden on SM"/>
           </b:Column>
           <html:ClearFix visibleOn="XS"/>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_3">
-            <html:Span addStyleNames="{style.visible}" visibleOn="MD" text="Visible on medium"/>
-            <html:Span hiddenOn="MD" text="Medium"/>
+          <b:Column size="SM_6 LG_2">
+            <html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="MD" text="Visible on MD"/>
+            <html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="MD" text="Hidden on MD"/>
           </b:Column>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_3">
-            <html:Span addStyleNames="{style.visible}" visibleOn="LG" text="Visible on large"/>
-            <html:Span hiddenOn="LG" text="Large"/>
+          <b:Column size="SM_6 LG_2">
+            <html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="LG" text="Visible on LG"/>
+            <html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="LG" text="Hidden on LG"/>
+          </b:Column>
+          <html:ClearFix visibleOn="XS"/>
+          <b:Column size="SM_6 LG_2">
+            <html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="XL" text="Visible on XL"/>
+            <html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="XL" text="Hidden on XL"/>
+          </b:Column>
+          <b:Column size="SM_6 LG_2">
+            <html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="XXL" text="Visible on XXL"/>
+            <html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="XXL" text="Hidden on XXL"/>
           </b:Column>
         </b:Row>
-        <b:Row>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_6">
-            <html:Span addStyleNames="{style.visible}" visibleOn="XS_SM" text="Visible on x-small and small"/>
-            <html:Span hiddenOn="XS_SM" text="Extra small and small"/>
-          </b:Column>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_6">
-            <html:Span addStyleNames="{style.visible}" visibleOn="MD_LG" text="Visible on medium and large"/>
-            <html:Span hiddenOn="MD_LG" text="Medium and large"/>
-          </b:Column>
-          <html:ClearFix visibleOn="XS"/>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_6">
-            <html:Span addStyleNames="{style.visible}" visibleOn="XS_MD" text="Visible on x-small and medium"/>
-            <html:Span hiddenOn="XS_MD" text="Extra small and medium"/>
-          </b:Column>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_6">
-            <html:Span addStyleNames="{style.visible}" visibleOn="SM_LG" text="Visible on small and large"/>
-            <html:Span hiddenOn="SM_LG" text="Small and Large"/>
-          </b:Column>
-          <html:ClearFix visibleOn="XS"/>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_6">
-            <html:Span addStyleNames="{style.visible}" visibleOn="XS_LG" text="Visible on x-small and large"/>
-            <html:Span hiddenOn="XS_LG" text="Extra small and large"/>
-          </b:Column>
-          <b:Column addStyleNames="{style.column}" size="XS_6 SM_6">
-            <html:Span addStyleNames="{style.visible}" visibleOn="SM_MD" text="Visible on small and medium"/>
-            <html:Span hiddenOn="SM_MD" text="Small and medium"/>
-          </b:Column>
-        </b:Row>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;html:Span visibleOn="SM" text=""/&gt;\n &lt;html:Span visibleOn="SM_MD" text=""/&gt;\n &lt;html:Span hiddenOn="SM" text=""/&gt;\n &lt;html:Span hiddenOn="SM_LG" text=""/&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Row addStyleNames="text-center">\n
+\s<b:Column size="SM_6 LG_2">\n
+\s\s<html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="XS" text="Visible on XS"/>\n
+\s\s<html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="XS" text="Hidden on XS"/>\n
+\s</b:Column>\n
+\s<b:Column size="SM_6 LG_2">\n
+\s\s<html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="SM" text="Visible on SM"/>\n
+\s\s<html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="SM" text="Hidden on SM"/>\n
+\s</b:Column>\n
+\s<html:ClearFix visibleOn="XS"/>\n
+\s<b:Column size="SM_6 LG_2">\n
+\s\s<html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="MD" text="Visible on MD"/>\n
+\s\s<html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="MD" text="Hidden on MD"/>\n
+\s</b:Column>\n
+\s<b:Column size="SM_6 LG_2">\n
+\s\s<html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="LG" text="Visible on LG"/>\n
+\s\s<html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="LG" text="Hidden on LG"/>\n
+\s</b:Column>\n
+\s<html:ClearFix visibleOn="XS"/>\n
+\s<b:Column size="SM_6 LG_2">\n
+\s\s<html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="XL" text="Visible on XL"/>\n
+\s\s<html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="XL" text="Hidden on XL"/>\n
+\s</b:Column>\n
+\s<b:Column size="SM_6 LG_2">\n
+\s\s<html:Paragraph addStyleNames="border py-2 bg-success-subtle text-success-emphasis" visibleOn="XXL" text="Visible on XXL"/>\n
+\s\s<html:Paragraph addStyleNames="border py-2 text-body-tertiary" hiddenOn="XXL" text="Hidden on XXL"/>\n
+\s</b:Column>\n
+</b:Row>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

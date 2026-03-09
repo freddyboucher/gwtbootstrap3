@@ -32,4 +32,8 @@ public class ModalDialog extends FlowPanel {
   public ModalDialog() {
     setStyleName(Styles.MODAL_DIALOG);
   }
+
+  public void setCentered(boolean centered) {
+    setStyleName(Styles.MODAL_DIALOG_CENTERED, centered);
+  }
 }

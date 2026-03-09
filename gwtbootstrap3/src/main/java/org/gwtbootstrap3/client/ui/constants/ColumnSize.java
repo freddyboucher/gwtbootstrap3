@@ -26,21 +26,24 @@ import com.google.gwt.dom.client.Style;
  * @author Sven Jacobs
  */
 public enum ColumnSize implements Size, Style.HasCssName {
-  // Extra small devices (<768px)
-  XS_1("col-xs-1"),
-  XS_2("col-xs-2"),
-  XS_3("col-xs-3"),
-  XS_4("col-xs-4"),
-  XS_5("col-xs-5"),
-  XS_6("col-xs-6"),
-  XS_7("col-xs-7"),
-  XS_8("col-xs-8"),
-  XS_9("col-xs-9"),
-  XS_10("col-xs-10"),
-  XS_11("col-xs-11"),
-  XS_12("col-xs-12"),
+  COL("col"),
+  COL_AUTO("col-auto"),
 
-  // Small devices (>=768px)
+  // Extra small (xs) devices (<576px)
+  XS_1("col-1"),
+  XS_2("col-2"),
+  XS_3("col-3"),
+  XS_4("col-4"),
+  XS_5("col-5"),
+  XS_6("col-6"),
+  XS_7("col-7"),
+  XS_8("col-8"),
+  XS_9("col-9"),
+  XS_10("col-10"),
+  XS_11("col-11"),
+  XS_12("col-12"),
+
+  // Small (sm) devices (>=576px)
   SM_1("col-sm-1"),
   SM_2("col-sm-2"),
   SM_3("col-sm-3"),
@@ -54,7 +57,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   SM_11("col-sm-11"),
   SM_12("col-sm-12"),
 
-  // Medium devices (>=992px)
+  // Medium (md) devices (>=768px)
   MD_1("col-md-1"),
   MD_2("col-md-2"),
   MD_3("col-md-3"),
@@ -68,7 +71,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   MD_11("col-md-11"),
   MD_12("col-md-12"),
 
-  // Large devices (>=1200px)
+  // Large (lg) devices (>=992px)
   LG_1("col-lg-1"),
   LG_2("col-lg-2"),
   LG_3("col-lg-3"),
@@ -80,7 +83,35 @@ public enum ColumnSize implements Size, Style.HasCssName {
   LG_9("col-lg-9"),
   LG_10("col-lg-10"),
   LG_11("col-lg-11"),
-  LG_12("col-lg-12");
+  LG_12("col-lg-12"),
+
+  // Extra large (xl) devices (>=1200px)
+  XL_1("col-xl-1"),
+  XL_2("col-xl-2"),
+  XL_3("col-xl-3"),
+  XL_4("col-xl-4"),
+  XL_5("col-xl-5"),
+  XL_6("col-xl-6"),
+  XL_7("col-xl-7"),
+  XL_8("col-xl-8"),
+  XL_9("col-xl-9"),
+  XL_10("col-xl-10"),
+  XL_11("col-xl-11"),
+  XL_12("col-xl-12"),
+
+  // Extra extra large (xxl) devices (>=1400px)
+  XXL_1("col-xxl-1"),
+  XXL_2("col-xxl-2"),
+  XXL_3("col-xxl-3"),
+  XXL_4("col-xxl-4"),
+  XXL_5("col-xxl-5"),
+  XXL_6("col-xxl-6"),
+  XXL_7("col-xxl-7"),
+  XXL_8("col-xxl-8"),
+  XXL_9("col-xxl-9"),
+  XXL_10("col-xxl-10"),
+  XXL_11("col-xxl-11"),
+  XXL_12("col-xxl-12");
 
   private final String cssClass;
 

@@ -1,0 +1,57 @@
+<!--
+  #%L
+  GwtBootstrap3
+  %%
+  Copyright (C) 2013 GwtBootstrap3
+  %%
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  #L%
+  -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:b="urn:import:org.gwtbootstrap3.client.ui"
+    xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
+
+  <html:Div addStyleNames="ms-2">
+    <b:Heading size="H1" text="Links"/>
+
+    <b:Card>
+      <b:CardHeader size="H4" text="Variants"/>
+      <b:CardBody addStyleNames="d-flex flex-row gap-3">
+        <b:Anchor type="DEFAULT" text="DEFAULT"/>
+        <b:Anchor type="PRIMARY" text="PRIMARY"/>
+        <b:Anchor type="SECONDARY" text="SECONDARY"/>
+        <b:Anchor type="SUCCESS" text="SUCCESS"/>
+        <b:Anchor type="DANGER" text="DANGER"/>
+        <b:Anchor type="WARNING" text="WARNING"/>
+        <b:Anchor type="INFO" text="INFO"/>
+        <b:Anchor type="LIGHT" text="LIGHT"/>
+        <b:Anchor type="DARK" text="DARK"/>
+        <b:Anchor type="BODY_EMPHASIS" text="BODY_EMPHASIS"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Anchor type="DEFAULT" text="DEFAULT"/>\n
+<b:Anchor type="PRIMARY" text="PRIMARY"/>\n
+<b:Anchor type="SECONDARY" text="SECONDARY"/>\n
+<b:Anchor type="SUCCESS" text="SUCCESS"/>\n
+<b:Anchor type="DANGER" text="DANGER"/>\n
+<b:Anchor type="WARNING" text="WARNING"/>\n
+<b:Anchor type="INFO" text="INFO"/>\n
+<b:Anchor type="LIGHT" text="LIGHT"/>\n
+<b:Anchor type="DARK" text="DARK"/>\n
+<b:Anchor type="BODY_EMPHASIS" text="BODY_EMPHASIS"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+  </html:Div>
+
+</ui:UiBinder>

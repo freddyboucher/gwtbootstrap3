@@ -21,6 +21,7 @@ package org.gwtbootstrap3.client.ui.base;
  */
 
 import com.google.gwt.dom.client.Element;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
@@ -32,5 +33,9 @@ public class AbstractDropDown extends ComplexWidget {
   public AbstractDropDown(Element element) {
     setElement(element);
     setStyleName(Styles.DROPDOWN);
+  }
+
+  public bootstrap.Dropdown asBootstrapDropdown() {
+    return bootstrap.Dropdown.getOrCreateInstance(this);
   }
 }

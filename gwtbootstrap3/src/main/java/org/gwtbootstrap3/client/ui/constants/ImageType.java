@@ -28,8 +28,14 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  */
 public enum ImageType implements Type, Style.HasCssName {
   DEFAULT(""),
-  ROUNDED("img-rounded"),
-  CIRCLE("img-circle"),
+  ROUNDED_0("rounded-0"),
+  ROUNDED_1("rounded-1"),
+  ROUNDED_2("rounded-2"),
+  ROUNDED_3("rounded-3"),
+  ROUNDED_4("rounded-4"),
+  ROUNDED_5("rounded-5"),
+  ROUNDED_CIRCLE("rounded-circle"),
+  ROUNDED_PILL("rounded-pill"),
   THUMBNAIL("img-thumbnail");
 
   private final String cssClass;

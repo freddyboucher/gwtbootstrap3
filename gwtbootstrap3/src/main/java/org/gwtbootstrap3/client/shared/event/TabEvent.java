@@ -21,13 +21,13 @@ package org.gwtbootstrap3.client.shared.event;
  */
 
 import elemental2.dom.Event;
-import org.gwtbootstrap3.client.ui.TabListItem;
+import org.gwtbootstrap3.client.ui.ButtonNavItem;
 
 /**
  * @author Joshua Godi
  */
 public interface TabEvent {
-  TabListItem getTab();
+  ButtonNavItem getButtonNavItem();
 
   Event getNativeEvent();
 }

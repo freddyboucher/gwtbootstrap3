@@ -26,9 +26,7 @@ import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.ActiveMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.Pull;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
@@ -38,14 +36,12 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @author Joshua Godi
  * @see org.gwtbootstrap3.client.ui.ListItem
  * @see org.gwtbootstrap3.client.ui.AnchorListItem
- * @see org.gwtbootstrap3.client.ui.ListDropDown
  */
-public abstract class AbstractListItem extends ComplexWidget implements HasEnabled, HasPull, HasActive, HasResponsiveness, HasId {
+public abstract class AbstractListItem extends ComplexWidget implements HasEnabled, HasFloat, HasActive, HasResponsiveness, HasId {
 
-  private final ActiveMixin<AbstractListItem> activeMixin = new ActiveMixin<>(this);
-  private final PullMixin<AbstractListItem> pullMixin = new PullMixin<>(this);
-  private final IdMixin<AbstractListItem> idMixin = new IdMixin<>(this);
-  private final EnabledMixin<AbstractListItem> enabledMixin = new EnabledMixin<>(this);
+  protected final ActiveMixin<AbstractListItem> activeMixin = new ActiveMixin<>(this);
+  protected final IdMixin<AbstractListItem> idMixin = new IdMixin<>(this);
+  protected final EnabledMixin<AbstractListItem> enabledMixin = new EnabledMixin<>(this);
 
   protected AbstractListItem() {
     setElement(Document.get().createLIElement());
@@ -58,17 +54,7 @@ public abstract class AbstractListItem extends ComplexWidget implements HasEnabl
 
   @Override
   public boolean isEnabled() {
-    return !StyleHelper.containsStyle(getStyleName(), Styles.DISABLED);
-  }
-
-  @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
-  }
-
-  @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
+    return enabledMixin.isEnabled();
   }
 
   @Override
@@ -99,5 +85,13 @@ public abstract class AbstractListItem extends ComplexWidget implements HasEnabl
   @Override
   public String getId() {
     return idMixin.getId();
+  }
+
+  public void setInline(boolean inline) {
+    StyleHelper.toggleStyleName(this, inline, Styles.LIST_INLINE_ITEM);
+  }
+
+  public boolean isInline() {
+    return StyleHelper.containsStyle(Styles.LIST_INLINE_ITEM, getStyleName());
   }
 }

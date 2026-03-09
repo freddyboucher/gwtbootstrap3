@@ -23,17 +23,15 @@ package org.gwtbootstrap3.client.ui;
 public class RadioButtonGwt extends InputToggleButtonGwt {
 
   public void testRadioButton() {
-    checkActive(new RadioButton("name"));
-    checkName(new RadioButton("name"));
-    checkFormValue(new RadioButton("name"));
-    checkValue(new RadioButton("name"));
-    checkEnabled(new RadioButton("name"));
-    checkIsEditor(new RadioButton("name"));
+    checkName(new RadioFormCheck("name"));
+    checkValue(new RadioFormCheck("name"));
+    checkEnabled(new RadioFormCheck("name"));
+    checkIsEditor(new RadioFormCheck("name"));
   }
 
   public void testRadioButtonLabel() {
     final String label = "label";
-    RadioButton button = new RadioButton("name", label);
+    RadioFormCheck button = new RadioFormCheck("name", label);
     assertEquals(label, button.getText());
   }
 }

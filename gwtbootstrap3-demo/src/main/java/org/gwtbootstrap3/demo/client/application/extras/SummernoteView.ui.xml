@@ -23,19 +23,6 @@
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <ui:style>
-    .danger {
-      background-color: #fcf2f2;
-      border-color: #dFb5b4;
-    }
-
-    .margin-fix {
-      margin-top: 0 !important;
-    }
-
-    .spacing {
-      margin-top: 10px;
-    }
-
     .logRow {
       border: 1px solid #888888;
       padding: 5px;
@@ -44,29 +31,21 @@
     .logTitle {
       margin-right: 10px;
     }
-
-    .button {
-      margin-bottom: 10px;
-    }
-
-    .spacing2 {
-      margin-left: 5px;
-    }
   </ui:style>
 
   <html:Div>
-    <b:PageHeader text="Summernote WYSIWYG Editor"/>
+    <b:Heading size="H1" text="Summernote WYSIWYG Editor"/>
 
-    <b:BlockQuote>
+    <b:Blockquote>
       <html:Strong>Original Library Link:</html:Strong>
-      <b:Anchor target="_blank" addStyleNames="{style.spacing2}" href="http://summernote.org/">Summernote
+      <b:Anchor target="_blank" addStyleNames="ms-2" href="http://summernote.org/">Summernote
       </b:Anchor>
       <html:Br/>
       <html:Strong>Current Version Supported: 0.9.1</html:Strong>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:BlockQuote addStyleNames="{style.danger}">
-      <b:Heading addStyleNames="{style.margin-fix}" size="H4" text="Required for use"/>
+    <b:Blockquote addStyleNames="alert alert-warning">
+      <b:Heading size="H4" text="Required for use"/>
       <html:Paragraph>
         To use Summernote, you must first add the extras module to your project. In Maven:
       </html:Paragraph>
@@ -92,28 +71,24 @@
       <d:PrettyPre addStyleNames="lang-xml">
         xmlns:summer="urn:import:org.gwtbootstrap3.extras.summernote.client.ui"
       </d:PrettyPre>
-    </b:BlockQuote>
+    </b:Blockquote>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <summer:Summernote/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote/&gt;
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Air Mode"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Air Mode"/>
+      <b:CardBody>
         <b:Alert type="INFO">
           <html:Text>Air-mode gives clearer interface with hidden toolbar.
             To reveal toolbar, select a text where you want to shape up.
@@ -129,41 +104,37 @@
             <p>End of air-mode area</p>
           </g:HTML>
         </summer:Summernote>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote airMode="true"/&gt;
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Editor Customization"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Editor Customization"/>
+      <b:CardBody>
         <summer:Summernote ui:field="customNote" defaultHeight="100" minHeight="50" maxHeight="150" hasFocus="true"
             placeholder="This is a placeholder." disableDragAndDrop="true" shortcuts="false" showToolbar="false"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote ui:field="customNote" defaultHeight="100" minHeight="50" maxHeight="150"\n
           \s\shasFocus="true" placeholder="This is a placeholder." disableDragAndDrop="true"\n
           \s\sshortcuts="false" showToolbar="false"/&gt;
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Toolbar Customization"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Toolbar Customization"/>
+      <b:CardBody>
         <summer:Summernote ui:field="customToolbar"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote ui:field="customToolbar"/&gt;
@@ -177,24 +148,24 @@
           \s\s.addGroup(ToolbarButton.CODE_VIEW)\n
           \s\s.addGroup(ToolbarButton.TABLE));\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="API"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="API"/>
+      <b:CardBody>
         <summer:Summernote ui:field="apiTest" code="This is the initial code &lt;b&gt;before&lt;/b&gt; the editor is attached to DOM."/>
-        <b:Button type="PRIMARY" text="Set Code" ui:field="setCode"/>
-        <b:Button addStyleNames="{style.spacing2}" type="PRIMARY" text="Get Code" ui:field="getCode"/>
-        <b:Button addStyleNames="{style.spacing2}" type="PRIMARY" text="Clear" ui:field="clear"/>
-        <b:Button addStyleNames="{style.spacing2}" type="PRIMARY" text="Is Empty" ui:field="isEmpty"/>
-        <b:Button addStyleNames="{style.spacing2}" type="PRIMARY" text="Enable" ui:field="enable"/>
-        <b:Button addStyleNames="{style.spacing2}" type="PRIMARY" text="Disable" ui:field="disable"/>
-        <b:Button addStyleNames="{style.spacing2}" type="PRIMARY" text="Reset" ui:field="reset"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+        <html:Div addStyleNames="mt-2">
+          <b:Button type="PRIMARY" text="Set Code" ui:field="setCode"/>
+          <b:Button addStyleNames="ms-1" type="PRIMARY" text="Get Code" ui:field="getCode"/>
+          <b:Button addStyleNames="ms-1" type="PRIMARY" text="Clear" ui:field="clear"/>
+          <b:Button addStyleNames="ms-1" type="PRIMARY" text="Is Empty" ui:field="isEmpty"/>
+          <b:Button addStyleNames="ms-1" type="PRIMARY" text="Enable" ui:field="enable"/>
+          <b:Button addStyleNames="ms-1" type="PRIMARY" text="Disable" ui:field="disable"/>
+          <b:Button addStyleNames="ms-1" type="PRIMARY" text="Reset" ui:field="reset"/>
+        </html:Div>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote ui:field="apiTest" code="This is the initial code &amp;lt;b&amp;gt;before&amp;lt;/b&amp;gt; the editor is attached to DOM."/&gt;
@@ -216,23 +187,21 @@
           // Clear\n
           apiTest.clear();
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Language Support"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Language Support"/>
+      <b:CardBody>
         <summer:Summernote ui:field="languageNote"/>
-        <b:Form type="INLINE">
-          <b:FormGroup>
+        <b:Form>
+          <b:html.Div>
             <b:FormLabel for="languageBox">Select Language:</b:FormLabel>
-            <b:ListBox b:id="languageBox" ui:field="languageBox" addStyleNames="{style.spacing2}"/>
-          </b:FormGroup>
+            <b:ListBox b:id="languageBox" ui:field="languageBox" addStyleNames="ms-2"/>
+          </b:html.Div>
         </b:Form>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote ui:field="languageNote"/&gt;
@@ -243,17 +212,15 @@
           languageNote.setLanguage(SummernoteLanguage.FR_FR);\n
           languageNote.reconfigure();
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Hint for words"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Hint for words"/>
+      <b:CardBody>
         <summer:Summernote ui:field="hintWords" showToolbar="false" placeholder="Type with apple, orange, watermelon, and lemon"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote ui:field="hintWords" showToolbar="false"\n
@@ -273,17 +240,15 @@
           \s\s\s\sreturn result.toArray(new String[0]);\n
           });\n
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Hint for emoji"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Hint for emoji"/>
+      <b:CardBody>
         <summer:Summernote ui:field="hintEmoji" showToolbar="false" placeholder="Type starting with : then any alphabet"/>
-      </b:PanelBody>
-      <b:PanelFooter>
+      </b:CardBody>
+      <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml">
           &lt;summer:Summernote ui:field="hintEmoji" showToolbar="false"\n
@@ -292,7 +257,7 @@
         <b:Heading size="H4" text="Java code"/>
         <b:Alert type="INFO">
           <html:Text>emojiUrlsText is JSON response of:</html:Text>
-          <b:Anchor addStyleNames="{style.spacing2}" target="_blank" href="https://api.github.com/emojis">https://api.github.com/emojis
+          <b:Anchor addStyleNames="ms-2" target="_blank" href="https://api.github.com/emojis">https://api.github.com/emojis
           </b:Anchor>
         </b:Alert>
         <d:PrettyPre addStyleNames="lang-java">
@@ -347,14 +312,12 @@
           \s\s}\n
           \s});
         </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Events"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Events"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6 MD_8">
             <summer:Summernote ui:field="events" defaultHeight="100"/>
@@ -365,8 +328,8 @@
             <g:FlowPanel ui:field="logRow"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

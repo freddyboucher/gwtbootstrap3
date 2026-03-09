@@ -25,9 +25,11 @@ import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
 import com.google.gwt.uibinder.client.UiHandler;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
+import java.util.Arrays;
 import org.gwtbootstrap3.client.ui.Button;
+import org.gwtbootstrap3.client.ui.ListBox;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 import org.gwtbootstrap3.extras.animate.client.ui.Animate;
 import org.gwtbootstrap3.extras.animate.client.ui.constants.Animation;
 
@@ -40,20 +42,24 @@ public class AnimateView extends Composite {
   interface Binder extends UiBinder<Widget, AnimateView> {
   }
 
-  public AnimateView() {
-    initWidget(BINDER.createAndBindUi(this));
-    Animate.animate(animated, Animation.RUBBER_BAND);
-  }
-
   @UiField
   Button animated;
-
+  @UiField
+  ListBox listBox;
   @UiField
   Button run;
 
-  @UiHandler("animated")
-  public void onClickAnim(ClickEvent event) {
-    Animate.animate(animated, Animation.RUBBER_BAND);
+  public AnimateView() {
+    initWidget(BINDER.createAndBindUi(this));
+    Arrays.stream(Animation.values()).forEach(animation -> listBox.addItem(animation.name(), animation.name()));
+    animated.addClickHandler(event -> {
+      Animation animation = Animation.valueOf(listBox.getSelectedValue());
+      if (Animation.NO_ANIMATION != animation) {
+        Animate.removeAnimationOnEnd(animated, animation.getCssName());
+        Animate.animate(animated, Animation.valueOf(listBox.getSelectedValue()));
+      }
+    });
+    listBox.addChangeHandler(event -> animated.click());
   }
 
   @UiHandler("run")

@@ -1,6 +1,6 @@
 package org.gwtbootstrap3.extras.slider.client.ui;
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
+import static org.gwtbootstrap3.client.shared.js.JQuery.$;
 
 import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.user.client.ui.RootPanel;

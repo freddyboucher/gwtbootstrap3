@@ -22,13 +22,11 @@
   <ui:with field="nameTokens" type="org.gwtbootstrap3.demo.client.place.NameTokens"/>
 
   <html:Div>
-    <b:PageHeader text="Project Setup" subText="basic setup and using custom themes"/>
+    <b:Heading size="H1" text="Project Setup" subText="basic setup and using custom themes"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <html:Paragraph>
           For the basic setup just inherit the basic GwtBootstrap3 module into your *.gwt.xml.
         </html:Paragraph>
@@ -36,30 +34,12 @@
           &lt;module&gt;\n
           \s\s&lt;inherits name="org.gwtbootstrap3.GwtBootstrap3"/&gt;\n &lt;/module&gt;\n
         </d:PrettyPre>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Bootstrap2 Look-a-like Setup"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <html:Paragraph>
-          For the setup with a Bootstrap2 look-a-like theme inherit the GwtBootstrap3Theme into your
-          *.gwt.xml.
-        </html:Paragraph>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;module&gt;\n
-          \s\s&lt;inherits name="org.gwtbootstrap3.GwtBootstrap3Theme"/&gt;\n &lt;/module&gt;\n
-        </d:PrettyPre>
-      </b:PanelBody>
-    </b:Panel>
-
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Custom Theme"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Custom Theme"/>
+      <b:CardBody>
         <html:Paragraph>
           1. For the setup with a custom theme inherit the GwtBootstrap3 your *.gwt.xml.
           <br/>
@@ -87,14 +67,12 @@
           \s\s&lt;stylesheet src='css/theme.css'/&gt;\n
           \s\s&lt;script src='js/theme.js'/&gt;\n &lt;/module&gt;\n
         </d:PrettyPre>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Loading external Javascript libraries"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Loading external Javascript libraries"/>
+      <b:CardBody>
         <html:Paragraph>
           You have 2 options, either you let GwtBootstrap3 loads external libraries by itself and when it's done the <code>GwtBootstrap3EntryPoint#onReadyRunnable</code> will be called. At this point you can build your application.
           <p>Demo:
@@ -109,7 +87,7 @@
           Or you can also embed the <code>&lt;script&gt;</code> tags in your host page.
         </html:Paragraph>
         <d:PrettyPre addStyleNames="lang-xml">
-          &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/jquery-3.7.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-3.4.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-datetimepicker-2.4.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-datepicker-1.10.0.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootbox-6.0.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-slider-10.6.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-switch-3.3.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/summernote-0.9.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-select-1.13.18.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/typeahead.jquery-0.10.5.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-notify-3.1.3.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/fullcalendar-6.1.19.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/locales-all-6.1.19.global.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/jquery.blueimp-gallery-2.18.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-image-gallery-3.4.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-tagsinput-0.8.0.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/prettify.js&quot;&gt;&lt;/script&gt;
+          &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/jquery-3.7.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap.bundle-5.3.8.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-datetimepicker-2.4.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-datepicker-1.10.0.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootbox-6.0.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-slider-11.0.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-switch-3.3.4.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/summernote-0.9.1.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/typeahead.jquery-0.10.5.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/fullcalendar-6.1.19.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/locales-all-6.1.19.global.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/jquery.blueimp-gallery-2.18.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/bootstrap-image-gallery-3.4.2.min.cache.js&quot;&gt;&lt;/script&gt;\n &lt;script type=&quot;text/javascript&quot; src=&quot;GwtBootstrap3Demo/js/prettify.js&quot;&gt;&lt;/script&gt;
         </d:PrettyPre>
         <html:Paragraph>
           And build your application when
@@ -122,8 +100,8 @@
         <d:PrettyPre addStyleNames="lang-java">
           GwtBootstrap3EntryPoint.setOnReadyRunnable(() -&gt; new ApplicationModule().setupRootPanel(), true);
         </d:PrettyPre>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

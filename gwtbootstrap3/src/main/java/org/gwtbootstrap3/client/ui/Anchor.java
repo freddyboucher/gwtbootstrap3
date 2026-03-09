@@ -42,12 +42,14 @@ import org.gwtbootstrap3.client.ui.base.HasBadge;
 import org.gwtbootstrap3.client.ui.base.HasDataParent;
 import org.gwtbootstrap3.client.ui.base.HasDataTarget;
 import org.gwtbootstrap3.client.ui.base.HasDataToggle;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.base.HasHref;
 import org.gwtbootstrap3.client.ui.base.HasIcon;
 import org.gwtbootstrap3.client.ui.base.HasIconPosition;
-import org.gwtbootstrap3.client.ui.base.HasPull;
 import org.gwtbootstrap3.client.ui.base.HasTarget;
 import org.gwtbootstrap3.client.ui.base.HasTargetHistoryToken;
+import org.gwtbootstrap3.client.ui.base.HasType;
+import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.AttributeMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.DataParentMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.DataTargetMixin;
@@ -55,16 +57,15 @@ import org.gwtbootstrap3.client.ui.base.mixin.DataToggleMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.FocusableMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IconTextMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.PullMixin;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
 import org.gwtbootstrap3.client.ui.constants.BadgePosition;
-import org.gwtbootstrap3.client.ui.constants.IconFlip;
 import org.gwtbootstrap3.client.ui.constants.IconPosition;
-import org.gwtbootstrap3.client.ui.constants.IconRotate;
 import org.gwtbootstrap3.client.ui.constants.IconSize;
 import org.gwtbootstrap3.client.ui.constants.IconType;
-import org.gwtbootstrap3.client.ui.constants.Pull;
+import org.gwtbootstrap3.client.ui.constants.LinkType;
+import org.gwtbootstrap3.client.ui.constants.Margin;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.TextBgColor;
 import org.gwtbootstrap3.client.ui.constants.Toggle;
 
 /**
@@ -77,9 +78,9 @@ import org.gwtbootstrap3.client.ui.constants.Toggle;
  */
 public class Anchor extends ComplexWidget
     implements HasEnabled, HasClickHandlers, HasDoubleClickHandlers, HasHref, HasDataToggle, HasDataParent, HasTargetHistoryToken, HasHTML,
-                   HasIcon, HasIconPosition, Focusable, HasDataTarget, HasTarget, HasPull, HasBadge {
+    HasIcon, HasIconPosition, Focusable, HasDataTarget, HasTarget, HasFloat, HasBadge, HasType<LinkType> {
 
-  private final PullMixin<Anchor> pullMixin = new PullMixin<>(this);
+  public static String DEFAULT_CLASSES = "link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover";
   private final DataToggleMixin<Anchor> toggleMixin = new DataToggleMixin<>(this);
   private final DataParentMixin<Anchor> parentMixin = new DataParentMixin<>(this);
   private final IconTextMixin<Anchor> iconTextMixin = new IconTextMixin<>(this);
@@ -202,112 +203,8 @@ public class Anchor extends ComplexWidget
    * {@inheritDoc}
    */
   @Override
-  public void setIconFlip(IconFlip iconFlip) {
-    iconTextMixin.setIconFlip(iconFlip);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public IconFlip getIconFlip() {
-    return iconTextMixin.getIconFlip();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconRotate(IconRotate iconRotate) {
-    iconTextMixin.setIconRotate(iconRotate);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public IconRotate getIconRotate() {
-    return iconTextMixin.getIconRotate();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconBordered(boolean iconBordered) {
-    iconTextMixin.setIconBordered(iconBordered);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isIconBordered() {
-    return iconTextMixin.isIconBordered();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconInverse(boolean iconInverse) {
-    iconTextMixin.setIconInverse(iconInverse);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isIconInverse() {
-    return iconTextMixin.isIconInverse();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconSpin(boolean iconSpin) {
-    iconTextMixin.setIconSpin(iconSpin);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isIconSpin() {
-    return iconTextMixin.isIconSpin();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconPulse(boolean iconPulse) {
-    iconTextMixin.setIconPulse(iconPulse);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isIconPulse() {
-    return iconTextMixin.isIconPulse();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconFixedWidth(boolean iconFixedWidth) {
-    iconTextMixin.setIconFixedWidth(iconFixedWidth);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isIconFixedWidth() {
-    return iconTextMixin.isIconFixedWidth();
+  public void setIconMargin(Margin margin) {
+    iconTextMixin.setIconMargin(margin);
   }
 
   /**
@@ -470,22 +367,6 @@ public class Anchor extends ComplexWidget
    * {@inheritDoc}
    */
   @Override
-  public void setPull(Pull pull) {
-    pullMixin.setPull(pull);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Pull getPull() {
-    return pullMixin.getPull();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
   public boolean isEnabled() {
     return enabledMixin.isEnabled();
   }
@@ -518,6 +399,16 @@ public class Anchor extends ComplexWidget
     return iconTextMixin.getBadgePosition();
   }
 
+  @Override
+  public void setBadgeTextBgColor(TextBgColor textBgColor) {
+    iconTextMixin.setBadgeTextBgColor(textBgColor);
+  }
+
+  @Override
+  public TextBgColor getBadgeTextBgColor() {
+    return iconTextMixin.getBadgeTextBgColor();
+  }
+
   /**
    * {@inheritDoc}
    */
@@ -526,10 +417,8 @@ public class Anchor extends ComplexWidget
     super.onAttach();
 
     // Adding styles to the heading depending on the parent
-    if (getParent() != null) {
-      if (getParent() instanceof Alert) {
-        addStyleName(Styles.ALERT_LINK);
-      }
+    if (getParent() instanceof Alert) {
+      addStyleName(Styles.ALERT_LINK);
     }
   }
 
@@ -555,5 +444,21 @@ public class Anchor extends ComplexWidget
   @Override
   public void setIconColor(String iconColor) {
     iconTextMixin.setIconColor(iconColor);
+  }
+
+  @Override
+  public void setType(LinkType type) {
+    StyleHelper.addUniqueEnumStyleName(this, LinkType.class, type);
+    setStyleName(DEFAULT_CLASSES, type != null && LinkType.DEFAULT != type);
+  }
+
+  @Override
+  public LinkType getType() {
+    return LinkType.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public void setIconStyleName(String styleName) {
+    iconTextMixin.setIconStyleName(styleName);
   }
 }

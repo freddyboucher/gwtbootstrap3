@@ -23,8 +23,12 @@ package org.gwtbootstrap3.client.ui;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.event.dom.client.ClickHandler;
+import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.button.AbstractToggleButton;
+import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
+import org.gwtbootstrap3.client.ui.constants.ButtonType;
 import org.gwtbootstrap3.client.ui.constants.IconType;
+import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
  * Button based on {@code <button>} element with different types and sizes.
@@ -43,12 +47,13 @@ import org.gwtbootstrap3.client.ui.constants.IconType;
  * @see AbstractToggleButton
  * @see SubmitButton
  */
-public class Button extends AbstractToggleButton {
+public class Button extends AbstractToggleButton implements HasType<ButtonType> {
 
   /**
    * Creates button with DEFAULT type.
    */
   public Button() {
+    setType(ButtonType.SECONDARY);
   }
 
   /**
@@ -57,6 +62,7 @@ public class Button extends AbstractToggleButton {
    * @param text Text contents of button
    */
   public Button(String text) {
+    this();
     setText(text);
   }
 
@@ -73,5 +79,27 @@ public class Button extends AbstractToggleButton {
   @Override
   protected Element createElement() {
     return Document.get().createPushButtonElement().cast();
+  }
+
+  @Override
+  public void setType(ButtonType type) {
+    StyleHelper.addUniqueEnumStyleName(this, ButtonType.class, type);
+  }
+
+  @Override
+  public ButtonType getType() {
+    return ButtonType.fromStyleName(getStyleName());
+  }
+
+  public void setToggle(boolean toggle) {
+    if (toggle) {
+      getElement().setAttribute("data-bs-toggle", "button");
+    } else {
+      getElement().removeAttribute("data-bs-toggle");
+    }
+  }
+
+  public boolean isActive() {
+    return getStyleName().contains(Styles.ACTIVE);
   }
 }

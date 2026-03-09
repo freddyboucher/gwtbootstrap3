@@ -33,6 +33,7 @@ import org.gwtbootstrap3.client.ui.base.mixin.ErrorHandlerMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
 import org.gwtbootstrap3.client.ui.constants.InputSize;
+import org.gwtbootstrap3.client.ui.constants.Validation;
 import org.gwtbootstrap3.client.ui.form.error.ErrorHandler;
 import org.gwtbootstrap3.client.ui.form.error.ErrorHandlerType;
 import org.gwtbootstrap3.client.ui.form.error.HasErrorHandler;
@@ -43,7 +44,7 @@ import org.gwtbootstrap3.client.ui.form.validator.Validator;
 
 public class ValueBoxBase<T> extends com.google.gwt.user.client.ui.ValueBoxBase<T>
     implements HasId, HasReadOnly, HasResponsiveness, HasPlaceholder, HasAutoComplete, HasSize<InputSize>, HasEditorErrors<T>,
-                   HasErrorHandler, HasValidators<T>, HasBlankValidator<T> {
+    HasErrorHandler, HasValidators<T>, HasBlankValidator<T>, HasValidation<Validation> {
 
   private static final String MAX_LENGTH = "maxlength";
 
@@ -224,5 +225,20 @@ public class ValueBoxBase<T> extends com.google.gwt.user.client.ui.ValueBoxBase<
   @Override
   public HandlerRegistration addValidationChangedHandler(ValidationChangedHandler handler) {
     return validatorMixin.addValidationChangedHandler(handler);
+  }
+
+  @Override
+  public void setValidation(Validation state) {
+    StyleHelper.addUniqueEnumStyleName(this, Validation.class, state);
+  }
+
+  @Override
+  public Validation getValidation() {
+    return Validation.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public void setReadOnly(boolean readOnly) {
+    getElement().setPropertyBoolean("readOnly", readOnly);
   }
 }

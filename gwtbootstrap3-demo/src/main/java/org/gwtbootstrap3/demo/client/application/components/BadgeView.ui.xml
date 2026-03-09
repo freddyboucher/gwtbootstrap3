@@ -21,64 +21,90 @@
     xmlns:b="urn:import:org.gwtbootstrap3.client.ui" xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html"
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
-  <ui:style>
-    .labels span {
-      margin-right: 5px;
-    }
-  </ui:style>
-
   <html:Div>
-    <b:PageHeader text="Badges"/>
+    <b:Heading size="H1" text="Badges"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <g:FlowPanel addStyleNames="{style.labels}">
-          <g:HTMLPanel>
-            <a href="#">Deleted Items
-              <b:Badge text="42"/>
-            </a>
-          </g:HTMLPanel>
-        </g:FlowPanel>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;a href="#"&gt;Deleted Items\n
-          \s\s&lt;b:Badge text="..."/&gt;\n &lt;/a&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Headings"/>
+      <b:CardBody>
+        <b:Heading size="H2">
+          <html:Text text="Example heading"/>
+          <b:Badge textBgColor="SECONDARY" text="New" margin="MS_2"/>
+        </b:Heading>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Heading size="H2">\n
+\s<html:Text text="Example heading"/>\n
+\s<b:Badge textBgColor="SECONDARY" text="New" margin="MS_2"/>\n
+</b:Heading>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Advanced"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <g:FlowPanel addStyleNames="{style.labels}">
-          <g:HTMLPanel>
-            <a href="#">Inbox
-              <b:Badge>
-                <html:Text text="12"/>
-                <b:Icon type="ENVELOPE"/>
-                <html:Italic>unread</html:Italic>
-              </b:Badge>
-            </a>
-          </g:HTMLPanel>
-        </g:FlowPanel>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;a href="#"&gt;Inbox\n
-          \s\s&lt;b:Badge&gt;\n
-          \s\s\s&lt;html:Text text="..."/&gt;\n
-          \s\s\s&lt;b:Icon type="ENVELOPE"/&gt;\n
-          \s\s\s&lt;html:Italic&gt;unread&lt;/html:Italic&gt;\n
-          \s\s&lt;/b:Badge&gt;\n &lt;/a&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Buttons"/>
+      <b:CardBody>
+        <b:Button type="PRIMARY" text="Notifications" badgeText="4" badgeTextBgColor="SECONDARY" badgePosition="RIGHT"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Button type="PRIMARY" text="Notifications" badgeText="4" badgeTextBgColor="SECONDARY" badgePosition="RIGHT"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Colors"/>
+      <b:CardBody>
+        <b:Badge textBgColor="PRIMARY" text="Primary"/>
+        <b:Badge textBgColor="SECONDARY" text="Secondary"/>
+        <b:Badge textBgColor="SUCCESS" text="Success"/>
+        <b:Badge textBgColor="DANGER" text="Danger"/>
+        <b:Badge textBgColor="WARNING" text="Warning"/>
+        <b:Badge textBgColor="INFO" text="Info"/>
+        <b:Badge textBgColor="LIGHT" text="Light"/>
+        <b:Badge textBgColor="DARK" text="Dark"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Badge textBgColor="PRIMARY" text="Primary"/>\n
+<b:Badge textBgColor="SECONDARY" text="Secondary"/>\n
+<b:Badge textBgColor="SUCCESS" text="Success"/>\n
+<b:Badge textBgColor="DANGER" text="Danger"/>\n
+<b:Badge textBgColor="WARNING" text="Warning"/>\n
+<b:Badge textBgColor="INFO" text="Info"/>\n
+<b:Badge textBgColor="LIGHT" text="Light"/>\n
+<b:Badge textBgColor="DARK" text="Dark"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Pill badges"/>
+      <b:CardBody>
+        <b:Badge textBgColor="PRIMARY" text="Primary" pills="true"/>
+        <b:Badge textBgColor="SECONDARY" text="Secondary" pills="true"/>
+        <b:Badge textBgColor="SUCCESS" text="Success" pills="true"/>
+        <b:Badge textBgColor="DANGER" text="Danger" pills="true"/>
+        <b:Badge textBgColor="WARNING" text="Warning" pills="true"/>
+        <b:Badge textBgColor="INFO" text="Info" pills="true"/>
+        <b:Badge textBgColor="LIGHT" text="Light" pills="true"/>
+        <b:Badge textBgColor="DARK" text="Dark" pills="true"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Badge textBgColor="PRIMARY" text="Primary" pills="true"/>\n
+<b:Badge textBgColor="SECONDARY" text="Secondary" pills="true"/>\n
+<b:Badge textBgColor="SUCCESS" text="Success" pills="true"/>\n
+<b:Badge textBgColor="DANGER" text="Danger" pills="true"/>\n
+<b:Badge textBgColor="WARNING" text="Warning" pills="true"/>\n
+<b:Badge textBgColor="INFO" text="Info" pills="true"/>\n
+<b:Badge textBgColor="LIGHT" text="Light" pills="true"/>\n
+<b:Badge textBgColor="DARK" text="Dark" pills="true"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

@@ -21,149 +21,185 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="List Groups"/>
+    <b:Heading size="H1" text="List Groups"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <b:ListGroup>
           <b:ListGroupItem text="Cras justo odio"/>
           <b:ListGroupItem text="Dapibus ac facilisis in"/>
           <b:ListGroupItem text="Morbi leo risus"/>
           <b:ListGroupItem text="Vestibulum at eros"/>
         </b:ListGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ListGroup&gt;\n
-          \s\s&lt;b:ListGroupItem text=""/&gt;\n
-          \s\s&lt;b:ListGroupItem text=""/&gt;\n
-          \s\s&lt;b:ListGroupItem text=""/&gt;\n &lt;/b:ListGroup&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ListGroup>\n
+\s<b:ListGroupItem text="Cras justo odio"/>\n
+\s<b:ListGroupItem text="Dapibus ac facilisis in"/>\n
+\s<b:ListGroupItem text="Morbi leo risus"/>\n
+\s<b:ListGroupItem text="Vestibulum at eros"/>\n
+</b:ListGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Contextual Classes"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Contextual Classes"/>
+      <b:CardBody>
         <b:ListGroup>
-          <b:ListGroupItem type="SUCCESS" text="Cras justo odio"/>
-          <b:ListGroupItem type="INFO" text="Dapibus ac facilisis in"/>
-          <b:ListGroupItem type="WARNING" text="Morbi leo risus"/>
-          <b:ListGroupItem type="DANGER" text="Vestibulum at eros"/>
+          <b:ListGroupItem text="A simple default list group item"/>
+          <b:ListGroupItem type="PRIMARY" text="A simple primary list group item"/>
+          <b:ListGroupItem type="SECONDARY" text="A simple secondary list group item"/>
+          <b:ListGroupItem type="SUCCESS" text="A simple success list group item"/>
+          <b:ListGroupItem type="DANGER" text="A simple danger list group item"/>
+          <b:ListGroupItem type="WARNING" text="A simple warning list group item"/>
+          <b:ListGroupItem type="INFO" text="A simple info list group item"/>
+          <b:ListGroupItem type="LIGHT" text="A simple light list group item"/>
+          <b:ListGroupItem type="DARK" text="A simple dark list group item"/>
         </b:ListGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ListGroup&gt;\n
-          \s\s&lt;b:ListGroupItem type="SUCCESS" text=""/&gt;\n
-          \s\s&lt;b:ListGroupItem type="INFO" text=""/&gt;\n
-          \s\s&lt;b:ListGroupItem type="WARNING" text=""/&gt;\n
-          \s\s&lt;b:ListGroupItem type="DANGER" text=""/&gt;\n &lt;/b:ListGroup&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ListGroup>\n
+\s<b:ListGroupItem text="A simple default list group item"/>\n
+\s<b:ListGroupItem type="PRIMARY" text="A simple primary list group item"/>\n
+\s<b:ListGroupItem type="SECONDARY" text="A simple secondary list group item"/>\n
+\s<b:ListGroupItem type="SUCCESS" text="A simple success list group item"/>\n
+\s<b:ListGroupItem type="DANGER" text="A simple danger list group item"/>\n
+\s<b:ListGroupItem type="WARNING" text="A simple warning list group item"/>\n
+\s<b:ListGroupItem type="INFO" text="A simple info list group item"/>\n
+\s<b:ListGroupItem type="LIGHT" text="A simple light list group item"/>\n
+\s<b:ListGroupItem type="DARK" text="A simple dark list group item"/>\n
+</b:ListGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="With Badges"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="With Badges"/>
+      <b:CardBody>
         <b:ListGroup>
-          <b:ListGroupItem text="Cras justo odio">
+          <b:ListGroupItem>
+            <html:Text text="Cras justo odio"/>
             <b:Badge text="12"/>
           </b:ListGroupItem>
-          <b:ListGroupItem text="Dapibus ac facilisis in">
+          <b:ListGroupItem>
+            <html:Text text="Dapibus ac facilisis in"/>
             <b:Badge text="12"/>
           </b:ListGroupItem>
-          <b:ListGroupItem text="Morbi leo risus">
+          <b:ListGroupItem>
+            <html:Text text="Morbi leo risus"/>
             <b:Badge text="12"/>
           </b:ListGroupItem>
-          <b:ListGroupItem text="Vestibulum at eros">
+          <b:ListGroupItem>
+            <html:Text text="Vestibulum at eros"/>
             <b:Badge text="12"/>
           </b:ListGroupItem>
         </b:ListGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:ListGroup&gt;\n
-          \s\s&lt;b:ListGroupItem text=""&gt;\n
-          \s\s\s\s&lt;b:Badge text=""/&gt;\n
-          \s\s&lt;/b:ListGroupItem&gt;\n
-          \s\s&lt;b:ListGroupItem text=""/&gt;\n
-          \s\s\s\s&lt;b:Badge text=""/&gt;\n
-          \s\s&lt;/b:ListGroupItem&gt;\n
-          \s\s&lt;b:ListGroupItem text=""/&gt;\n
-          \s\s\s\s&lt;b:Badge text=""/&gt;\n
-          \s\s&lt;/b:ListGroupItem&gt;\n &lt;/b:ListGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ListGroup>\n
+\s<b:ListGroupItem>\n
+\s\s<html:Text text="Cras justo odio"/>\n
+\s\s<b:Badge text="12"/>\n
+\s</b:ListGroupItem>\n
+\s<b:ListGroupItem>\n
+\s\s<html:Text text="Dapibus ac facilisis in"/>\n
+\s\s<b:Badge text="12"/>\n
+\s</b:ListGroupItem>\n
+\s<b:ListGroupItem>\n
+\s\s<html:Text text="Morbi leo risus"/>\n
+\s\s<b:Badge text="12"/>\n
+\s</b:ListGroupItem>\n
+\s<b:ListGroupItem>\n
+\s\s<html:Text text="Vestibulum at eros"/>\n
+\s\s<b:Badge text="12"/>\n
+\s</b:ListGroupItem>\n
+</b:ListGroup>
+       ]]> </d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Linked Items"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Linked Items"/>
+      <b:CardBody>
         <b:LinkedGroup>
           <b:LinkedGroupItem active="true" text="Cras justo odio"/>
           <b:LinkedGroupItem text="Dapibus ac facilisis in"/>
           <b:LinkedGroupItem text="Morbi leo risus"/>
           <b:LinkedGroupItem text="Vestibulum at eros"/>
         </b:LinkedGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:LinkedGroup&gt;\n
-          \s\s&lt;b:LinkedGroupItem active="true" text=""/&gt;\n
-          \s\s&lt;b:LinkedGroupItem text=""/&gt;\n
-          \s\s&lt;b:LinkedGroupItem text=""/&gt;\n &lt;/b:LinkedGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:LinkedGroup>\n
+\s<b:LinkedGroupItem active="true" text="Cras justo odio"/>\n
+\s<b:LinkedGroupItem text="Dapibus ac facilisis in"/>\n
+\s<b:LinkedGroupItem text="Morbi leo risus"/>\n
+\s<b:LinkedGroupItem text="Vestibulum at eros"/>\n
+</b:LinkedGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Custom Content"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:LinkedGroup>
-          <b:LinkedGroupItem active="true">
-            <b:Heading size="H3" text="Heading"/>
-            <b:LinkedGroupItemText text="Insert text here..."/>
-          </b:LinkedGroupItem>
-          <b:LinkedGroupItem>
-            <b:Heading size="H3" text="Heading"/>
-            <b:LinkedGroupItemText text="Insert text here..."/>
-          </b:LinkedGroupItem>
-          <b:LinkedGroupItem>
-            <b:Heading size="H3" text="Heading"/>
-            <b:LinkedGroupItemText text="Insert text here..."/>
-          </b:LinkedGroupItem>
-        </b:LinkedGroup>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:LinkedGroup&gt;\n
-          \s\s&lt;b:LinkedGroupItem active="true"&gt;\n
-          \s\s\s\s&lt;b:Heading size="H3" text="..."/&gt;\n
-          \s\s\s\s&lt;b:LinkedGroupItemText text="..."/&gt;\n
-          \s\s&lt;/b:LinkedGroupItem&gt;\n
-          \s\s&lt;b:LinkedGroupItem&gt;\n
-          \s\s\s\s&lt;b:Heading size="H3" text="..."/&gt;\n
-          \s\s\s\s&lt;b:LinkedGroupItemText text="..."/&gt;\n
-          \s\s&lt;/b:LinkedGroupItem&gt;\n
-          \s\s&lt;b:LinkedGroupItem&gt;\n
-          \s\s\s\s&lt;b:Heading size="H3" text="..."/&gt;\n
-          \s\s\s\s&lt;b:LinkedGroupItemText text="..."/&gt;\n
-          \s\s&lt;/b:LinkedGroupItem&gt;\n &lt;/b:LinkedGroup&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+    <b:Card>
+      <b:CardHeader size="H3" text="Custom Content"/>
+      <b:CardBody>
+        <b:ListGroup addStyleNames="list-group-numbered">
+          <b:ListGroupItem addStyleNames="d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Content for list item
+            </div>
+            <span class="badge text-bg-primary rounded-pill">14</span>
+          </b:ListGroupItem>
+          <b:ListGroupItem addStyleNames="d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Content for list item
+            </div>
+            <span class="badge text-bg-primary rounded-pill">14</span>
+          </b:ListGroupItem>
+          <b:ListGroupItem addStyleNames="d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+              <div class="fw-bold">Subheading</div>
+              Content for list item
+            </div>
+            <span class="badge text-bg-primary rounded-pill">14</span>
+          </b:ListGroupItem>
+        </b:ListGroup>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:ListGroup addStyleNames="list-group-numbered">\n
+\s<b:ListGroupItem addStyleNames="d-flex justify-content-between align-items-start">\n
+\s\s<div class="ms-2 me-auto">\n
+\s\s\s<div class="fw-bold">Subheading</div>\n
+\s\s\sContent for list item\n
+\s\s</div>\n
+\s\s<span class="badge text-bg-primary rounded-pill">14</span>\n
+\s</b:ListGroupItem>\n
+\s<b:ListGroupItem addStyleNames="d-flex justify-content-between align-items-start">\n
+\s\s<div class="ms-2 me-auto">\n
+\s\s\s<div class="fw-bold">Subheading</div>\n
+\s\s\sContent for list item\n
+\s\s</div>\n
+\s\s<span class="badge text-bg-primary rounded-pill">14</span>\n
+\s</b:ListGroupItem>\n
+\s<b:ListGroupItem addStyleNames="d-flex justify-content-between align-items-start">\n
+\s\s<div class="ms-2 me-auto">\n
+\s\s\s<div class="fw-bold">Subheading</div>\n
+\s\s\sContent for list item\n
+\s\s</div>\n
+\s\s<span class="badge text-bg-primary rounded-pill">14</span>\n
+\s</b:ListGroupItem>\n
+</b:ListGroup>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

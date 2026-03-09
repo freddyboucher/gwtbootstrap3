@@ -29,11 +29,11 @@ import org.gwtbootstrap3.client.ui.base.HasBadge;
 import org.gwtbootstrap3.client.ui.base.HasIcon;
 import org.gwtbootstrap3.client.ui.base.HasIconPosition;
 import org.gwtbootstrap3.client.ui.constants.BadgePosition;
-import org.gwtbootstrap3.client.ui.constants.IconFlip;
 import org.gwtbootstrap3.client.ui.constants.IconPosition;
-import org.gwtbootstrap3.client.ui.constants.IconRotate;
 import org.gwtbootstrap3.client.ui.constants.IconSize;
 import org.gwtbootstrap3.client.ui.constants.IconType;
+import org.gwtbootstrap3.client.ui.constants.Margin;
+import org.gwtbootstrap3.client.ui.constants.TextBgColor;
 import org.gwtbootstrap3.client.ui.html.Text;
 
 /**
@@ -53,13 +53,8 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
   private IconType iconType;
   private IconPosition iconPosition = IconPosition.LEFT;
   private IconSize iconSize = IconSize.NONE;
-  private IconFlip iconFlip = IconFlip.NONE;
-  private IconRotate iconRotate = IconRotate.NONE;
-  private boolean iconInverse;
-  private boolean iconSpin;
-  private boolean iconPulse;
-  private boolean iconBordered;
-  private boolean iconFixedWidth;
+  private String iconStyleName;
+  private Margin margin;
   private Badge badge = new Badge();
   private BadgePosition badgePosition = BadgePosition.RIGHT;
   private String iconColor;
@@ -117,80 +112,9 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
   }
 
   @Override
-  public void setIconFlip(IconFlip iconFlip) {
-    this.iconFlip = iconFlip;
+  public void setIconMargin(Margin margin) {
+    this.margin = margin;
     render();
-  }
-
-  @Override
-  public IconFlip getIconFlip() {
-    return iconFlip;
-  }
-
-  @Override
-  public void setIconRotate(IconRotate iconRotate) {
-    this.iconRotate = iconRotate;
-    render();
-  }
-
-  @Override
-  public IconRotate getIconRotate() {
-    return iconRotate;
-  }
-
-  @Override
-  public void setIconBordered(boolean iconBordered) {
-    this.iconBordered = iconBordered;
-    render();
-  }
-
-  @Override
-  public boolean isIconBordered() {
-    return iconBordered;
-  }
-
-  @Override
-  public void setIconInverse(boolean iconInverse) {
-    this.iconInverse = iconInverse;
-    render();
-  }
-
-  @Override
-  public boolean isIconInverse() {
-    return iconInverse;
-  }
-
-  @Override
-  public void setIconSpin(boolean iconSpin) {
-    this.iconSpin = iconSpin;
-    render();
-  }
-
-  @Override
-  public boolean isIconSpin() {
-    return iconSpin;
-  }
-
-  @Override
-  public void setIconPulse(boolean iconPulse) {
-    this.iconPulse = iconPulse;
-    render();
-  }
-
-  @Override
-  public boolean isIconPulse() {
-    return iconPulse;
-  }
-
-  @Override
-  public void setIconFixedWidth(boolean iconFixedWidth) {
-    this.iconFixedWidth = iconFixedWidth;
-    render();
-  }
-
-  @Override
-  public boolean isIconFixedWidth() {
-    return iconFixedWidth;
   }
 
   @Override
@@ -244,14 +168,11 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
         icon = new Icon();
         icon.setType(iconType);
         icon.setSize(iconSize);
-        icon.setFlip(iconFlip);
-        icon.setRotate(iconRotate);
-        icon.setSpin(iconSpin);
-        icon.setPulse(iconPulse);
-        icon.setBorder(iconBordered);
-        icon.setFixedWidth(iconFixedWidth);
-        icon.setInverse(iconInverse);
+        icon.setMargin(margin);
         icon.setColor(iconColor);
+        if (iconStyleName != null) {
+          icon.addStyleName(iconStyleName);
+        }
       }
 
       // Since we are dealing with Icon/Text, we can insert them at the right position
@@ -292,5 +213,21 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
   public void setIconColor(String iconColor) {
     this.iconColor = iconColor;
     render();
+  }
+
+  @Override
+  public void setBadgeTextBgColor(TextBgColor textBgColor) {
+    badge.setTextBgColor(textBgColor);
+    render();
+  }
+
+  @Override
+  public TextBgColor getBadgeTextBgColor() {
+    return badge.getTextBgColor();
+  }
+
+  @Override
+  public void setIconStyleName(String styleName) {
+    iconStyleName = styleName;
   }
 }

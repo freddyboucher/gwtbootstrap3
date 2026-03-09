@@ -20,62 +20,49 @@
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:b="urn:import:org.gwtbootstrap3.client.ui"
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
   <html:Div>
-    <b:PageHeader text="SuggestBox"/>
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
-        <b:Form>
-          <b:FieldSet>
-            <b:FormGroup>
-              <b:FormLabel for="country">Country</b:FormLabel>
-              <b:SuggestBox b:id="country" ui:field="country"/>
-            </b:FormGroup>
-          </b:FieldSet>
-        </b:Form>
+    <b:Heading size="H1" text="SuggestBox"/>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
+        <b:FormLabel for="country">Country</b:FormLabel>
+        <b:SuggestBox b:id="country" ui:field="country"/>
+        <html:Br/>
         <b:Modal title="SuggestBox Modal" closable="true" fade="true" dataBackdrop="STATIC" dataKeyboard="true" b:id="suggestBoxModal">
           <b:ModalBody>
-            <b:Form>
-              <b:FieldSet>
-                <b:FormGroup>
-                  <b:FormLabel for="country">Country</b:FormLabel>
-                  <b:SuggestBox b:id="country2" ui:field="country2"/>
-                </b:FormGroup>
-              </b:FieldSet>
-            </b:Form>
+            <b:FormLabel for="country">Country</b:FormLabel>
+            <b:SuggestBox b:id="country2" ui:field="country2"/>
           </b:ModalBody>
           <b:ModalFooter>
-            <b:Button type="PRIMARY">Do something</b:Button>
             <b:Button type="DANGER" dataDismiss="MODAL">Close</b:Button>
           </b:ModalFooter>
         </b:Modal>
-        <b:Button dataTarget="#suggestBoxModal" dataToggle="MODAL" type="PRIMARY" size="LARGE">SuggestBox
-          Modal
-        </b:Button>
-      </b:PanelBody>
-      <b:PanelFooter>
+        <b:Button dataTarget="#suggestBoxModal" dataToggle="MODAL" type="PRIMARY" size="LARGE">SuggestBox Modal</b:Button>
+      </b:CardBody>
+      <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
-<b:Form>\n
-\s\s<b:FieldSet>\n
-\s\s\s\s<b:FormGroup>\n
-\s\s\s\s\s\s<b:FormLabel for="country">Country</b:FormLabel>\n
-\s\s\s\s\s\s<b:SuggestBox b:id="country" ui:field="country" />\n
-\s\s\s\s</b:FormGroup>\n
-\s\s</b:FieldSet>\n
-</b:Form>
+<b:FormLabel for="country">Country</b:FormLabel>\n
+<b:SuggestBox b:id="country" ui:field="country"/>\n
+<html:Br/>\n
+<b:Modal title="SuggestBox Modal" closable="true" fade="true" dataBackdrop="STATIC" dataKeyboard="true" b:id="suggestBoxModal">\n
+\s<b:ModalBody>\n
+\s\s<b:FormLabel for="country">Country</b:FormLabel>\n
+\s\s<b:SuggestBox b:id="country2" ui:field="country2"/>\n
+\s</b:ModalBody>\n
+\s<b:ModalFooter>\n
+\s\s<b:Button type="DANGER" dataDismiss="MODAL">Close</b:Button>\n
+\s</b:ModalFooter>\n
+</b:Modal>\n
+<b:Button dataTarget="#suggestBoxModal" dataToggle="MODAL" type="PRIMARY" size="LARGE">SuggestBox Modal</b:Button>
                  ]]></d:PrettyPre>
         <b:Heading size="H5" text="Java Code:"/>
         <d:PrettyPre addStyleNames="lang-java"><![CDATA[
-@UiField(provided = true)\n
-protected SuggestBox country;\n\n
+MultiWordSuggestOracle oracle = new MultiWordSuggestOracle();\n
+oracle.addAll(Arrays.asList(COUNTRIES));\n
+country = new SuggestBox(oracle);\n
 \n
-public SuggestBoxView(final Binder uiBinder) {\n\n
-\s\sMultiWordSuggestOracle oracle = new MultiWordSuggestOracle();\n
-\s\soracle.addAll(Arrays.asList(COUNTRIES));\n
-\s\scountry = new SuggestBox(oracle);\n\n
-\s\sinitWidget(BINDER.createAndBindUi(this));\n\n
-}
+MultiWordSuggestOracle oracle2 = new MultiWordSuggestOracle();\n
+oracle2.addAll(Arrays.asList(COUNTRIES));\n
+country2 = new SuggestBox(oracle2);
                  ]]></d:PrettyPre>
         <b:Heading size="H5" text="CSS Styling:"/>
         <d:PrettyPre addStyleNames="lang-css"><![CDATA[
@@ -86,7 +73,7 @@ public SuggestBoxView(final Binder uiBinder) {\n\n
 \s\sbackground-color: #eee;\n
 }
                  ]]></d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 </ui:UiBinder>

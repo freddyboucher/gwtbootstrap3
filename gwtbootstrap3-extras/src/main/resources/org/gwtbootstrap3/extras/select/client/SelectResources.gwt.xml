@@ -19,5 +19,4 @@
   -->
 <module>
   <public path="resource"/>
-  <stylesheet src="css/bootstrap-select-1.13.18.min.cache.css"/>
 </module>

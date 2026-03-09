@@ -126,7 +126,7 @@ public class DateTimePickerBase extends Widget
   /**
    * DEFAULT values
    */
-  private String format = "mm/dd/yyyy hh:ii";
+  public String format = "mm/dd/yyyy hh:ii";
   private DateTimePickerFormatViewType formatViewType = DateTimePickerFormatViewType.DATE_TIME;
   private DateTimePickerDayOfWeek weekStart = DateTimePickerDayOfWeek.SUNDAY;
   private DateTimePickerDayOfWeek[] daysOfWeekDisabled = {};
@@ -307,6 +307,8 @@ public class DateTimePickerBase extends Widget
   @Override
   public void onShow(Event e) {
     validatorMixin.setShowing(true);
+    $(".datetimepicker.dropdown-menu").find(".prev").html("«");
+    $(".datetimepicker.dropdown-menu").find(".next").html("»");
     fireEvent(new ShowEvent(e));
   }
 

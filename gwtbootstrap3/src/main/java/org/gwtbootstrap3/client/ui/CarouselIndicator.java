@@ -20,26 +20,14 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import com.google.gwt.dom.client.Document;
-import com.google.gwt.user.client.ui.Widget;
-import java.util.List;
-import org.gwtbootstrap3.client.ui.base.ComplexWidget;
-import org.gwtbootstrap3.client.ui.base.HasActive;
-import org.gwtbootstrap3.client.ui.base.HasDataTarget;
-import org.gwtbootstrap3.client.ui.base.mixin.ActiveMixin;
-import org.gwtbootstrap3.client.ui.base.mixin.DataTargetMixin;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
 
 /**
  * @author Joshua Godi
  */
-public class CarouselIndicator extends ComplexWidget implements HasDataTarget, HasActive {
-
-  private final DataTargetMixin<CarouselIndicator> targetMixin = new DataTargetMixin<>(this);
-  private final ActiveMixin<CarouselIndicator> activeMixin = new ActiveMixin<>(this);
-
+public class CarouselIndicator extends Button {
   public CarouselIndicator() {
-    setElement(Document.get().createLIElement());
+    setStyleName(null);
   }
 
   public void setDataSlideTo(String dataSlideTo) {
@@ -48,35 +36,5 @@ public class CarouselIndicator extends ComplexWidget implements HasDataTarget, H
 
   public String getDataSlideTo() {
     return getElement().getAttribute(Attributes.DATA_SLIDE_TO);
-  }
-
-  @Override
-  public void setActive(boolean active) {
-    activeMixin.setActive(active);
-  }
-
-  @Override
-  public boolean isActive() {
-    return activeMixin.isActive();
-  }
-
-  @Override
-  public void setDataTargetWidgets(List<Widget> widgets) {
-    targetMixin.setDataTargetWidgets(widgets);
-  }
-
-  @Override
-  public void setDataTargetWidget(Widget widget) {
-    targetMixin.setDataTargetWidget(widget);
-  }
-
-  @Override
-  public void setDataTarget(String dataTarget) {
-    targetMixin.setDataTarget(dataTarget);
-  }
-
-  @Override
-  public String getDataTarget() {
-    return targetMixin.getDataTarget();
   }
 }

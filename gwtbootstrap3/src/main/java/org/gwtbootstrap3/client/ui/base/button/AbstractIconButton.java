@@ -26,12 +26,11 @@ import org.gwtbootstrap3.client.ui.base.HasIcon;
 import org.gwtbootstrap3.client.ui.base.HasIconPosition;
 import org.gwtbootstrap3.client.ui.base.mixin.IconTextMixin;
 import org.gwtbootstrap3.client.ui.constants.BadgePosition;
-import org.gwtbootstrap3.client.ui.constants.ButtonType;
-import org.gwtbootstrap3.client.ui.constants.IconFlip;
 import org.gwtbootstrap3.client.ui.constants.IconPosition;
-import org.gwtbootstrap3.client.ui.constants.IconRotate;
 import org.gwtbootstrap3.client.ui.constants.IconSize;
 import org.gwtbootstrap3.client.ui.constants.IconType;
+import org.gwtbootstrap3.client.ui.constants.Margin;
+import org.gwtbootstrap3.client.ui.constants.TextBgColor;
 
 /**
  * Base class for buttons that can contain an icon.
@@ -42,13 +41,6 @@ import org.gwtbootstrap3.client.ui.constants.IconType;
 public abstract class AbstractIconButton extends AbstractButton implements HasText, HasIcon, HasIconPosition, HasBadge {
 
   IconTextMixin<AbstractIconButton> iconTextMixin = new IconTextMixin<>(this);
-
-  protected AbstractIconButton() {
-  }
-
-  protected AbstractIconButton(ButtonType type) {
-    super(type);
-  }
 
   @Override
   public void setText(String text) {
@@ -91,79 +83,8 @@ public abstract class AbstractIconButton extends AbstractButton implements HasTe
   }
 
   @Override
-  public void setIconFlip(IconFlip iconFlip) {
-    iconTextMixin.setIconFlip(iconFlip);
-  }
-
-  @Override
-  public IconFlip getIconFlip() {
-    return iconTextMixin.getIconFlip();
-  }
-
-  @Override
-  public void setIconRotate(IconRotate iconRotate) {
-    iconTextMixin.setIconRotate(iconRotate);
-  }
-
-  @Override
-  public IconRotate getIconRotate() {
-    return iconTextMixin.getIconRotate();
-  }
-
-  @Override
-  public void setIconBordered(boolean iconBordered) {
-    iconTextMixin.setIconBordered(iconBordered);
-  }
-
-  @Override
-  public boolean isIconBordered() {
-    return iconTextMixin.isIconBordered();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public void setIconInverse(boolean iconInverse) {
-    iconTextMixin.setIconInverse(iconInverse);
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean isIconInverse() {
-    return iconTextMixin.isIconInverse();
-  }
-
-  @Override
-  public void setIconSpin(boolean iconSpin) {
-    iconTextMixin.setIconSpin(iconSpin);
-  }
-
-  @Override
-  public boolean isIconSpin() {
-    return iconTextMixin.isIconSpin();
-  }
-
-  @Override
-  public void setIconPulse(boolean iconPulse) {
-    iconTextMixin.setIconPulse(iconPulse);
-  }
-
-  @Override
-  public boolean isIconPulse() {
-    return iconTextMixin.isIconPulse();
-  }
-
-  @Override
-  public void setIconFixedWidth(boolean iconFixedWidth) {
-    iconTextMixin.setIconFixedWidth(iconFixedWidth);
-  }
-
-  @Override
-  public boolean isIconFixedWidth() {
-    return iconTextMixin.isIconFixedWidth();
+  public void setIconMargin(Margin margin) {
+    iconTextMixin.setIconMargin(margin);
   }
 
   @Override
@@ -189,5 +110,20 @@ public abstract class AbstractIconButton extends AbstractButton implements HasTe
   @Override
   public void setIconColor(String iconColor) {
     iconTextMixin.setIconColor(iconColor);
+  }
+
+  @Override
+  public void setBadgeTextBgColor(TextBgColor badgeStyle) {
+    iconTextMixin.setBadgeTextBgColor(badgeStyle);
+  }
+
+  @Override
+  public TextBgColor getBadgeTextBgColor() {
+    return iconTextMixin.getBadgeTextBgColor();
+  }
+
+  @Override
+  public void setIconStyleName(String styleName) {
+    iconTextMixin.setIconStyleName(styleName);
   }
 }

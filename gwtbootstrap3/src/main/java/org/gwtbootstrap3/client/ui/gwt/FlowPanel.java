@@ -24,23 +24,35 @@ import com.google.gwt.user.client.ui.Widget;
 import java.util.List;
 import org.gwtbootstrap3.client.ui.base.HasDataSpy;
 import org.gwtbootstrap3.client.ui.base.HasDataTarget;
+import org.gwtbootstrap3.client.ui.base.HasFloat;
 import org.gwtbootstrap3.client.ui.base.HasId;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
+import org.gwtbootstrap3.client.ui.base.HasSpacing;
+import org.gwtbootstrap3.client.ui.base.HasTextBgColor;
+import org.gwtbootstrap3.client.ui.base.HasTheme;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.DataSpyMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.DataTargetMixin;
+import org.gwtbootstrap3.client.ui.base.mixin.FloatMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
+import org.gwtbootstrap3.client.ui.constants.Float;
+import org.gwtbootstrap3.client.ui.constants.Margin;
+import org.gwtbootstrap3.client.ui.constants.Padding;
 import org.gwtbootstrap3.client.ui.constants.Spy;
+import org.gwtbootstrap3.client.ui.constants.TextBgColor;
+import org.gwtbootstrap3.client.ui.constants.Theme;
 
 /**
  * @author Sven Jacobs
  */
-public class FlowPanel extends com.google.gwt.user.client.ui.FlowPanel implements HasDataSpy, HasId, HasDataTarget, HasResponsiveness {
+public class FlowPanel extends com.google.gwt.user.client.ui.FlowPanel
+    implements HasDataSpy, HasId, HasDataTarget, HasResponsiveness, HasSpacing, HasTheme, HasTextBgColor, HasFloat {
 
   private final DataSpyMixin<FlowPanel> spyMixin = new DataSpyMixin<>(this);
   private final IdMixin<FlowPanel> idMixin = new IdMixin<>(this);
   private final DataTargetMixin<FlowPanel> targetMixin = new DataTargetMixin<>(this);
+  private final FloatMixin<FlowPanel> floatMixin = new FloatMixin<>(this);
 
   @Override
   public void setDataSpy(Spy spy) {
@@ -90,5 +102,44 @@ public class FlowPanel extends com.google.gwt.user.client.ui.FlowPanel implement
   @Override
   public void setHiddenOn(DeviceSize deviceSize) {
     StyleHelper.setHiddenOn(this, deviceSize);
+  }
+
+  @Override
+  public void setMargin(Margin margin) {
+    StyleHelper.addEnumStyleName(this, margin);
+  }
+
+  @Override
+  public void setPadding(Padding padding) {
+    StyleHelper.addEnumStyleName(this, padding);
+  }
+
+  @Override
+  public void setTheme(Theme theme) {
+    if (theme != null) {
+      getElement().setAttribute("data-bs-theme", theme.getValue());
+    } else {
+      getElement().removeAttribute("data-bs-theme");
+    }
+  }
+
+  @Override
+  public void setTextBgColor(TextBgColor textBgColor) {
+    StyleHelper.addUniqueEnumStyleName(this, TextBgColor.class, textBgColor);
+  }
+
+  @Override
+  public TextBgColor getTextBgColor() {
+    return TextBgColor.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public void setFloat(Float _float) {
+    floatMixin.setFloat(_float);
+  }
+
+  @Override
+  public Float getFloat() {
+    return floatMixin.getFloat();
   }
 }

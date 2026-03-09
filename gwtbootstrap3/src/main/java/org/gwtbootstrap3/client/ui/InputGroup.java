@@ -20,6 +20,8 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.user.client.Element;
+import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.base.HasSize;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.InputGroupSize;
@@ -27,12 +29,12 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.gwt.FlowPanel;
 
 /**
- * Input group parent element of {@link InputGroupAddon}.
+ * Input group parent element of {@link InputGroupText}.
  *
  * @author Sven Jacobs
  * @author Joshua Godi
  * @author Tercio Gaudencio Filho (terciofilho [at] gmail.com)
- * @see InputGroupAddon
+ * @see InputGroupText
  */
 public class InputGroup extends FlowPanel implements HasSize<InputGroupSize> {
 
@@ -48,5 +50,21 @@ public class InputGroup extends FlowPanel implements HasSize<InputGroupSize> {
   @Override
   public InputGroupSize getSize() {
     return InputGroupSize.fromStyleName(getStyleName());
+  }
+
+  @Override
+  protected void add(Widget child, Element container) {
+    super.add(child, container);
+    if (child instanceof Feedback) {
+      addStyleName(Styles.HAS_VALIDATION);
+    }
+  }
+
+  @Override
+  public void insert(Widget w, int beforeIndex) {
+    super.insert(w, beforeIndex);
+    if (w instanceof Feedback) {
+      addStyleName(Styles.HAS_VALIDATION);
+    }
   }
 }

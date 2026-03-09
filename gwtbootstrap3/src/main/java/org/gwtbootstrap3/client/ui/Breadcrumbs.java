@@ -21,6 +21,7 @@ package org.gwtbootstrap3.client.ui;
  */
 
 import com.google.gwt.user.client.ui.Widget;
+import org.gwtbootstrap3.client.ui.base.AbstractListItem;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.OrderedList;
 
@@ -32,30 +33,20 @@ public class Breadcrumbs extends OrderedList {
     setStyleName(Styles.BREADCRUMB);
   }
 
-  public Breadcrumbs(Widget... widgets) {
-    this();
-
-    for (Widget widget : widgets) {
-      add(widget);
-    }
+  public Breadcrumbs(AbstractListItem... widgets) {
+    super(widgets);
+    setStyleName(Styles.BREADCRUMB);
   }
 
-  @Override
-  protected void onAttach() {
-    if (!isOrWasAttached() && getChildren().size() > 0) {
-      Widget lastWidget = getChildren().get(getChildren().size() - 1);
-      lastWidget.addStyleName(Styles.ACTIVE);
-    }
-
-    super.onAttach();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public void add(Widget w) {
-    w.addStyleName(Styles.ACTIVE);
+    if (w instanceof AbstractListItem) {
+      w.addStyleName(Styles.BREADCRUMB_ITEM);
+    }
     super.add(w);
+  }
+
+  public void setSeparator(String separator) {
+    getElement().setAttribute("style", "--bs-breadcrumb-divider: '" + separator + "';");
   }
 }

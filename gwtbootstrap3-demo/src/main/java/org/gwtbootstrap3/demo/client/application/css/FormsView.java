@@ -23,11 +23,13 @@ package org.gwtbootstrap3.demo.client.application.css;
 import com.google.gwt.core.client.GWT;
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
 import org.gwtbootstrap3.client.ui.Button;
-import org.gwtbootstrap3.client.ui.FormGroup;
-import org.gwtbootstrap3.client.ui.constants.ValidationState;
+import org.gwtbootstrap3.client.ui.Feedback;
+import org.gwtbootstrap3.client.ui.TextBox;
+import org.gwtbootstrap3.client.ui.constants.FeedbackValidation;
+import org.gwtbootstrap3.client.ui.constants.Validation;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 
 /**
  * @author Joshua Godi
@@ -35,15 +37,15 @@ import org.gwtbootstrap3.client.ui.constants.ValidationState;
 public class FormsView extends Composite {
   private static final Binder BINDER = GWT.create(Binder.class);
   @UiField
-  FormGroup formGroup;
+  TextBox textBox;
   @UiField
   Button none;
   @UiField
   Button success;
   @UiField
-  Button warning;
-  @UiField
   Button error;
+  @UiField
+  Feedback feedback;
 
   interface Binder extends UiBinder<Widget, FormsView> {
   }
@@ -51,12 +53,14 @@ public class FormsView extends Composite {
   public FormsView() {
     initWidget(BINDER.createAndBindUi(this));
 
-    none.addClickHandler(event -> formGroup.setValidationState(ValidationState.NONE));
-
-    success.addClickHandler(event -> formGroup.setValidationState(ValidationState.SUCCESS));
-
-    warning.addClickHandler(event -> formGroup.setValidationState(ValidationState.WARNING));
-
-    error.addClickHandler(event -> formGroup.setValidationState(ValidationState.ERROR));
+    none.addClickHandler(event -> textBox.setValidation(Validation.NONE));
+    success.addClickHandler(event -> {
+      textBox.setValidation(Validation.VALID);
+      feedback.setValidation(FeedbackValidation.VALID);
+    });
+    error.addClickHandler(event -> {
+      textBox.setValidation(Validation.INVALID);
+      feedback.setValidation(FeedbackValidation.INVALID);
+    });
   }
 }

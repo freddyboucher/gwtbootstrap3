@@ -21,43 +21,41 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <html:Div>
-    <b:PageHeader text="Dropdowns"/>
+    <b:Heading size="H1" text="Dropdowns"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <b:DropDown>
           <b:Anchor dataToggle="DROPDOWN">Click to toggle dropdown</b:Anchor>
           <b:DropDownMenu>
             <b:DropDownHeader>Header 1</b:DropDownHeader>
-            <b:AnchorListItem>Action 1</b:AnchorListItem>
-            <b:AnchorListItem icon="CAMERA">Action 2</b:AnchorListItem>
-            <b:Divider/>
+            <b:AnchorListItem text="Action 1"/>
+            <b:AnchorListItem icon="_CAMERA" text="Action 2"/>
+            <b:DropdownDivider/>
             <b:DropDownHeader>Header 2</b:DropDownHeader>
-            <b:AnchorListItem icon="CREDIT_CARD" iconPosition="RIGHT" iconSpin="true">Action 3
-            </b:AnchorListItem>
-            <b:AnchorListItem enabled="false">Action 4 (disabled)</b:AnchorListItem>
+            <b:AnchorListItem icon="_CREDIT_CARD" iconPosition="RIGHT" text="Action 3"/>
+            <b:AnchorListItem enabled="false" text="Action 4 (disabled)"/>
           </b:DropDownMenu>
         </b:DropDown>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:DropDown&gt;\n
-          \s\s&lt;b:Anchor dataToggle="DROPDOWN"&gt;Click to toggle dropdown&lt;/b:Anchor&gt;\n
-          \s\s&lt;b:DropDownMenu&gt;\n
-          \s\s\s\s&lt;b:DropDownHeader&gt;Header 1&lt;/b:DropDownHeader&gt;\n
-          \s\s\s\s&lt;b:AnchorListItem&gt;Action 1&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s&lt;b:AnchorListItem icon="CAMERA"&gt;Action 2&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s&lt;b:Divider/&gt;\n
-          \s\s\s\s&lt;b:DropDownHeader&gt;Header 2&lt;/b:DropDownHeader&gt;\n
-          \s\s\s\s&lt;b:AnchorListItem icon="CREDIT_CARD" iconPosition="RIGHT" iconSpin="true"&gt;Action 3&lt;/b:AnchorListItem&gt;\n
-          \s\s\s\s&lt;b:AnchorListItem enabled="false"&gt;Action 4 (disabled)&lt;/b:AnchorListItem&gt;\n
-          \s\s&lt;/b:DropDownMenu&gt;\n &lt;/b:DropDown&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:DropDown>\n
+\s<b:Anchor dataToggle="DROPDOWN">Click to toggle dropdown</b:Anchor>\n
+\s<b:DropDownMenu>\n
+\s\s<b:DropDownHeader>Header 1</b:DropDownHeader>\n
+\s\s<b:AnchorListItem text="Action 1"/>\n
+\s\s<b:AnchorListItem icon="_CAMERA" text="Action 2"/>\n
+\s\s<b:DropdownDivider/>\n
+\s\s<b:DropDownHeader>Header 2</b:DropDownHeader>\n
+\s\s<b:AnchorListItem icon="_CREDIT_CARD" iconPosition="RIGHT" text="Action 3"/>\n
+\s\s<b:AnchorListItem enabled="false" text="Action 4 (disabled)"/>\n
+\s</b:DropDownMenu>\n
+</b:DropDown>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

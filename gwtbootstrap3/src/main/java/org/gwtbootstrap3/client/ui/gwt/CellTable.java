@@ -28,6 +28,7 @@ import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
 import org.gwtbootstrap3.client.ui.constants.TableType;
+import org.gwtbootstrap3.client.ui.html.Div;
 
 /**
  * @author Joshua Godi
@@ -71,7 +72,7 @@ public class CellTable<T> extends com.google.gwt.user.cellview.client.CellTable<
    * @param resources the resources to use for this widget
    */
   public CellTable(int pageSize, Resources resources) {
-    super(pageSize, resources, null);
+    this(pageSize, resources, null);
   }
 
   /**
@@ -83,7 +84,20 @@ public class CellTable<T> extends com.google.gwt.user.cellview.client.CellTable<
    *                    object should act as its own key
    */
   public CellTable(int pageSize, ProvidesKey<T> keyProvider) {
-    super(pageSize, getDefaultResources(), keyProvider);
+    this(pageSize, getDefaultResources(), keyProvider);
+  }
+
+  /**
+   * Constructs a table with the given page size, the specified
+   * {@link Resources}, and the given key provider.
+   *
+   * @param pageSize    the page size
+   * @param resources   the resources to use for this widget
+   * @param keyProvider an instance of ProvidesKey<T>, or null if the record
+   *                    object should act as its own key
+   */
+  public CellTable(int pageSize, Resources resources, ProvidesKey<T> keyProvider) {
+    this(pageSize, resources, keyProvider, createDefaultLoadingIndicator(resources));
   }
 
   /**
@@ -125,6 +139,23 @@ public class CellTable<T> extends com.google.gwt.user.cellview.client.CellTable<
                    boolean attachLoadingPanel) {
     super(pageSize, resources, keyProvider, loadingIndicator, enableColGroup, attachLoadingPanel);
     StyleHelper.addEnumStyleName(this, TableType.DEFAULT);
+    setSkipRowHoverCheck(true);
+    setSkipRowHoverStyleUpdate(true);
+    setSkipRowHoverFloatElementCheck(true);
+    setHover(true);
+  }
+
+  /**
+   * Create the default loading indicator using the loading image in the
+   * specified {@link Resources}.
+   *
+   * @param resources the resources
+   * @return a widget loading indicator
+   */
+  public static Widget createDefaultLoadingIndicator(Resources resources) {
+    Div spinner = new Div();
+    spinner.addStyleName("spinner-border text-secondary spinner-border-sm");
+    return spinner;
   }
 
   private static Resources getDefaultResources() {
@@ -161,11 +192,11 @@ public class CellTable<T> extends com.google.gwt.user.cellview.client.CellTable<
     }
   }
 
-  public void setCondensed(boolean condensed) {
-    if (condensed) {
-      StyleHelper.addEnumStyleName(this, TableType.CONDENSED);
+  public void setSmall(boolean small) {
+    if (small) {
+      StyleHelper.addEnumStyleName(this, TableType.SM);
     } else {
-      StyleHelper.removeEnumStyleName(this, TableType.CONDENSED);
+      StyleHelper.removeEnumStyleName(this, TableType.SM);
     }
   }
 
@@ -236,52 +267,52 @@ public class CellTable<T> extends com.google.gwt.user.cellview.client.CellTable<
 
     @Override
     public String cellTableCell() {
-      return B + "cell";
+      return "";
     }
 
     @Override
     public String cellTableEvenRow() {
-      return "even";
+      return "";
     }
 
     @Override
     public String cellTableEvenRowCell() {
-      return DUMMY;
+      return "";
     }
 
     @Override
     public String cellTableFirstColumn() {
-      return DUMMY; // Bootstrap3 uses "smart selectors"
+      return "";
     }
 
     @Override
     public String cellTableFirstColumnFooter() {
-      return DUMMY;
+      return "";
     }
 
     @Override
     public String cellTableFirstColumnHeader() {
-      return DUMMY;
+      return "";
     }
 
     @Override
     public String cellTableFooter() {
-      return DUMMY;
+      return "";
     }
 
     @Override
     public String cellTableHeader() {
-      return DUMMY;
+      return "";
     }
 
     @Override
     public String cellTableHoveredRow() {
-      return "active";
+      return "";
     }
 
     @Override
     public String cellTableHoveredRowCell() {
-      return "active";
+      return "";
     }
 
     @Override
@@ -331,7 +362,7 @@ public class CellTable<T> extends com.google.gwt.user.cellview.client.CellTable<
 
     @Override
     public String cellTableSelectedRow() {
-      return "info";
+      return "table-active";
     }
 
     @Override

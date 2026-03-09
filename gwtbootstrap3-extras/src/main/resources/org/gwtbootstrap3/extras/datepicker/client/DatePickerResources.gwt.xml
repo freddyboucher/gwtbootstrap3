@@ -19,5 +19,5 @@
   -->
 <module>
   <public path="resource"/>
-  <stylesheet src="css/bootstrap-datepicker3-1.10.0.min.cache.css"/>
+  <stylesheet src="css/bootstrap-datepicker-1.10.0.min.cache.css"/>
 </module>

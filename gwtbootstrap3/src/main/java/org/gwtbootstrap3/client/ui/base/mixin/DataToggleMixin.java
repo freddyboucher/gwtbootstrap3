@@ -38,8 +38,10 @@ public class DataToggleMixin<T extends UIObject & HasDataToggle> extends Abstrac
   public void setDataToggle(Toggle toggle) {
     if (toggle != null) {
       uiObject.getElement().setAttribute(Attributes.DATA_TOGGLE, toggle.getToggle());
+      uiObject.getElement().setAttribute("role", "button");
     } else {
       uiObject.getElement().removeAttribute(Attributes.DATA_TOGGLE);
+      uiObject.getElement().removeAttribute("role");
     }
   }
 

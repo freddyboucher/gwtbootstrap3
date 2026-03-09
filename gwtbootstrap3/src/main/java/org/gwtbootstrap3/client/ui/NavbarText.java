@@ -27,44 +27,17 @@ import org.gwtbootstrap3.client.ui.base.ComplexWidget;
 import org.gwtbootstrap3.client.ui.base.HasResponsiveness;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
-import org.gwtbootstrap3.client.ui.constants.NavbarPull;
-import org.gwtbootstrap3.client.ui.constants.Pull;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
 /**
  * @author Sven Jacobs
  * @author Joshua Godi
- * @see NavbarLink
  */
 public class NavbarText extends ComplexWidget implements HasResponsiveness {
 
   public NavbarText() {
-    setElement(Document.get().createPElement());
+    setElement(Document.get().createSpanElement());
     setStyleName(Styles.NAVBAR_TEXT);
-  }
-
-  @Override
-  public void setPull(Pull pull) {
-    NavbarPull navbarPull = NavbarPull.NONE;
-
-    if (pull == Pull.LEFT) {
-      navbarPull = NavbarPull.LEFT;
-    } else {
-      navbarPull = NavbarPull.RIGHT;
-    }
-
-    StyleHelper.addUniqueEnumStyleName(this, NavbarPull.class, navbarPull);
-  }
-
-  @Override
-  public Pull getPull() {
-    NavbarPull navbarPull = NavbarPull.fromStyleName(getStyleName());
-
-    if (navbarPull == NavbarPull.NONE) {
-      return Pull.NONE;
-    }
-
-    return navbarPull == NavbarPull.RIGHT ? Pull.RIGHT : Pull.LEFT;
   }
 
   @Override

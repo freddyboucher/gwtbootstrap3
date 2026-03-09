@@ -20,7 +20,7 @@ package org.gwtbootstrap3.extras.gallery.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
+import static org.gwtbootstrap3.client.shared.js.JQuery.$;
 
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
@@ -291,17 +291,17 @@ public class Gallery extends ComplexWidget {
 
     prev = new Anchor("");
     prev.getElement().setClassName("prev");
-    prev.setIcon(IconType.CARET_LEFT);
+    prev.setIcon(IconType._CARET_LEFT_FILL);
     galleryRoot.add(prev);
 
     next = new Anchor("");
     next.getElement().setClassName("next");
-    next.setIcon(IconType.CARET_RIGHT);
+    next.setIcon(IconType._CARET_RIGHT_FILL);
     galleryRoot.add(next);
 
     close = new Anchor("");
     close.getElement().setClassName("close");
-    close.setIcon(IconType.CLOSE);
+    close.setIcon(IconType._X);
     galleryRoot.add(close);
 
     indicator = new OrderedList();

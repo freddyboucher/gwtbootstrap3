@@ -27,7 +27,6 @@ import org.gwtbootstrap3.client.ui.base.ComplexWidget;
 import org.gwtbootstrap3.client.ui.base.HasHref;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
-import org.gwtbootstrap3.client.ui.constants.IconType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Span;
 
@@ -39,7 +38,7 @@ public class CarouselControl extends ComplexWidget implements HasHref, HasText {
   private static final String BUTTON = "button";
 
   private final AnchorElement anchorElem;
-  private final Icon icon;
+  private final Span icon;
   private final Span span;
 
   public CarouselControl() {
@@ -51,31 +50,25 @@ public class CarouselControl extends ComplexWidget implements HasHref, HasText {
     anchorElem.setAttribute(Attributes.ROLE, BUTTON);
 
     // Icon
-    icon = new Icon();
+    icon = new Span();
     add(icon);
 
     // Span (SR_ONLY)
     span = new Span();
-    span.setStyleName(Styles.SR_ONLY);
+    span.setStyleName(Styles.VISUALLY_HIDDEN);
     add(span);
   }
 
-  public void setIconType(IconType iconType) {
-    icon.setType(iconType);
-  }
-
   public void setPrev(boolean prev) {
-    getElement().removeAttribute(Attributes.DATA_SLIDE);
     getElement().setAttribute(Attributes.DATA_SLIDE, Carousel.PREV);
-    StyleHelper.toggleStyleName(this, prev, Styles.LEFT);
-    icon.addStyleName(Styles.ICON_PREV);
+    StyleHelper.toggleStyleName(this, prev, Styles.CAROUSEL_CONTROL_PREV);
+    icon.addStyleName(Styles.CAROUSEL_CONTROL_PREV_ICON);
   }
 
   public void setNext(boolean next) {
-    getElement().removeAttribute(Attributes.DATA_SLIDE);
     getElement().setAttribute(Attributes.DATA_SLIDE, Carousel.NEXT);
-    StyleHelper.toggleStyleName(this, next, Styles.RIGHT);
-    icon.addStyleName(Styles.ICON_NEXT);
+    StyleHelper.toggleStyleName(this, next, Styles.CAROUSEL_CONTROL_NEXT);
+    icon.addStyleName(Styles.CAROUSEL_CONTROL_NEXT_ICON);
   }
 
   @Override

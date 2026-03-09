@@ -28,14 +28,17 @@ import com.google.gwt.user.cellview.client.Column;
 import com.google.gwt.user.cellview.client.SimplePager;
 import com.google.gwt.user.cellview.client.TextColumn;
 import com.google.gwt.user.client.Window;
-import com.google.gwt.user.client.ui.Composite;
 import com.google.gwt.user.client.ui.Widget;
 import com.google.gwt.view.client.ListDataProvider;
+import com.google.gwt.view.client.SingleSelectionModel;
+import java.util.stream.IntStream;
 import org.gwtbootstrap3.client.ui.Pagination;
 import org.gwtbootstrap3.client.ui.constants.ButtonType;
 import org.gwtbootstrap3.client.ui.constants.IconType;
+import org.gwtbootstrap3.client.ui.constants.Margin;
 import org.gwtbootstrap3.client.ui.gwt.ButtonCell;
 import org.gwtbootstrap3.client.ui.gwt.CellTable;
+import org.gwtbootstrap3.client.ui.gwt.Composite;
 import org.gwtbootstrap3.client.ui.gwt.DataGrid;
 import org.gwtbootstrap3.demo.client.pojo.TableTestPojo;
 
@@ -50,6 +53,8 @@ public class TablesView extends Composite {
   Pagination dataGridPagination;
   @UiField(provided = true)
   CellTable<TableTestPojo> cellTable = new CellTable<>(10);
+  @UiField(provided = true)
+  CellTable<TableTestPojo> loadingCellTable = new CellTable<>(10);
   @UiField
   Pagination cellTablePagination;
 
@@ -68,12 +73,12 @@ public class TablesView extends Composite {
     initTable(cellTable, cellTablePager, cellTablePagination, cellTableProvider);
     initMockData(dataGridPagination, dataGridPager, dataGridProvider);
     initMockData(cellTablePagination, cellTablePager, cellTableProvider);
+
+    initTable(loadingCellTable, null, null, null);
   }
 
   private void initMockData(Pagination pagination, SimplePager simplePager, ListDataProvider<TableTestPojo> dataProvider) {
-    for (int i = 0; i < 25; i++) {
-      dataProvider.getList().add(new TableTestPojo("Test " + i, "Test " + i, "Test " + i));
-    }
+    IntStream.range(0, 25).forEach(i -> dataProvider.getList().add(new TableTestPojo("Test " + i, "Test " + i, "Test " + i)));
     dataProvider.flush();
     pagination.rebuild(simplePager);
   }
@@ -81,7 +86,6 @@ public class TablesView extends Composite {
   private void initTable(AbstractCellTable<TableTestPojo> grid, SimplePager pager, Pagination pagination,
                          ListDataProvider<TableTestPojo> dataProvider) {
     TextColumn<TableTestPojo> col1 = new TextColumn<>() {
-
       @Override
       public String getValue(TableTestPojo object) {
         return String.valueOf(object.getField1());
@@ -90,7 +94,6 @@ public class TablesView extends Composite {
     grid.addColumn(col1, "Field 1");
 
     TextColumn<TableTestPojo> col2 = new TextColumn<>() {
-
       @Override
       public String getValue(TableTestPojo object) {
         return String.valueOf(object.getField1());
@@ -99,7 +102,6 @@ public class TablesView extends Composite {
     grid.addColumn(col2, "Field 2");
 
     TextColumn<TableTestPojo> col3 = new TextColumn<>() {
-
       @Override
       public String getValue(TableTestPojo object) {
         return String.valueOf(object.getField1());
@@ -107,7 +109,9 @@ public class TablesView extends Composite {
     };
     grid.addColumn(col3, "Field 3");
 
-    Column<TableTestPojo, String> col4 = new Column<>(new ButtonCell(ButtonType.PRIMARY, IconType.GITHUB)) {
+    ButtonCell buttonCell = new ButtonCell(ButtonType.PRIMARY, IconType._GITHUB);
+    buttonCell.setIconMargin(Margin.ME_1);
+    Column<TableTestPojo, String> col4 = new Column<>(buttonCell) {
       @Override
       public String getValue(TableTestPojo object) {
         return "Click Me";
@@ -116,10 +120,13 @@ public class TablesView extends Composite {
     col4.setFieldUpdater((index, object, value) -> Window.alert("Clicked!"));
     grid.addColumn(col4, "Buttons");
 
-    grid.addRangeChangeHandler(event -> pagination.rebuild(pager));
+    if (pager != null && pagination != null && dataProvider != null) {
+      grid.addRangeChangeHandler(event -> pagination.rebuild(pager));
+      grid.setSelectionModel(new SingleSelectionModel<>());
 
-    pager.setDisplay(grid);
-    pagination.clear();
-    dataProvider.addDataDisplay(grid);
+      pager.setDisplay(grid);
+      pagination.clear();
+      dataProvider.addDataDisplay(grid);
+    }
   }
 }

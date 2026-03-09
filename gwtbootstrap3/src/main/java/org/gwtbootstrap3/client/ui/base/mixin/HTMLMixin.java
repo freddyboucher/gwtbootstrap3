@@ -20,8 +20,6 @@ package org.gwtbootstrap3.client.ui.base.mixin;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.user.client.ui.UIObject;
 
@@ -48,6 +46,6 @@ public class HTMLMixin<T extends UIObject> extends TextMixin<T> {
   }
 
   private void setInnerHTML(Element e, String html) {
-    $(e).html(html);
+    e.setInnerHTML(html);
   }
 }

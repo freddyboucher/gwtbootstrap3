@@ -33,7 +33,7 @@ public class SliderEntryPoint implements EntryPoint {
   @Override
   public void onModuleLoad() {
     if (Js.asPropertyMap(DomGlobal.window).get("Slider") == null) {
-      GwtBootstrap3EntryPoint.addScript("bootstrap-slider-10.6.2.min.cache.js", true);
+      GwtBootstrap3EntryPoint.addScript("bootstrap-slider-11.0.2.min.cache.js", true);
     }
   }
 }

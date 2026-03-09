@@ -27,13 +27,25 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
  * @author Sven Jacobs
  */
 public enum ButtonType implements Type, Style.HasCssName {
-  DEFAULT("btn-default"),
+  NONE(""),
   PRIMARY("btn-primary"),
+  SECONDARY("btn-secondary"),
   SUCCESS("btn-success"),
-  INFO("btn-info"),
-  WARNING("btn-warning"),
   DANGER("btn-danger"),
-  LINK("btn-link");
+  WARNING("btn-warning"),
+  INFO("btn-info"),
+  LIGHT("btn-light"),
+  DARK("btn-dark"),
+  LINK("btn-link"),
+  OUTLINE_PRIMARY("btn-outline-primary"),
+  OUTLINE_SECONDARY("btn-outline-secondary"),
+  OUTLINE_SUCCESS("btn-outline-success"),
+  OUTLINE_DANGER("btn-outline-danger"),
+  OUTLINE_WARNING("btn-outline-warning"),
+  OUTLINE_INFO("btn-outline-info"),
+  OUTLINE_LIGHT("btn-outline-light"),
+  OUTLINE_DARK("btn-outline-dark"),
+  ;
 
   private final String cssClass;
 
@@ -47,6 +59,6 @@ public enum ButtonType implements Type, Style.HasCssName {
   }
 
   public static ButtonType fromStyleName(String styleName) {
-    return EnumHelper.fromStyleName(styleName, ButtonType.class, DEFAULT);
+    return EnumHelper.fromStyleName(styleName, ButtonType.class, null);
   }
 }

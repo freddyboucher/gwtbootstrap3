@@ -22,10 +22,6 @@
     xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <ui:style>
-    .top {
-      top: 100px !important;
-    }
-
     .logRow {
       border: 1px solid #888888;
       padding: 5px;
@@ -35,19 +31,13 @@
     .logTitle {
       margin-right: 10px;
     }
-
-    .margin {
-      margin-left: 10px;
-    }
   </ui:style>
   <html:Div>
-    <b:PageHeader text="Modals"/>
+    <b:Heading size="H1" text="Modals"/>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Basic"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
         <b:Modal title="Cupcake ipsum" closable="true" fade="true" dataBackdrop="STATIC" dataKeyboard="true" b:id="myModal"
             ui:field="modal">
           <b:ModalBody>
@@ -117,63 +107,189 @@
             <b:Button type="DANGER" dataDismiss="MODAL">Close</b:Button>
           </b:ModalFooter>
         </b:Modal>
-        <b:Button dataTarget="#myModal" dataToggle="MODAL" type="PRIMARY" size="LARGE">Click to show modal
-        </b:Button>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Modal title="Cupcake ipsum" closable="true" fade="true" dataBackdrop="STATIC"
-          dataKeyboard="true" b:id="myModal"&gt;\n
-          \s\s&lt;b:ModalBody&gt;\n
-          \s\s\s\s&lt;g:HTML&gt;Modal body...&lt;/g:HTML&gt;\n
-          \s\s&lt;/b:ModalBody&gt;\n
-          \s\s&lt;b:ModalFooter&gt;\n
-          \s\s\s\s&lt;b:Button type="PRIMARY"&gt;Do something&lt;/b:Button&gt;\n
-          \s\s\s\s&lt;b:Button type="DANGER" dataDismiss="MODAL"&gt;Close&lt;/b:Button&gt;\n
-          \s\s&lt;/b:ModalFooter&gt;\n &lt;/b:Modal&gt;\n
-          \n &lt;b:Button dataTarget="#myModal" dataToggle="MODAL" type="PRIMARY" size="LARGE"&gt;Click to
-          show modal&lt;/b:Button&gt;
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+        <b:Button dataTarget="#myModal" dataToggle="MODAL" type="PRIMARY">Click to show modal</b:Button>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Modal title="Cupcake ipsum" closable="true" fade="true" dataBackdrop="STATIC" dataKeyboard="true" b:id="myModal"\n
+\s\sui:field="modal">\n
+\s<b:ModalBody>\n
+\s\s<g:HTML>\n
+\s\s\s<p>\n
+\s\s\s\sCake icing icing topping. Macaroon halvah candy canes sesame snaps. Tootsie roll\n
+\s\s\s\sjelly bear claw liquorice sweet. Caramels lemon drops sweet brownie sugar plum\n
+\s\s\s\schocolate bear claw macaroon. Biscuit jelly beans caramels jelly lollipop cupcake\n
+\s\s\s\swafer. Cotton candy tootsie roll chocolate cake jelly beans macaroon pudding bear\n
+\s\s\s\sclaw. Sweet roll danish marshmallow bonbon gummies caramels marzipan croissant.\n
+\s\s\s\sDessert gummi bears jelly-o jelly-o danish. Dessert lollipop bonbon halvah tootsie\n
+\s\s\s\sroll dragée applicake. Cupcake lemon drops topping soufflé halvah chocolate cake\n
+\s\s\s\ssesame snaps applicake. Chocolate bar applicake tiramisu sweet chocolate bar topping\n
+\s\s\s\sapple pie cupcake. Jujubes tootsie roll ice cream.\n
+\s\s\s</p>\n
+\s\s\s<p>\n
+\s\s\s\sLemon drops fruitcake powder. Tiramisu marzipan tootsie roll macaroon jujubes carrot\n
+\s\s\s\scake. Cookie halvah croissant pastry jelly beans unerdwear.com dragée. Gummi bears\n
+\s\s\s\sjujubes muffin candy canes pastry lollipop pastry macaroon. Pastry carrot cake\n
+\s\s\s\ssoufflé chocolate bar cheesecake unerdwear.com sugar plum cupcake. Wafer cake\n
+\s\s\s\sdessert carrot cake apple pie tiramisu. Jujubes chocolate bar macaroon sugar plum\n
+\s\s\s\scroissant cake jelly sugar plum caramels. Sweet roll biscuit marshmallow.\n
+\s\s\s\sGingerbread bear claw liquorice tootsie roll lollipop sweet roll gingerbread tootsie\n
+\s\s\s\sroll. Sesame snaps bonbon donut pastry gummies caramels bonbon tart carrot cake.\n
+\s\s\s\sCheesecake bear claw tootsie roll muffin cupcake chocolate cake. Tootsie roll\n
+\s\s\s\scroissant carrot cake gingerbread.\n
+\s\s\s</p>\n
+\s\s\s<p>\n
+\s\s\s\sCroissant lollipop brownie wafer croissant cupcake. Powder sweet roll jujubes\n
+\s\s\s\sbrownie oat cake. Unerdwear.com apple pie croissant oat cake wafer. Jelly chupa\n
+\s\s\s\schups muffin sugar plum chocolate cake chocolate cake pastry. Sugar plum jelly beans\n
+\s\s\s\smuffin tiramisu topping macaroon donut jelly-o croissant. Ice cream powder chocolate\n
+\s\s\s\scake chocolate cake macaroon halvah pie carrot cake. Tart liquorice cake\n
+\s\s\s\sunerdwear.com cookie unerdwear.com. Chupa chups cotton candy pudding bear claw candy\n
+\s\s\s\scanes biscuit topping. Donut lemon drops gummies gingerbread gummi bears. Cheesecake\n
+\s\s\s\sgingerbread pie danish pie brownie fruitcake chupa chups. Marshmallow wafer tart\n
+\s\s\s\smacaroon jelly-o danish. Tiramisu jelly beans chocolate bar gingerbread bonbon\n
+\s\s\s\scupcake macaroon gummies pastry. Jelly-o chupa chups lollipop lemon drops dessert\n
+\s\s\s\stootsie roll oat cake cookie.\n
+\s\s\s</p>\n
+\s\s\s<p>\n
+\s\s\s\sDessert candy canes cheesecake tart marzipan. Bonbon marzipan bear claw ice cream\n
+\s\s\s\sliquorice powder. Pastry pudding danish lollipop jujubes sweet roll sweet tiramisu\n
+\s\s\s\schocolate bar. Caramels bear claw pastry muffin dessert cotton candy bonbon\n
+\s\s\s\sfruitcake. Pastry brownie bonbon applicake ice cream topping bear claw applicake.\n
+\s\s\s\sBrownie halvah jujubes wafer. Sesame snaps candy canes caramels. Apple pie sweet\n
+\s\s\s\sroll lollipop. Donut candy gingerbread halvah pudding toffee liquorice chocolate\n
+\s\s\s\sicing. Carrot cake gingerbread muffin cookie. Candy tootsie roll candy canes halvah\n
+\s\s\s\ssweet cheesecake sesame snaps sugar plum. Liquorice caramels lemon drops lollipop\n
+\s\s\s\sjelly croissant.\n
+\s\s\s</p>\n
+\s\s\s<p>\n
+\s\s\s\sJelly macaroon soufflé chocolate. Marshmallow muffin jelly beans croissant chocolate\n
+\s\s\s\sbar gummi bears pudding apple pie. Candy canes sweet roll liquorice chocolate cake\n
+\s\s\s\scandy dessert oat cake donut unerdwear.com. Gummies pie tart icing dessert applicake\n
+\s\s\s\slollipop. Oat cake applicake sweet gummi bears sweet icing. Danish soufflé jelly\n
+\s\s\s\scotton candy applicake. Carrot cake danish chocolate bar topping. Pudding fruitcake\n
+\s\s\s\scookie dragée topping gingerbread chocolate donut. Dessert chocolate toffee gummi\n
+\s\s\s\sbears gummies liquorice. Carrot cake pie sesame snaps cupcake dessert sugar plum ice\n
+\s\s\s\scream. Tart tiramisu halvah toffee gummi bears muffin jelly-o. Macaroon jujubes ice\n
+\s\s\s\scream chocolate bar jelly wafer croissant. Gingerbread candy canes pudding.\n
+\s\s\s</p>\n
+\s\s</g:HTML>\n
+\s</b:ModalBody>\n
+\s<b:ModalFooter>\n
+\s\s<b:Button type="PRIMARY">Do something</b:Button>\n
+\s\s<b:Button type="DANGER" dataDismiss="MODAL">Close</b:Button>\n
+\s</b:ModalFooter>\n
+</b:Modal>\n
+<b:Button dataTarget="#myModal" dataToggle="MODAL" type="PRIMARY">Click to show modal</b:Button>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Only One Modal Active"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Toggle between modals"/>
+      <b:CardBody>
         <b:Modal title="Modal 1" closable="true" fade="true" b:id="modal1">
           <b:ModalBody>
             <b:Button dataTarget="#modal2" dataToggle="MODAL" type="PRIMARY">Modal 2</b:Button>
           </b:ModalBody>
         </b:Modal>
-        <b:Modal addStyleNames="{style.top}" title="Modal 2" closable="true" fade="true" b:id="modal2">
+        <b:Modal title="Modal 2" closable="true" fade="true" b:id="modal2" centered="true">
           <b:ModalBody>
-            <b:Button dataTarget="#modal3" dataToggle="MODAL" type="PRIMARY">Modal 3</b:Button>
-          </b:ModalBody>
-        </b:Modal>
-        <b:Modal title="Modal 3" closable="true" fade="true" hideOtherModals="true" b:id="modal3">
-          <b:ModalBody>
-            <html:Span>Modal 3 (ONLY ONE!)</html:Span>
+            <b:Button dataTarget="#modal1" dataToggle="MODAL" type="PRIMARY">Modal 1</b:Button>
           </b:ModalBody>
         </b:Modal>
         <b:Button dataTarget="#modal1" dataToggle="MODAL" type="PRIMARY">Modal 1</b:Button>
-      </b:PanelBody>
-      <b:PanelFooter>
-        <d:PrettyPre addStyleNames="lang-xml">
-          &lt;b:Modal ... &gt;\n
-          \s\s...\n &lt;/b:Modal&gt;\n &lt;b:Modal ... &gt;\n
-          \s\s...\n &lt;/b:Modal&gt;\n &lt;b:Modal ... hideOtherModals="true"&gt;\n
-          \s\s...\n &lt;/b:Modal&gt;\n
-        </d:PrettyPre>
-      </b:PanelFooter>
-    </b:Panel>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Modal title="Modal 1" closable="true" fade="true" b:id="modal1">\n
+\s<b:ModalBody>\n
+\s\s<b:Button dataTarget="#modal2" dataToggle="MODAL" type="PRIMARY">Modal 2</b:Button>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Modal addStyleNames="{style.top}" title="Modal 2" closable="true" fade="true" b:id="modal2">\n
+\s<b:ModalBody>\n
+\s\s<b:Button dataTarget="#modal1" dataToggle="MODAL" type="PRIMARY">Modal 1</b:Button>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Button dataTarget="#modal1" dataToggle="MODAL" type="PRIMARY">Modal 1</b:Button>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
 
-    <b:Panel>
-      <b:PanelHeader>
-        <b:Heading size="H3" text="Events"/>
-      </b:PanelHeader>
-      <b:PanelBody>
+    <b:Card>
+      <b:CardHeader size="H3" text="Optional sizes"/>
+      <b:CardBody>
+        <b:Modal title="Modal full screen" closable="true" fade="true" b:id="modalFullscreen" size="FULLSCREEN">
+          <b:ModalBody>
+            <g:HTML>Cake icing icing topping.</g:HTML>
+          </b:ModalBody>
+        </b:Modal>
+        <b:Modal title="Modal extra large" closable="true" fade="true" b:id="modalExtraLarge" size="EXTRA_LARGE">
+          <b:ModalBody>
+            <g:HTML>Cake icing icing topping.</g:HTML>
+          </b:ModalBody>
+        </b:Modal>
+        <b:Modal title="Modal large" closable="true" fade="true" b:id="modalLarge" size="LARGE">
+          <b:ModalBody>
+            <g:HTML>Cake icing icing topping.</g:HTML>
+          </b:ModalBody>
+        </b:Modal>
+        <b:Modal title="Modal" closable="true" fade="true" b:id="modal">
+          <b:ModalBody>
+            <g:HTML>Cake icing icing topping.</g:HTML>
+          </b:ModalBody>
+        </b:Modal>
+        <b:Modal title="Modal small" closable="true" fade="true" b:id="modalSmall" size="SMALL">
+          <b:ModalBody>
+            <g:HTML>Cake icing icing topping.</g:HTML>
+          </b:ModalBody>
+        </b:Modal>
+        <b:Button dataTarget="#modalFullscreen" dataToggle="MODAL" type="PRIMARY">Modal full screen</b:Button>
+        <b:Button dataTarget="#modalExtraLarge" dataToggle="MODAL" type="PRIMARY">Modal extra large</b:Button>
+        <b:Button dataTarget="#modalLarge" dataToggle="MODAL" type="PRIMARY">Modal large</b:Button>
+        <b:Button dataTarget="#modal" dataToggle="MODAL" type="PRIMARY">Modal</b:Button>
+        <b:Button dataTarget="#modalSmall" dataToggle="MODAL" type="PRIMARY">Modal small</b:Button>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Modal title="Modal full screen" closable="true" fade="true" b:id="modalFullscreen" size="FULLSCREEN">\n
+\s<b:ModalBody>\n
+\s\s<g:HTML>Cake icing icing topping.</g:HTML>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Modal title="Modal extra large" closable="true" fade="true" b:id="modalExtraLarge" size="EXTRA_LARGE">\n
+\s<b:ModalBody>\n
+\s\s<g:HTML>Cake icing icing topping.</g:HTML>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Modal title="Modal large" closable="true" fade="true" b:id="modalLarge" size="LARGE">\n
+\s<b:ModalBody>\n
+\s\s<g:HTML>Cake icing icing topping.</g:HTML>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Modal title="Modal" closable="true" fade="true" b:id="modal">\n
+\s<b:ModalBody>\n
+\s\s<g:HTML>Cake icing icing topping.</g:HTML>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Modal title="Modal small" closable="true" fade="true" b:id="modalSmall" size="SMALL">\n
+\s<b:ModalBody>\n
+\s\s<g:HTML>Cake icing icing topping.</g:HTML>\n
+\s</b:ModalBody>\n
+</b:Modal>\n
+<b:Button dataTarget="#modalFullscreen" dataToggle="MODAL" type="PRIMARY">Modal full screen</b:Button>\n
+<b:Button dataTarget="#modalExtraLarge" dataToggle="MODAL" type="PRIMARY">Modal extra large</b:Button>\n
+<b:Button dataTarget="#modalLarge" dataToggle="MODAL" type="PRIMARY">Modal large</b:Button>\n
+<b:Button dataTarget="#modal" dataToggle="MODAL" type="PRIMARY">Modal</b:Button>\n
+<b:Button dataTarget="#modalSmall" dataToggle="MODAL" type="PRIMARY">Modal small</b:Button>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Events"/>
+      <b:CardBody>
         <b:Row>
           <b:Column size="SM_6 MD_4">
             <b:Modal title="Event Modal" closable="true" fade="true" b:id="eventModal" ui:field="eventModal">
@@ -182,7 +298,7 @@
               </b:ModalBody>
             </b:Modal>
             <b:Button dataTarget="#eventModal" dataToggle="MODAL" type="PRIMARY">Event Modal</b:Button>
-            <b:Button type="PRIMARY" addStyleNames="{style.margin}" ui:field="createModal">Create In
+            <b:Button type="PRIMARY" addStyleNames="ms-1" ui:field="createModal">Create In
               Java
             </b:Button>
           </b:Column>
@@ -192,8 +308,8 @@
             <g:FlowPanel ui:field="logRow"/>
           </b:Column>
         </b:Row>
-      </b:PanelBody>
-    </b:Panel>
+      </b:CardBody>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>

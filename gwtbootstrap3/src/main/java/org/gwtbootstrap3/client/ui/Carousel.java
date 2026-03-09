@@ -20,15 +20,13 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
-import static org.gwtbootstrap3.client.shared.js.BootstrapJQuery.$;
-
 import com.google.gwt.event.shared.HandlerRegistration;
 import elemental2.dom.Event;
-import jsinterop.base.JsPropertyMap;
 import org.gwtbootstrap3.client.shared.event.CarouselSlidEvent;
 import org.gwtbootstrap3.client.shared.event.CarouselSlidHandler;
 import org.gwtbootstrap3.client.shared.event.CarouselSlideEvent;
 import org.gwtbootstrap3.client.shared.event.CarouselSlideHandler;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Div;
@@ -37,17 +35,9 @@ import org.gwtbootstrap3.client.ui.html.Div;
  * @author Joshua Godi
  */
 public class Carousel extends Div {
-  public static final String HOVER = "hover";
   public static final String CAROUSEL = "carousel";
-  public static final String CYCLE = "cycle";
-  public static final String PAUSE = "pause";
   public static final String PREV = "prev";
   public static final String NEXT = "next";
-
-  // Bootstrap default values: http://getbootstrap.com/javascript/#carousel
-  private int interval = 5000;
-  private String pause = HOVER;
-  private boolean wrap = true;
 
   public Carousel() {
     // Set the default styles
@@ -63,10 +53,8 @@ public class Carousel extends Div {
     super.onLoad();
 
     // Bind jquery events
-    bindJavaScriptEvents();
-
-    // Configure the carousel
-    $(this).carousel(JsPropertyMap.of("interval", interval, "pause", pause, "wrap", wrap));
+    asHTMLElement().removeEventListener("slide.bs.carousel", this::onSlide);
+    asHTMLElement().removeEventListener("slid.bs.carousel", this::onSlid);
   }
 
   @Override
@@ -74,54 +62,55 @@ public class Carousel extends Div {
     super.onUnload();
 
     // Unbind events
-    unbindJavaScriptEvents();
+    asHTMLElement().removeEventListener("slide.bs.carousel", this::onSlide);
+    asHTMLElement().removeEventListener("slid.bs.carousel", this::onSlid);
   }
 
   public void setInterval(int interval) {
-    this.interval = interval;
+    getElement().setAttribute("data-bs-internal", String.valueOf(interval));
   }
 
   public void setPause(String pause) {
-    this.pause = pause;
+    getElement().setAttribute("data-bs-pause", pause);
   }
 
   public void setWrap(boolean wrap) {
-    this.wrap = wrap;
+    getElement().setAttribute("data-bs-wrap", Boolean.toString(wrap));
   }
 
   /**
    * Causes the carousel to cycle
    */
   public void cycleCarousel() {
-    fireMethod(CYCLE);
+    asBootstrapCarousel().cycle();
   }
 
   /**
    * Causes the carousel to pause movement
    */
   public void pauseCarousel() {
-    fireMethod(PAUSE);
+    asBootstrapCarousel().pause();
   }
 
   /**
    * Causes the carousel to jump to that slide
    */
   public void jumpToSlide(int slideNumber) {
-    fireMethod(slideNumber);
+    asBootstrapCarousel().to(slideNumber);
   }
 
   /**
    * Causes the carousel to go back
    */
   public void goToPrev() {
-    fireMethod(PREV);
+    asBootstrapCarousel().prev();
   }
 
   /**
    * Causes the carousel to go to the next slide
    */
   public void goToNext() {
-    fireMethod(NEXT);
+    asBootstrapCarousel().next();
   }
 
   public HandlerRegistration addSlideHandler(CarouselSlideHandler carouselSlideHandler) {
@@ -150,21 +139,7 @@ public class Carousel extends Div {
     fireEvent(new CarouselSlidEvent(this, evt));
   }
 
-  private void bindJavaScriptEvents() {
-    $(this).on("slide.bs.carousel", (evt, param1) -> onSlide(evt));
-    $(this).on("slid.bs.carousel", (evt, param1) -> onSlid(evt));
-  }
-
-  private void unbindJavaScriptEvents() {
-    $(this).off("slide.bs.carousel");
-    $(this).off("slid.bs.carousel");
-  }
-
-  private void fireMethod(String method) {
-    $(this).carousel(method);
-  }
-
-  private void fireMethod(int slideNumber) {
-    $(this).carousel(slideNumber);
+  public bootstrap.Carousel asBootstrapCarousel() {
+    return bootstrap.Carousel.getOrCreateInstance(this);
   }
 }
