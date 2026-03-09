@@ -31,7 +31,7 @@
     <gwt-maven-plugin.version>2.10.0</gwt-maven-plugin.version>
     <maven-compiler-plugin.version>3.3</maven-compiler-plugin.version>
 
-    <gwt.version>2.12.2</gwt.version>
+    <gwt.version>2.13.0</gwt.version>
     <junit.version>4.12</junit.version>
   </properties>
 
