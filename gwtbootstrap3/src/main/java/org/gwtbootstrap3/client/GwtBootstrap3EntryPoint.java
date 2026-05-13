@@ -28,8 +28,9 @@ import com.google.gwt.core.client.ScriptInjector;
 import elemental2.dom.DomGlobal;
 import elemental2.dom.Element;
 import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Objects;
+import java.util.Set;
 import org.gwtbootstrap3.client.shared.js.JQuery;
 
 /**
@@ -40,7 +41,7 @@ import org.gwtbootstrap3.client.shared.js.JQuery;
  */
 public class GwtBootstrap3EntryPoint implements EntryPoint {
 
-  private static List<Script> URLS = new LinkedList<>();
+  private static Set<Script> URLS = new LinkedHashSet<>();
   private static Runnable onReadyRunnable = () -> {
   };
 
@@ -59,11 +60,15 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
     // ensure URLS is populated by extras modules before loading scripts
     Scheduler.get().scheduleDeferred(() -> {
       // URLS must be populated in onModuleLoad(), otherwise it should throw Exception
-      URLS = Collections.unmodifiableList(URLS);
-      if (URLS.isEmpty()) {
-        onReadyRunnable.run();
-      } else {
-        loadScripts();
+      URLS = Collections.unmodifiableSet(URLS);
+      // In some projects, GwtBootstrap3EntryPoint#onModuleLoad can be call more than once, so ensure we call
+      // GwtBootstrap3EntryPoint#onReadyRunnable only once
+      if (URLS.stream().noneMatch(script -> script.handled)) {
+        if (URLS.isEmpty()) {
+          onReadyRunnable.run();
+        } else {
+          loadScripts();
+        }
       }
     });
   }
@@ -113,6 +118,20 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
     public Script(String script, boolean async) {
       this.script = script;
       this.async = async;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (!(o instanceof Script)) {
+        return false;
+      }
+      Script script1 = (Script) o;
+      return Objects.equals(script, script1.script);
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hashCode(script);
     }
   }
 
