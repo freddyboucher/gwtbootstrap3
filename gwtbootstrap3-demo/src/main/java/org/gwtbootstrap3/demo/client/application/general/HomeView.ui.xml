@@ -24,7 +24,7 @@
       <html:Paragraph>
         This is the demo for
         <a href="https://github.com/freddyboucher/gwtbootstrap3">GwtBootstrap3</a>
-        version 1.0.12-SNAPSHOT. For previous releases please go to:
+        version 1.0.12. For previous releases please go to:
         <a href="https://github.com/freddyboucher/gwtbootstrap3/releases">Previous Releases</a>
       </html:Paragraph>
     </b:Jumbotron>
