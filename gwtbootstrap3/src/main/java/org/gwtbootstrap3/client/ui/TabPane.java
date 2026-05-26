@@ -56,7 +56,6 @@ public class TabPane extends Div implements HasActive {
 
   /**
    * Sets whether or not to fade the tab pane in/out when clicked
-   * Must set in="true" on the first tab if using fade!!
    *
    * @param fade true=fade content in/out, false=don't fade
    */

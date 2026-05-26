@@ -95,21 +95,21 @@
             <b:Heading size="H5" text="Tab 4"/>
             <html:Paragraph>
               To Fade you must have fade="true" on all TabPanes. Also on the first tab you must have
-              active="true" and in="true".
+              active="true" and show="true".
             </html:Paragraph>
           </b:TabPane>
           <b:TabPane fade="true" b:id="tab5">
             <b:Heading size="H5" text="Tab 5"/>
             <html:Paragraph>
               To Fade you must have fade="true" on all TabPanes. Also on the first tab you must have
-              active="true" and in="true".
+              active="true" and show="true".
             </html:Paragraph>
           </b:TabPane>
           <b:TabPane fade="true" b:id="tab6">
             <b:Heading size="H5" text="Tab 6"/>
             <html:Paragraph>
               To Fade you must have fade="true" on all TabPanes. Also on the first tab you must have
-              active="true" and in="true".
+              active="true" and show="true".
             </html:Paragraph>
           </b:TabPane>
         </b:TabContent>
@@ -122,25 +122,25 @@
 \s<b:ButtonNavItem dataTarget="#tab6" text="Tab 6" badgeText="6"/>\n
 </b:NavTabs>\n
 <b:TabContent>\n
-\s<b:TabPane fade="true" in="true" active="true" b:id="tab4">\n
+\s<b:TabPane fade="true" show="true" active="true" b:id="tab4">\n
 \s\s<b:Heading size="H5" text="Tab 4"/>\n
 \s\s<html:Paragraph>\n
 \s\s\sTo Fade you must have fade="true" on all TabPanes. Also on the first tab you must have\n
-\s\s\sactive="true" and in="true".\n
+\s\s\sactive="true" and show="true".\n
 \s\s</html:Paragraph>\n
 \s</b:TabPane>\n
 \s<b:TabPane fade="true" b:id="tab5">\n
 \s\s<b:Heading size="H5" text="Tab 5"/>\n
 \s\s<html:Paragraph>\n
 \s\s\sTo Fade you must have fade="true" on all TabPanes. Also on the first tab you must have\n
-\s\s\sactive="true" and in="true".\n
+\s\s\sactive="true" and show="true".\n
 \s\s</html:Paragraph>\n
 \s</b:TabPane>\n
 \s<b:TabPane fade="true" b:id="tab6">\n
 \s\s<b:Heading size="H5" text="Tab 6"/>\n
 \s\s<html:Paragraph>\n
 \s\s\sTo Fade you must have fade="true" on all TabPanes. Also on the first tab you must have\n
-\s\s\sactive="true" and in="true".\n
+\s\s\sactive="true" and show="true".\n
 \s\s</html:Paragraph>\n
 \s</b:TabPane>\n
 </b:TabContent>
