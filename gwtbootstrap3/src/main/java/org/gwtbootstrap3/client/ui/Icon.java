@@ -32,7 +32,6 @@ import org.gwtbootstrap3.client.ui.base.HasTextColor;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.constants.ElementTags;
-import org.gwtbootstrap3.client.ui.constants.IconFlip;
 import org.gwtbootstrap3.client.ui.constants.IconSize;
 import org.gwtbootstrap3.client.ui.constants.IconType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
@@ -66,18 +65,6 @@ public class Icon extends ComplexWidget implements HasType<IconType>, HasSize<Ic
   @Override
   public IconType getType() {
     return IconType.fromStyleName(getStyleName());
-  }
-
-  public void setFlip(IconFlip iconFlip) {
-    if (iconFlip == null) {
-      return;
-    }
-
-    StyleHelper.addUniqueEnumStyleName(this, IconFlip.class, iconFlip);
-  }
-
-  public IconFlip getFlip() {
-    return IconFlip.fromStyleName(getStyleName());
   }
 
   @Override
