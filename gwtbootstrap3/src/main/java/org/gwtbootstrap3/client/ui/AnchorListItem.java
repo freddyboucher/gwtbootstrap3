@@ -300,6 +300,11 @@ public class AnchorListItem extends AbstractListItem
     return anchor.getBadgeTextBgColor();
   }
 
+  @Override
+  public void setBadgePills(boolean pills) {
+    anchor.setBadgePills(pills);
+  }
+
   public Anchor getAnchor() {
     return anchor;
   }
@@ -307,5 +312,10 @@ public class AnchorListItem extends AbstractListItem
   @Override
   public void setIconStyleName(String styleName) {
     anchor.setIconStyleName(styleName);
+  }
+
+  @Override
+  public Badge getBadge() {
+    return anchor.getBadge();
   }
 }

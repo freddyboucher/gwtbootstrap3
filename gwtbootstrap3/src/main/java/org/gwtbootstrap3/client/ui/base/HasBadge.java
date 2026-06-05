@@ -24,6 +24,7 @@ package org.gwtbootstrap3.client.ui.base;
  * @author Drew Spencer
  */
 
+import org.gwtbootstrap3.client.ui.Badge;
 import org.gwtbootstrap3.client.ui.constants.BadgePosition;
 import org.gwtbootstrap3.client.ui.constants.TextBgColor;
 
@@ -40,4 +41,8 @@ public interface HasBadge {
   void setBadgeTextBgColor(TextBgColor textBgColor);
 
   TextBgColor getBadgeTextBgColor();
+
+  void setBadgePills(boolean pills);
+
+  Badge getBadge();
 }

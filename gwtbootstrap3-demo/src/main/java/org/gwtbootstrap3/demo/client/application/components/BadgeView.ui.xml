@@ -55,6 +55,23 @@
     </b:Card>
 
     <b:Card>
+      <b:CardHeader size="H3" text="Positioned"/>
+      <b:CardBody>
+        <b:Button type="PRIMARY" text="Notifications" badgeText="99+" badgeTextBgColor="DANGER" badgePosition="CORNER" badgePills="true"/>
+        <html:Br/>
+        <html:Br/>
+        <b:Anchor type="PRIMARY" icon="_BELL" iconSize="FS_4" badgeText="99+" badgeTextBgColor="DANGER" badgePosition="CORNER"
+            badgePills="true"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Button type="PRIMARY" text="Notifications" badgeText="99+" badgeTextBgColor="DANGER" badgePosition="CORNER" badgePills="true"/>\n
+<b:Anchor type="PRIMARY" icon="_BELL" iconSize="FS_4" badgeText="99+" badgeTextBgColor="DANGER" badgePosition="CORNER" badgePills="true"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
       <b:CardHeader size="H3" text="Colors"/>
       <b:CardBody>
         <b:Badge textBgColor="PRIMARY" text="Primary"/>

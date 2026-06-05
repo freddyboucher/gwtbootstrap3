@@ -21,6 +21,7 @@ package org.gwtbootstrap3.client.ui.base.button;
  */
 
 import com.google.gwt.user.client.ui.HasText;
+import org.gwtbootstrap3.client.ui.Badge;
 import org.gwtbootstrap3.client.ui.base.HasBadge;
 import org.gwtbootstrap3.client.ui.base.HasIcon;
 import org.gwtbootstrap3.client.ui.base.HasIconPosition;
@@ -125,5 +126,15 @@ public abstract class AbstractIconButton extends AbstractButton implements HasTe
   @Override
   public void setIconStyleName(String styleName) {
     iconTextMixin.setIconStyleName(styleName);
+  }
+
+  @Override
+  public Badge getBadge() {
+    return iconTextMixin.getBadge();
+  }
+
+  @Override
+  public void setBadgePills(boolean pills) {
+    iconTextMixin.setBadgePills(pills);
   }
 }

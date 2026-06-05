@@ -323,6 +323,11 @@ public class ButtonNavItem extends AbstractListItem
     button.setBadgeText(badgeText);
   }
 
+  @Override
+  public void setBadgePills(boolean pills) {
+    button.setBadgePills(pills);
+  }
+
   /**
    * {@inheritDoc}
    */
@@ -417,5 +422,10 @@ public class ButtonNavItem extends AbstractListItem
   @Override
   public void setIconStyleName(String styleName) {
     button.setIconStyleName(styleName);
+  }
+
+  @Override
+  public Badge getBadge() {
+    return button.getBadge();
   }
 }

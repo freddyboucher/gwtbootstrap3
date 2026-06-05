@@ -25,5 +25,6 @@ package org.gwtbootstrap3.client.ui.constants;
  */
 public enum BadgePosition {
   LEFT,
-  RIGHT
+  RIGHT,
+  CORNER
 }

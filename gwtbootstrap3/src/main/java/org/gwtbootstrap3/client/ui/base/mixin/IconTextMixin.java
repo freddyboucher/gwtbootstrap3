@@ -22,6 +22,7 @@ package org.gwtbootstrap3.client.ui.base.mixin;
 
 import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.user.client.ui.HasText;
+import org.gwtbootstrap3.client.ui.Anchor;
 import org.gwtbootstrap3.client.ui.Badge;
 import org.gwtbootstrap3.client.ui.Icon;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
@@ -54,6 +55,7 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
   private IconPosition iconPosition = IconPosition.LEFT;
   private IconSize iconSize = IconSize.NONE;
   private String iconStyleName;
+  private String badgeStyleName;
   private Margin margin;
   private Badge badge = new Badge();
   private BadgePosition badgePosition = BadgePosition.RIGHT;
@@ -139,6 +141,11 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
     return badgePosition;
   }
 
+  @Override
+  public void setBadgePills(boolean pills) {
+    badge.setPills(pills);
+  }
+
   private void render() {
     // We defer to make sure the elements are available to manipulate their positions
     Scheduler.get().scheduleDeferred(() -> {
@@ -198,14 +205,18 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
         widget.insert(icon, position++);
       }
 
-      if (badge.getText() != null && !badge.getText().isEmpty() && badgePosition == BadgePosition.RIGHT) {
+      if (badge.getText() != null && !badge.getText().isEmpty() &&
+          (badgePosition == BadgePosition.RIGHT || badgePosition == BadgePosition.CORNER)) {
         widget.insert(badgeSeparator, position++);
         widget.insert(badge, position++);
+        if (badgePosition == BadgePosition.CORNER) {
+          widget.addStyleName("position-relative");
+          badge.addStyleName("position-absolute top-0 start-100 translate-middle");
+        }
+        if (widget instanceof Anchor) {
+          widget.addStyleName("d-inline-block");
+        }
       }
-
-      // hack to remove css spacing in Pills
-      badge.setMarginLeft(0);
-      badge.setMarginRight(0);
     });
   }
 
@@ -229,5 +240,10 @@ public class IconTextMixin<T extends ComplexWidget & HasText & HasIcon & HasIcon
   @Override
   public void setIconStyleName(String styleName) {
     iconStyleName = styleName;
+  }
+
+  @Override
+  public Badge getBadge() {
+    return badge;
   }
 }

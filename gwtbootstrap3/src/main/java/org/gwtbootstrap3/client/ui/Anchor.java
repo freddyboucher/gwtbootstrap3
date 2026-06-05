@@ -409,6 +409,11 @@ public class Anchor extends ComplexWidget
     return iconTextMixin.getBadgeTextBgColor();
   }
 
+  @Override
+  public void setBadgePills(boolean pills) {
+    iconTextMixin.setBadgePills(pills);
+  }
+
   /**
    * {@inheritDoc}
    */
@@ -460,5 +465,10 @@ public class Anchor extends ComplexWidget
   @Override
   public void setIconStyleName(String styleName) {
     iconTextMixin.setIconStyleName(styleName);
+  }
+
+  @Override
+  public Badge getBadge() {
+    return iconTextMixin.getBadge();
   }
 }
