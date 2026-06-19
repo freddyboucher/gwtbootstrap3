@@ -22,10 +22,12 @@ package org.gwtbootstrap3.client.ui;
 
 import org.gwtbootstrap3.client.ui.base.HasId;
 import org.gwtbootstrap3.client.ui.base.HasSize;
+import org.gwtbootstrap3.client.ui.base.HasValidation;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.IdMixin;
 import org.gwtbootstrap3.client.ui.constants.InputSize;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.Validation;
 
 /**
  * Convenience derivation from GWT's ListBox that can have an ID.
@@ -33,7 +35,7 @@ import org.gwtbootstrap3.client.ui.constants.Styles;
  * @author Sven Jacobs
  * @see com.google.gwt.user.client.ui.ListBox
  */
-public class ListBox extends com.google.gwt.user.client.ui.ListBox implements HasId, HasSize<InputSize> {
+public class ListBox extends com.google.gwt.user.client.ui.ListBox implements HasId, HasSize<InputSize>, HasValidation<Validation> {
 
   private final IdMixin<ListBox> idMixin = new IdMixin<>(this);
 
@@ -74,5 +76,15 @@ public class ListBox extends com.google.gwt.user.client.ui.ListBox implements Ha
   @Override
   public InputSize getSize() {
     return InputSize.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public void setValidation(Validation state) {
+    StyleHelper.addUniqueEnumStyleName(this, Validation.class, state);
+  }
+
+  @Override
+  public Validation getValidation() {
+    return Validation.fromStyleName(getStyleName());
   }
 }
