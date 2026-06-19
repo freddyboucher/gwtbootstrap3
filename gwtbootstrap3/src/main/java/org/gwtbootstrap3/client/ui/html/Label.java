@@ -21,18 +21,51 @@ package org.gwtbootstrap3.client.ui.html;
  */
 
 import com.google.gwt.dom.client.Document;
+import com.google.gwt.dom.client.Element;
 import org.gwtbootstrap3.client.ui.base.AbstractTextWidget;
 import org.gwtbootstrap3.client.ui.constants.Attributes;
+import org.gwtbootstrap3.client.ui.constants.TextColor;
 
 public class Label extends AbstractTextWidget {
 
+  private Element iconElement;
+  private boolean showRequiredIndicator;
+
   public Label() {
-    super(Document.get().createLabelElement());
+    this(null);
   }
 
   public Label(String text) {
-    this();
-    setText(text);
+    super(Document.get().createLabelElement());
+    if (text != null) {
+      setText(text);
+    }
+  }
+
+  protected void onChange() {
+    if (iconElement != null) {
+      iconElement.removeFromParent();
+    }
+    String html = getHTML();
+    if (showRequiredIndicator && html != null && !"".equals(html)) {
+      iconElement = createRequiredElement();
+      getElement().appendChild(iconElement);
+    }
+  }
+
+  /**
+   * @return a new icon element. We only create this when {@link #iconElement} is null or the
+   * {@link #showRequiredIndicator} has changed.
+   */
+  protected Element createRequiredElement() {
+    Element sup = Document.get().createElement("sup");
+    sup.addClassName(TextColor.DANGER.getCssName());
+    sup.setInnerText("*");
+    return sup;
+  }
+
+  public boolean isShowRequiredIndicator() {
+    return showRequiredIndicator;
   }
 
   public void setFor(String f) {
@@ -41,5 +74,22 @@ public class Label extends AbstractTextWidget {
     } else {
       getElement().removeAttribute(Attributes.FOR);
     }
+  }
+
+  @Override
+  public void setHTML(String html) {
+    super.setHTML(html);
+    onChange();
+  }
+
+  public void setShowRequiredIndicator(boolean required) {
+    showRequiredIndicator = required;
+    onChange();
+  }
+
+  @Override
+  public void setText(String text) {
+    super.setText(text);
+    onChange();
   }
 }

@@ -299,6 +299,10 @@ public abstract class SelectBase<T> extends DropDown
     }
   }
 
+  protected void superAdd(Widget child) {
+    super.add(child);
+  }
+
   @Override
   public void insert(Widget child, int beforeIndex) {
     if (!(child instanceof Option) && !(child instanceof OptGroup)) {

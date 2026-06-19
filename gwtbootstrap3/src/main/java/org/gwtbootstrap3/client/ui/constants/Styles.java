@@ -88,6 +88,7 @@ public final class Styles {
   public static final String FORM_CHECK_LABEL = "form-check-label";
   public static final String FORM_CHECK_INLINE = "form-check-inline";
   public static final String FORM_SWITCH = "form-switch";
+  public static final String FORM_FLOATING = "form-floating";
 
   public static final String CAROUSEL_ITEM = "carousel-item";
 
