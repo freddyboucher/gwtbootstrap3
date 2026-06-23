@@ -20,6 +20,7 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.dom.client.DivElement;
 import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.InputElement;
 import com.google.gwt.dom.client.LabelElement;
@@ -42,7 +43,11 @@ import com.google.gwt.user.client.ui.HasValue;
 import com.google.gwt.user.client.ui.HasWordWrap;
 import com.google.gwt.user.client.ui.UIObject;
 import org.gwtbootstrap3.client.ui.base.HasFormValue;
+import org.gwtbootstrap3.client.ui.base.HasValidation;
+import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
+import org.gwtbootstrap3.client.ui.constants.FeedbackValidation;
 import org.gwtbootstrap3.client.ui.constants.Styles;
+import org.gwtbootstrap3.client.ui.constants.Validation;
 import org.gwtbootstrap3.client.ui.gwt.ButtonBase;
 import org.gwtbootstrap3.client.ui.gwt.FormPanel;
 import org.gwtbootstrap3.client.ui.gwt.Widget;
@@ -62,10 +67,11 @@ import org.gwtbootstrap3.client.ui.gwt.Widget;
  */
 public abstract class FormCheck extends ButtonBase
     implements HasName, HasValue<Boolean>, HasWordWrap, HasDirectionalSafeHtml, HasDirectionEstimator, IsEditor<LeafValueEditor<Boolean>>,
-    HasFormValue {
+    HasFormValue, HasValidation<Validation> {
 
   protected final LabelElement labelElem;
   protected final InputElement inputElem;
+  protected DivElement feedbackElem;
 
   private final DirectionalTextHelper directionalTextHelper;
 
@@ -382,11 +388,53 @@ public abstract class FormCheck extends ButtonBase
     setStyleName(Styles.FORM_SWITCH, _switch);
   }
 
+  private DivElement ensureFeedbackElem() {
+    if (feedbackElem == null) {
+      feedbackElem = Document.get().createDivElement();
+      getElement().appendChild(feedbackElem);
+    }
+    return feedbackElem;
+  }
+
+  public void setFeedbackText(String text) {
+    ensureFeedbackElem().setInnerText(text);
+  }
+
+  public void setFeedbackHTML(String html) {
+    ensureFeedbackElem().setInnerHTML(html);
+  }
+
+  public void setFeedbackSafeHtml(SafeHtml safeHtml) {
+    ensureFeedbackElem().setInnerSafeHtml(safeHtml);
+  }
+
+  public void setFeedbackValidation(FeedbackValidation feedbackValidation) {
+    StyleHelper.addUniqueEnumStyleName(ensureFeedbackElem(), FeedbackValidation.class, feedbackValidation);
+  }
+
+  public FeedbackValidation getFeedbackValidation() {
+    return FeedbackValidation.fromStyleName(ensureFeedbackElem().getClassName());
+  }
+
   public LabelElement getLabelElem() {
     return labelElem;
   }
 
   public InputElement getInputElem() {
     return inputElem;
+  }
+
+  public DivElement getFeedbackElem() {
+    return feedbackElem;
+  }
+
+  @Override
+  public void setValidation(Validation state) {
+    StyleHelper.addUniqueEnumStyleName(inputElem, Validation.class, state);
+  }
+
+  @Override
+  public Validation getValidation() {
+    return Validation.fromStyleName(inputElem.getClassName());
   }
 }

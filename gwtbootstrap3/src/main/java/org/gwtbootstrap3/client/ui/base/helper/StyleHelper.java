@@ -20,6 +20,7 @@ package org.gwtbootstrap3.client.ui.base.helper;
  * #L%
  */
 
+import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.Style;
 import com.google.gwt.user.client.ui.UIObject;
 import org.gwtbootstrap3.client.ui.constants.DeviceSize;
@@ -42,8 +43,14 @@ public final class StyleHelper {
   public static <E extends Style.HasCssName, F extends Enum<? extends Style.HasCssName>> void addUniqueEnumStyleName(UIObject uiObject,
                                                                                                                      Class<F> enumClass,
                                                                                                                      E style) {
-    removeEnumStyleNames(uiObject, enumClass);
-    addEnumStyleName(uiObject, style);
+    addUniqueEnumStyleName(uiObject.getElement(), enumClass, style);
+  }
+
+  public static <E extends Style.HasCssName, F extends Enum<? extends Style.HasCssName>> void addUniqueEnumStyleName(Element element,
+                                                                                                                     Class<F> enumClass,
+                                                                                                                     E style) {
+    removeEnumStyleNames(element, enumClass);
+    addEnumStyleName(element, style);
   }
 
   /**
@@ -54,12 +61,15 @@ public final class StyleHelper {
    * @param <E>       Enum type implementing {@link Style.HasCssName}
    */
   public static <E extends Enum<? extends Style.HasCssName>> void removeEnumStyleNames(UIObject uiObject, Class<E> enumClass) {
+    removeEnumStyleNames(uiObject.getElement(), enumClass);
+  }
 
+  public static <E extends Enum<? extends Style.HasCssName>> void removeEnumStyleNames(Element element, Class<E> enumClass) {
     for (Enum<? extends Style.HasCssName> constant : enumClass.getEnumConstants()) {
       String cssClass = ((Style.HasCssName) constant).getCssName();
 
       if (cssClass != null && !cssClass.isEmpty()) {
-        uiObject.removeStyleName(cssClass);
+        element.removeClassName(cssClass);
       }
     }
   }
@@ -71,9 +81,12 @@ public final class StyleHelper {
    * @param style    Style name
    */
   public static <E extends Style.HasCssName> void addEnumStyleName(UIObject uiObject, E style) {
+    addEnumStyleName(uiObject.getElement(), style);
+  }
 
+  public static <E extends Style.HasCssName> void addEnumStyleName(Element element, E style) {
     if (style != null && style.getCssName() != null && !style.getCssName().isEmpty()) {
-      uiObject.addStyleName(style.getCssName());
+      element.addClassName(style.getCssName());
     }
   }
 
@@ -84,7 +97,6 @@ public final class StyleHelper {
    * @param style    Style name
    */
   public static <E extends Style.HasCssName> void removeEnumStyleName(UIObject uiObject, E style) {
-
     if (style != null && style.getCssName() != null && !style.getCssName().isEmpty()) {
       uiObject.removeStyleName(style.getCssName());
     }
@@ -98,7 +110,6 @@ public final class StyleHelper {
    * @return True if contains style
    */
   public static boolean containsStyle(String styleNames, String style) {
-
     if (styleNames == null || style == null) {
       return false;
     }
