@@ -20,6 +20,7 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.safehtml.shared.SafeHtml;
 import org.gwtbootstrap3.client.ui.base.HasActive;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
@@ -42,6 +43,10 @@ public class ListGroupItem extends HTMLPanel implements HasType<ListGroupItemTyp
   public ListGroupItem(String html) {
     super("LI", html);
     setStyleName(Styles.LIST_GROUP_ITEM);
+  }
+
+  public ListGroupItem(SafeHtml safeHtml) {
+    this(safeHtml.asString());
   }
 
   @Override

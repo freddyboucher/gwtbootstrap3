@@ -20,6 +20,7 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.safehtml.shared.SafeHtml;
 import com.google.gwt.safehtml.shared.annotations.IsSafeHtml;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
@@ -33,5 +34,9 @@ public class InputGroupText extends HTMLPanel {
   public InputGroupText(@IsSafeHtml String html) {
     super(html);
     setStyleName(Styles.INPUT_GROUP_TEXT);
+  }
+
+  public InputGroupText(SafeHtml safeHtml) {
+    this(safeHtml.asString());
   }
 }

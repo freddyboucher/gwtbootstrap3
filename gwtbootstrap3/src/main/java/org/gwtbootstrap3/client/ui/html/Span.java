@@ -1,6 +1,7 @@
 package org.gwtbootstrap3.client.ui.html;
 
 import com.google.gwt.dom.client.SpanElement;
+import com.google.gwt.safehtml.shared.SafeHtml;
 import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
 
 /*
@@ -35,5 +36,9 @@ public class Span extends HTMLPanel {
 
   public Span(String html) {
     super(SpanElement.TAG, html);
+  }
+
+  public Span(SafeHtml safeHtml) {
+    this(safeHtml.asString());
   }
 }

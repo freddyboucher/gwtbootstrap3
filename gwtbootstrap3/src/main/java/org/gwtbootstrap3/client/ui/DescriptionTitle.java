@@ -20,6 +20,7 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.safehtml.shared.SafeHtml;
 import org.gwtbootstrap3.client.ui.base.DescriptionComponent;
 
 /**
@@ -29,5 +30,9 @@ public class DescriptionTitle extends DescriptionComponent {
 
   public DescriptionTitle(String html) {
     super("DT", html);
+  }
+
+  public DescriptionTitle(SafeHtml safeHtml) {
+    this(safeHtml.asString());
   }
 }

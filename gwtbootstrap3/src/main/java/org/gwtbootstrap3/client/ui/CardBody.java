@@ -20,6 +20,7 @@ package org.gwtbootstrap3.client.ui;
  * #L%
  */
 
+import com.google.gwt.safehtml.shared.SafeHtml;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.gwt.HTMLPanel;
 
@@ -35,5 +36,9 @@ public class CardBody extends HTMLPanel {
 
   public CardBody() {
     this("");
+  }
+
+  public CardBody(SafeHtml safeHtml) {
+    this(safeHtml.asString());
   }
 }

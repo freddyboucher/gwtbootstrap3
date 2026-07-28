@@ -21,6 +21,7 @@ package org.gwtbootstrap3.client.ui.html;
  */
 
 import com.google.gwt.dom.client.ParagraphElement;
+import com.google.gwt.safehtml.shared.SafeHtml;
 import org.gwtbootstrap3.client.ui.base.HasAlignment;
 import org.gwtbootstrap3.client.ui.base.HasTextColor;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
@@ -41,6 +42,10 @@ public class Paragraph extends HTMLPanel implements HasAlignment, HasTextColor {
     super(ParagraphElement.TAG, html);
     // This is needed when embedding a <p> element.
     setHTML(html);
+  }
+
+  public Paragraph(SafeHtml safeHtml) {
+    this(safeHtml.asString());
   }
 
   @Override
