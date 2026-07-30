@@ -340,6 +340,13 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
     }
   }
 
+  public void setCustomClass(String customClass) {
+    options.set("customClass", customClass);
+    if (isInitialized()) {
+      populateDataBsConfig();
+    }
+  }
+
   /**
    * Sets the tooltip's display string in HTML format
    *

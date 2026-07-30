@@ -21,8 +21,9 @@
     xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html" xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
 
   <ui:style>
-    .wider {
-      max-width: 400px;
+    @External tooltip-inner;
+    .wider .tooltip-inner {
+      max-width: 600px;
     }
   </ui:style>
 
@@ -143,6 +144,9 @@ forceUpdateTitleButton.addClickHandler(event -> forcePopover.setTitle(Document.g
             isHtml="true" sanitize="false">
           <b:Button text="Tooltip with un-sanitized html!"/>
         </b:Tooltip>
+        <b:Tooltip title="I am a Tooltip with custom class that set max-width" customClass="{style.wider}">
+          <b:Button text="Tooltip with custom class!"/>
+        </b:Tooltip>
       </b:CardBody>
       <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
@@ -156,7 +160,10 @@ forceUpdateTitleButton.addClickHandler(event -> forcePopover.setTitle(Document.g
 \s\stitle="&lt;table style='border: 1px solid white'&gt;&lt;tr&gt;&lt;td&gt;I am a tooltip&lt;/tr&gt;&lt;/td&gt;&lt;tr&gt;&lt;td&gt;with an HTML table!&lt;/tr&gt;&lt;/td&gt;&lt;/table&gt;"\n
 \s\sisHtml="true" sanitize="false">\n
 \s<b:Button text="Tooltip with un-sanitized html!"/>\n
-</b:Tooltip>
+</b:Tooltip>\n
+<b:Tooltip title="I am a Tooltip with custom class that set max-width" customClass="{style.wider}">\n
+\s<b:Button text="Tooltip with custom class!"/>\n
+</b:Tooltip>\n
         ]]></d:PrettyPre>
       </b:CardFooter>
     </b:Card>
