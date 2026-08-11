@@ -296,26 +296,41 @@ error.addClickHandler(event -> {\n
     <b:Card>
       <b:CardHeader size="H3" text="Floating labels"/>
       <b:CardBody>
-        <b:Form>
-          <b:TextBoxFormFloating text="Email address" addStyleNames="mb-3" showRequiredIndicator="true"/>
-          <b:TextAreaFormFloating text="Comments" addStyleNames="mb-3"/>
-          <select:SelectFormFloating text="Works with selects">
+        <b:TextBoxFormFloating text="Email address" addStyleNames="mb-3" showRequiredIndicator="true"/>
+        <b:TextAreaFormFloating text="Comments" addStyleNames="mb-3"/>
+        <select:SelectFormFloating text="Works with selects" addStyleNames="mb-3">
+          <select:option>
             <select:Option text="Mustard"/>
+          </select:option>
+          <select:option>
             <select:Option text="Ketchup"/>
+          </select:option>
+          <select:option>
             <select:Option text="Relish"/>
-          </select:SelectFormFloating>
-        </b:Form>
+          </select:option>
+        </select:SelectFormFloating>
+        <b:InputFormFloating type="NUMBER" text="Age" validation="INVALID">
+          <b:Feedback text="Please enter your age." validation="INVALID"/>
+        </b:InputFormFloating>
       </b:CardBody>
       <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
-\s<b:TextBoxFormFloating text="Email address" addStyleNames="mb-3" showRequiredIndicator="true"/>\n
-\s<b:TextAreaFormFloating text="Comments" addStyleNames="mb-3"/>\n
-\s<select:SelectFormFloating text="Works with selects">\n
+<b:TextBoxFormFloating text="Email address" addStyleNames="mb-3" showRequiredIndicator="true"/>\n
+<b:TextAreaFormFloating text="Comments" addStyleNames="mb-3"/>\n
+<select:SelectFormFloating text="Works with selects" addStyleNames="mb-3">\n
+\s<select:option>\n
 \s\s<select:Option text="Mustard"/>\n
+\s</select:option>\n
+\s<select:option>\n
 \s\s<select:Option text="Ketchup"/>\n
+\s</select:option>\n
+\s<select:option>\n
 \s\s<select:Option text="Relish"/>\n
-\s</select:SelectFormFloating>\n
-}
+\s</select:option>\n
+</select:SelectFormFloating>\n
+<b:InputFormFloating type="NUMBER" text="Age" validation="INVALID">\n
+\s<b:Feedback text="Please enter your age." validation="INVALID"/>\n
+</b:InputFormFloating>\n
         ]]></d:PrettyPre>
       </b:CardFooter>
     </b:Card>
