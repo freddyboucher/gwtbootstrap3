@@ -26,7 +26,9 @@ import com.google.gwt.editor.client.HasEditorErrors;
 import com.google.gwt.text.shared.Parser;
 import com.google.gwt.text.shared.Renderer;
 import com.google.web.bindery.event.shared.HandlerRegistration;
+import elemental2.dom.HTMLElement;
 import java.util.List;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.BlankValidatorMixin;
 import org.gwtbootstrap3.client.ui.base.mixin.ErrorHandlerMixin;
@@ -240,5 +242,9 @@ public class ValueBoxBase<T> extends com.google.gwt.user.client.ui.ValueBoxBase<
   @Override
   public void setReadOnly(boolean readOnly) {
     getElement().setPropertyBoolean("readOnly", readOnly);
+  }
+
+  public HTMLElement asHTMLElement() {
+    return Js.cast(getElement());
   }
 }

@@ -24,6 +24,8 @@ import com.google.gwt.dom.client.Document;
 import com.google.gwt.dom.client.Element;
 import com.google.gwt.dom.client.TextAreaElement;
 import com.google.gwt.user.client.ui.RootPanel;
+import elemental2.dom.HTMLTextAreaElement;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.ui.base.TextBoxBase;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.gwt.Widget;
@@ -142,5 +144,10 @@ public class TextArea extends TextBoxBase {
    */
   public void clear() {
     setValue(null);
+  }
+
+  @Override
+  public HTMLTextAreaElement asHTMLElement() {
+    return Js.cast(getElement());
   }
 }

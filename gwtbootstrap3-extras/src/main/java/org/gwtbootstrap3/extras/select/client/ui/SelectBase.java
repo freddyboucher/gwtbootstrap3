@@ -47,6 +47,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import jsinterop.base.Js;
 import jsinterop.base.JsPropertyMap;
+import org.gwtbootstrap3.client.shared.js.bootstrap;
 import org.gwtbootstrap3.client.ui.DropDown;
 import org.gwtbootstrap3.client.ui.DropDownMenu;
 import org.gwtbootstrap3.client.ui.TextBox;
@@ -74,6 +75,7 @@ public abstract class SelectBase<T> extends DropDown
   protected final TextBox textBox;
   protected final DropDownMenu dropDownMenu;
   protected final EventListener onresizeFn;
+  private boolean selfInitiatedHide;
 
   static {
     StyleInjector.inject("." + SELECT_HAS_VALUE + "::placeholder{color:var(--bs-body-color);}");
@@ -99,6 +101,7 @@ public abstract class SelectBase<T> extends DropDown
     textBox.setAutoComplete(false);
     textBox.getElement().setAttribute("data-bs-toggle", "dropdown");
     textBox.setStyleName(Styles.FORM_SELECT);
+    textBox.addStyleName(Styles.DROPDOWN_TOGGLE);
     dropDownMenu = new DropDownMenu();
     dropDownMenu.addStyleName("overflow-y-auto");
     dropDownMenu.getElement().getStyle().setProperty("minWidth", "100%");
@@ -110,14 +113,17 @@ public abstract class SelectBase<T> extends DropDown
       int bottomMaxHeight = (int) (DomGlobal.window.innerHeight - 1 - boundingClientRect.bottom);
       int topMaxHeight = (int) boundingClientRect.top - 1;
       dropDownMenu.getElement().getStyle().setPropertyPx("maxHeight", Math.max(bottomMaxHeight, topMaxHeight));
-      setStyleName("dropup", topMaxHeight > bottomMaxHeight);
+      setStyleName(Styles.DROPUP, topMaxHeight > bottomMaxHeight);
       asBootstrapDropdown().update();
     };
-    super.add(textBox);
-    super.add(dropDownMenu);
-    asHTMLElement().addEventListener("hide.bs.dropdown", evt -> {
-      // clicking inside the textBox to move the text cursor should NOT close the dropdown
-      if (DomGlobal.document.activeElement == Js.cast(textBox.getElement()) && !getElement().equals(evt.target)) {
+    superAdd(textBox);
+    superAdd(dropDownMenu);
+    textBox.asHTMLElement().addEventListener("hide.bs.dropdown", evt -> {
+      // Bootstrap's own click-to-toggle (bound to [data-bs-toggle="dropdown"], i.e. textBox) fires a hide whenever the
+      // textBox is clicked while the dropdown is open - e.g. just to move the text cursor. That should NOT close the
+      // dropdown; only our own explicit hideDropdown() calls should. selfInitiatedHide is how we tell them apart, since
+      // both now go through the same Dropdown instance and both have textBox as the event target.
+      if (DomGlobal.document.activeElement == Js.cast(textBox.getElement()) && !selfInitiatedHide) {
         evt.preventDefault();
       } else {
         Scheduler.get().scheduleDeferred(() -> {
@@ -131,7 +137,7 @@ public abstract class SelectBase<T> extends DropDown
         });
       }
     });
-    asHTMLElement().addEventListener("show.bs.dropdown", evt -> {
+    textBox.asHTMLElement().addEventListener("show.bs.dropdown", evt -> {
       onresizeFn.handleEvent(null);
       if (textBox.getText().isEmpty()) {
         optionStream(false).forEach(option -> {
@@ -169,7 +175,7 @@ public abstract class SelectBase<T> extends DropDown
             option.setSelected(!isMultiple() || !option.isSelected(), true);
             option.setCurrent(option.isSelected(), dropDownMenu.getElement().getOffsetHeight() != 0);
             if (!isMultiple()) {
-              asBootstrapDropdown().hide();
+              hideDropdown();
             }
           });
           break;
@@ -201,7 +207,7 @@ public abstract class SelectBase<T> extends DropDown
         break;
         default:
           // due to popper performance issue we cannot update the dropDownMenu while it's being shown
-          asBootstrapDropdown().hide();
+          hideDropdown();
           asBootstrapDropdown().show();
           break;
       }
@@ -209,7 +215,7 @@ public abstract class SelectBase<T> extends DropDown
     textBox.addKeyDownHandler(e -> {
       switch (e.getNativeKeyCode()) {
         case KeyCodes.KEY_TAB:
-          asBootstrapDropdown().hide();
+          hideDropdown();
           break;
         case KeyCodes.KEY_DOWN:
         case KeyCodes.KEY_UP:
@@ -231,11 +237,17 @@ public abstract class SelectBase<T> extends DropDown
       if (!hasDropdownMenuAsParent(event.getNativeEvent().getRelatedEventTarget())) {
         Scheduler.get().scheduleDeferred(() -> {
           if (dropDownMenu.isShow()) {
-            asBootstrapDropdown().hide();
+            hideDropdown();
           }
         });
       }
     });
+  }
+
+  private void hideDropdown() {
+    selfInitiatedHide = true;
+    asBootstrapDropdown().hide();
+    selfInitiatedHide = false;
   }
 
   private boolean hasDropdownMenuAsParent(Object obj) {
@@ -487,5 +499,9 @@ public abstract class SelectBase<T> extends DropDown
   protected void onLoad() {
     super.onLoad();
     DomGlobal.window.addEventListener("resize", onresizeFn);
+  }
+
+  public bootstrap.Dropdown asBootstrapDropdown() {
+    return bootstrap.Dropdown.getOrCreateInstance(textBox);
   }
 }

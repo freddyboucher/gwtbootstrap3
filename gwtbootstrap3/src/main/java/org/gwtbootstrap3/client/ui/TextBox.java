@@ -26,6 +26,8 @@ import com.google.gwt.text.shared.Parser;
 import com.google.gwt.text.shared.Renderer;
 import com.google.gwt.text.shared.testing.PassthroughParser;
 import com.google.gwt.text.shared.testing.PassthroughRenderer;
+import elemental2.dom.HTMLInputElement;
+import jsinterop.base.Js;
 import org.gwtbootstrap3.client.ui.base.TextBoxBase;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 
@@ -52,5 +54,10 @@ public class TextBox extends TextBoxBase {
 
   public void clear() {
     setValue(null);
+  }
+
+  @Override
+  public HTMLInputElement asHTMLElement() {
+    return Js.cast(getElement());
   }
 }
