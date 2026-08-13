@@ -126,35 +126,13 @@ public abstract class SelectBase<T> extends DropDown
       if (DomGlobal.document.activeElement == Js.cast(textBox.getElement()) && !selfInitiatedHide) {
         evt.preventDefault();
       } else {
-        Scheduler.get().scheduleDeferred(() -> {
-          // when we type inside the textBox, in order to refresh the Dropdown menu options, we hide the Dropdown but instantly show it
-          // again so since we are in a deferred ScheduledCommand, the Dropdown will already be shown. In the other cases we want to
-          // execute the ScheduledCommand to reset the textBox
-          if (!dropDownMenu.isShow()) {
-            textBox.setText("");
-            updateTextBoxPlaceholder();
-          }
-        });
+        textBox.setText("");
+        updateTextBoxPlaceholder();
       }
     });
     textBox.asHTMLElement().addEventListener("show.bs.dropdown", evt -> {
       onresizeFn.handleEvent(null);
-      if (textBox.getText().isEmpty()) {
-        optionStream(false).forEach(option -> {
-          option.setSelected(option.isSelected(), false);
-          option.setCurrent(false, false);
-          option.setVisible(true);
-          option.getSpan().setText(option.getText());
-        });
-      } else {
-        optionStream(false).forEach(option -> {
-          option.setSelected(option.isSelected(), false);
-          option.setCurrent(false, false);
-          option.refreshEnabled();
-          option.highlight(textBox.getText());
-        });
-      }
-      setCurrentFirstOption();
+      refreshOptions();
     });
     textBox.addKeyUpHandler(event -> {
       switch (event.getNativeKeyCode()) {
@@ -206,9 +184,11 @@ public abstract class SelectBase<T> extends DropDown
         }
         break;
         default:
-          // due to popper performance issue we cannot update the dropDownMenu while it's being shown
-          hideDropdown();
-          asBootstrapDropdown().show();
+          if (dropDownMenu.isShow()) {
+            refreshOptions();
+          } else {
+            asBootstrapDropdown().show();
+          }
           break;
       }
     });
@@ -248,6 +228,25 @@ public abstract class SelectBase<T> extends DropDown
     selfInitiatedHide = true;
     asBootstrapDropdown().hide();
     selfInitiatedHide = false;
+  }
+
+  protected void refreshOptions() {
+    if (textBox.getText().isEmpty()) {
+      optionStream(false).forEach(option -> {
+        option.setSelected(option.isSelected(), false);
+        option.setCurrent(false, false);
+        option.setVisible(true);
+        option.getSpan().setText(option.getText());
+      });
+    } else {
+      optionStream(false).forEach(option -> {
+        option.setSelected(option.isSelected(), false);
+        option.setCurrent(false, false);
+        option.refreshEnabled();
+        option.highlight(textBox.getText());
+      });
+    }
+    setCurrentFirstOption();
   }
 
   private boolean hasDropdownMenuAsParent(Object obj) {

@@ -235,6 +235,7 @@
       <b:CardHeader size="H3" text="Performance - 20000 options"/>
       <b:CardBody>
         <select:Select ui:field="perfSelect"/>
+        <html:Paragraph ui:field="initialRenderingTime" textColor="INFO"/>
       </b:CardBody>
       <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>

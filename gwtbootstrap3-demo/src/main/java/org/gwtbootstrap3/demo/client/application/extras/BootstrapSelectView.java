@@ -21,6 +21,7 @@ package org.gwtbootstrap3.demo.client.application.extras;
  */
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.event.dom.client.ClickEvent;
 import com.google.gwt.i18n.client.NumberFormat;
 import com.google.gwt.uibinder.client.UiBinder;
@@ -31,6 +32,7 @@ import com.google.gwt.user.client.ui.FlowPanel;
 import com.google.gwt.user.client.ui.Widget;
 import elemental2.core.JsMath;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.stream.IntStream;
 import org.gwtbootstrap3.client.ui.Button;
 import org.gwtbootstrap3.client.ui.gwt.Composite;
@@ -49,7 +51,7 @@ public class BootstrapSelectView extends Composite {
   Select simpleSelect;
   @UiField
   Select firstSelect;
-  @UiField
+  @UiField(provided = true)
   Select perfSelect;
   @UiField
   MultipleSelect multiSelect;
@@ -63,21 +65,38 @@ public class BootstrapSelectView extends Composite {
   Button disableEnableMultiple;
   @UiField
   FlowPanel logRow;
+  @UiField
+  Paragraph initialRenderingTime;
 
   interface Binder extends UiBinder<Widget, BootstrapSelectView> {
   }
 
   public BootstrapSelectView() {
+    Option refreshOption = new Option();
+    refreshOption.setEnabled(false);
+    perfSelect = new Select() {
+      @Override
+      protected void refreshOptions() {
+        refreshOption.removeFromParent();
+        refreshOption.setText("Refreshing...");
+        Date before = new Date();
+        super.refreshOptions();
+        insert(refreshOption, 0);
+        Scheduler.get().scheduleDeferred(() -> refreshOption.setText("Refresh took " + (new Date().getTime() - before.getTime()) + "ms"));
+      }
+    };
     initWidget(BINDER.createAndBindUi(this));
     simpleSelect.addValueChangeHandler(event -> addEventLog(true, "valuechange", event.getValue()));
     multiSelect.addValueChangeHandler(event -> addEventLog(false, "valuechange", String.join(", ", event.getValue())));
 
+    Date before = new Date();
     NumberFormat numberFormat = NumberFormat.getFormat("00000");
     IntStream.range(0, 20000).forEach(value -> {
       Option option = new Option(numberFormat.format(value) + " " + generateString(JsMath.random() * 300));
       option.getAnchor().addStyleName("font-monospace");
       perfSelect.add(option);
     });
+    initialRenderingTime.setText("Initial rendering took " + (new Date().getTime() - before.getTime()) + "ms");
   }
 
   private String generateString(double length) {
