@@ -50,8 +50,9 @@ public class Option extends DropdownItem implements TakesValue<String> {
     optionElement = Js.cast(DomGlobal.document.createElement("option"));
     Js.<JsPropertyMap>cast(optionElement).set(__OPTION, this);
     anchor.addStyleName("text-truncate");
-    // Required for Safari see https://stackoverflow.com/questions/42764494/blur-event-relatedtarget-returns-null
-    anchor.setTabIndex(0);
+    // Kept out of the tab order: navigation happens via arrow keys on the textBox, which keeps DOM focus there the
+    // whole time - Tab always leaves the widget instead of landing inside the dropdown menu.
+    anchor.setTabIndex(-1);
     anchor.add(span);
     addClickHandler(event -> {
       if (isEnabled()) {
@@ -60,11 +61,11 @@ public class Option extends DropdownItem implements TakesValue<String> {
           if (!isSelected()) {
             setSelected(true, true);
           }
-          parent.asBootstrapDropdown().hide();
-          parent.setFocus(true);
+          parent.hideDropdown();
+          parent.restoreFocus();
         } else if (parent instanceof MultipleSelect) {
           setSelected(!isSelected(), true);
-          parent.setFocus(true);
+          parent.restoreFocus();
           parent.updateTextBoxPlaceholder();
         }
       }

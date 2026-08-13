@@ -21,8 +21,6 @@ package org.gwtbootstrap3.extras.select.client.ui;
  */
 
 import com.google.gwt.core.client.Scheduler;
-import com.google.gwt.dom.client.EventTarget;
-import com.google.gwt.dom.client.Node;
 import com.google.gwt.dom.client.StyleInjector;
 import com.google.gwt.editor.client.IsEditor;
 import com.google.gwt.editor.client.LeafValueEditor;
@@ -77,6 +75,7 @@ public abstract class SelectBase<T> extends DropDown
   protected final DropDownMenu dropDownMenu;
   protected final EventListener onresizeFn;
   private boolean selfInitiatedHide;
+  private boolean selfInitiatedFocus;
   private String lastRefreshedText;
 
   static {
@@ -209,31 +208,23 @@ public abstract class SelectBase<T> extends DropDown
           break;
       }
     });
-    // Needed for tab navigation
     textBox.addFocusHandler(event -> {
-      if (!hasDropdownMenuAsParent(event.getNativeEvent().getRelatedEventTarget())) {
-        Scheduler.get().scheduleDeferred(() -> {
-          if (!dropDownMenu.isShow()) {
-            asBootstrapDropdown().show();
-          }
-        });
-      }
-    });
-    textBox.addBlurHandler(event -> {
-      if (!hasDropdownMenuAsParent(event.getNativeEvent().getRelatedEventTarget())) {
-        Scheduler.get().scheduleDeferred(() -> {
-          if (dropDownMenu.isShow()) {
-            hideDropdown();
-          }
-        });
+      if (!selfInitiatedFocus) {
+        asBootstrapDropdown().show();
       }
     });
   }
 
-  private void hideDropdown() {
+  protected void hideDropdown() {
     selfInitiatedHide = true;
     asBootstrapDropdown().hide();
     selfInitiatedHide = false;
+  }
+
+  protected void restoreFocus() {
+    selfInitiatedFocus = true;
+    textBox.setFocus(true);
+    selfInitiatedFocus = false;
   }
 
   protected void refreshOptions() {
@@ -254,10 +245,6 @@ public abstract class SelectBase<T> extends DropDown
       });
     }
     setCurrentFirstOption();
-  }
-
-  private boolean hasDropdownMenuAsParent(EventTarget relatedTarget) {
-    return relatedTarget != null && dropDownMenu.getElement().isOrHasChild(Node.as(relatedTarget));
   }
 
   private void setCurrentFirstOption() {
