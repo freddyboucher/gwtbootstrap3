@@ -23,6 +23,7 @@ import org.gwtbootstrap3.client.ui.form.error.ErrorHandler;
 import org.gwtbootstrap3.client.ui.form.error.ErrorHandlerType;
 import org.gwtbootstrap3.client.ui.form.error.HasErrorHandler;
 import org.gwtbootstrap3.client.ui.gwt.Composite;
+import org.gwtbootstrap3.client.ui.html.Div;
 import org.gwtbootstrap3.client.ui.html.Label;
 
 public abstract class FormFloating<T extends Widget & HasEnabled & HasValidation<Validation>> extends Composite
@@ -37,10 +38,7 @@ public abstract class FormFloating<T extends Widget & HasEnabled & HasValidation
     this.input = input;
     valueBoxBase = getValueBoxBase.apply(input);
     label = new Label();
-  }
-
-  protected void initWidget(ComplexPanel widget, ValueBoxBase valueBoxBase) {
-    initWidget(widget);
+    initWidget(buildWidget());
     assert asComplexPanel() != null;
     addStyleName(Styles.FORM_FLOATING);
     String uniqueId = Document.get().createUniqueId();
@@ -52,6 +50,13 @@ public abstract class FormFloating<T extends Widget & HasEnabled & HasValidation
      */
     valueBoxBase.setPlaceholder("");
     label.setFor(uniqueId);
+  }
+
+  protected ComplexPanel buildWidget() {
+    Div div = new Div();
+    div.add(input);
+    div.add(label);
+    return div;
   }
 
   public Label getLabel() {
