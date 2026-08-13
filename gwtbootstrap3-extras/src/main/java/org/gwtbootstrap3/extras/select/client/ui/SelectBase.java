@@ -21,7 +21,8 @@ package org.gwtbootstrap3.extras.select.client.ui;
  */
 
 import com.google.gwt.core.client.Scheduler;
-import com.google.gwt.dom.client.Element;
+import com.google.gwt.dom.client.EventTarget;
+import com.google.gwt.dom.client.Node;
 import com.google.gwt.dom.client.StyleInjector;
 import com.google.gwt.editor.client.IsEditor;
 import com.google.gwt.editor.client.LeafValueEditor;
@@ -255,8 +256,8 @@ public abstract class SelectBase<T> extends DropDown
     setCurrentFirstOption();
   }
 
-  private boolean hasDropdownMenuAsParent(Object obj) {
-    return dropDownMenu.getElement().equals(obj) || obj instanceof Element && hasDropdownMenuAsParent(((Element) obj).getParentElement());
+  private boolean hasDropdownMenuAsParent(EventTarget relatedTarget) {
+    return relatedTarget != null && dropDownMenu.getElement().isOrHasChild(Node.as(relatedTarget));
   }
 
   private void setCurrentFirstOption() {
