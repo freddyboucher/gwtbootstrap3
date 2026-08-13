@@ -76,6 +76,7 @@ public abstract class SelectBase<T> extends DropDown
   protected final DropDownMenu dropDownMenu;
   protected final EventListener onresizeFn;
   private boolean selfInitiatedHide;
+  private String lastRefreshedText;
 
   static {
     StyleInjector.inject("." + SELECT_HAS_VALUE + "::placeholder{color:var(--bs-body-color);}");
@@ -184,10 +185,14 @@ public abstract class SelectBase<T> extends DropDown
         }
         break;
         default:
-          if (dropDownMenu.isShow()) {
-            refreshOptions();
-          } else {
-            asBootstrapDropdown().show();
+          // Many non-text-mutating keys (e.g. Cmd/Win, CapsLock, F-keys) aren't excluded above; only actually refresh when
+          // the text changed, since refreshOptions() walks every Option and can get expensive with large lists.
+          if (!textBox.getText().equals(lastRefreshedText)) {
+            if (dropDownMenu.isShow()) {
+              refreshOptions();
+            } else {
+              asBootstrapDropdown().show();
+            }
           }
           break;
       }
@@ -231,7 +236,8 @@ public abstract class SelectBase<T> extends DropDown
   }
 
   protected void refreshOptions() {
-    if (textBox.getText().isEmpty()) {
+    lastRefreshedText = textBox.getText();
+    if (lastRefreshedText.isEmpty()) {
       optionStream(false).forEach(option -> {
         option.setSelected(option.isSelected(), false);
         option.setCurrent(false, false);
