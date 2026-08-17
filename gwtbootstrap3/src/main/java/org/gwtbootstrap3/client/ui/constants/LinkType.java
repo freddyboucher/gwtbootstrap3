@@ -33,8 +33,7 @@ public enum LinkType implements Type, Style.HasCssName {
   INFO("link-info"),
   LIGHT("link-light"),
   DARK("link-dark"),
-  BODY_EMPHASIS("link-body-emphasis"),
-  ;
+  BODY_EMPHASIS("link-body-emphasis");
 
   private final String cssClass;
 

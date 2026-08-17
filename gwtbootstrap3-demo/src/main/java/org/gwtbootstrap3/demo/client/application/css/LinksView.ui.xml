@@ -23,9 +23,9 @@
   <html:Div addStyleNames="ms-2">
     <b:Heading size="H1" text="Links"/>
 
-    <b:Card>
+    <b:Card addStyleNames="mb-3">
       <b:CardHeader size="H4" text="Variants"/>
-      <b:CardBody addStyleNames="d-flex flex-row gap-3">
+      <b:CardBody addStyleNames="d-flex flex-column align-items-start gap-2">
         <b:Anchor type="DEFAULT" text="DEFAULT"/>
         <b:Anchor type="PRIMARY" text="PRIMARY"/>
         <b:Anchor type="SECONDARY" text="SECONDARY"/>
@@ -49,6 +49,36 @@
 <b:Anchor type="LIGHT" text="LIGHT"/>\n
 <b:Anchor type="DARK" text="DARK"/>\n
 <b:Anchor type="BODY_EMPHASIS" text="BODY_EMPHASIS"/>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H4" text="Works with AnchorButton"/>
+      <b:CardBody addStyleNames="d-flex flex-column align-items-start">
+        <b:AnchorButton type="LINK" text="LINK"/>
+        <b:AnchorButton type="LINK_PRIMARY" text="LINK_PRIMARY"/>
+        <b:AnchorButton type="LINK_SECONDARY" text="LINK_SECONDARY"/>
+        <b:AnchorButton type="LINK_SUCCESS" text="LINK_SUCCESS"/>
+        <b:AnchorButton type="LINK_DANGER" text="LINK_DANGER"/>
+        <b:AnchorButton type="LINK_WARNING" text="LINK_WARNING"/>
+        <b:AnchorButton type="LINK_INFO" text="LINK_INFO"/>
+        <b:AnchorButton type="LINK_LIGHT" text="LINK_LIGHT"/>
+        <b:AnchorButton type="LINK_DARK" text="LINK_DARK"/>
+        <b:AnchorButton type="LINK_BODY_EMPHASIS" text="LINK_BODY_EMPHASIS"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:AnchorButton type="LINK" text="LINK"/>\n
+<b:AnchorButton type="LINK_PRIMARY" text="LINK_PRIMARY"/>\n
+<b:AnchorButton type="LINK_SECONDARY" text="LINK_SECONDARY"/>\n
+<b:AnchorButton type="LINK_SUCCESS" text="LINK_SUCCESS"/>\n
+<b:AnchorButton type="LINK_DANGER" text="LINK_DANGER"/>\n
+<b:AnchorButton type="LINK_WARNING" text="LINK_WARNING"/>\n
+<b:AnchorButton type="LINK_INFO" text="LINK_INFO"/>\n
+<b:AnchorButton type="LINK_LIGHT" text="LINK_LIGHT"/>\n
+<b:AnchorButton type="LINK_DARK" text="LINK_DARK"/>\n
+<b:AnchorButton type="LINK_BODY_EMPHASIS" text="LINK_BODY_EMPHASIS"/>
         ]]></d:PrettyPre>
       </b:CardFooter>
     </b:Card>

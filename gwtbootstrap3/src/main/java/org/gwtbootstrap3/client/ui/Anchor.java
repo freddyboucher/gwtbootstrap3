@@ -80,7 +80,6 @@ public class Anchor extends ComplexWidget
     implements HasEnabled, HasClickHandlers, HasDoubleClickHandlers, HasHref, HasDataToggle, HasDataParent, HasTargetHistoryToken, HasHTML,
     HasIcon, HasIconPosition, Focusable, HasDataTarget, HasTarget, HasFloat, HasBadge, HasType<LinkType> {
 
-  public static String DEFAULT_CLASSES = "link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover";
   private final DataToggleMixin<Anchor> toggleMixin = new DataToggleMixin<>(this);
   private final DataParentMixin<Anchor> parentMixin = new DataParentMixin<>(this);
   private final IconTextMixin<Anchor> iconTextMixin = new IconTextMixin<>(this);
@@ -454,7 +453,6 @@ public class Anchor extends ComplexWidget
   @Override
   public void setType(LinkType type) {
     StyleHelper.addUniqueEnumStyleName(this, LinkType.class, type);
-    setStyleName(DEFAULT_CLASSES, type != null && LinkType.DEFAULT != type);
   }
 
   @Override

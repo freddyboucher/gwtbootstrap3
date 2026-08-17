@@ -9,9 +9,7 @@ public class AnchorGwt extends BaseGwt {
     assertEquals("<a href=\"javascript:;\"></a>", anchor.toString());
 
     anchor.setType(LinkType.PRIMARY);
-    assertEquals(
-        "<a href=\"javascript:;\" class=\"link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover\"></a>",
-        anchor.toString());
+    assertEquals("<a href=\"javascript:;\" class=\"link-primary\"></a>", anchor.toString());
 
     anchor.setType(LinkType.DEFAULT);
     assertEquals("<a href=\"javascript:;\" class=\"\"></a>", anchor.toString());
