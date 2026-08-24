@@ -474,6 +474,7 @@ public abstract class SelectBase<T> extends DropDown
   @Override
   public void setValidation(Validation state) {
     StyleHelper.addUniqueEnumStyleName(textBox, Validation.class, state);
+    StyleHelper.addUniqueEnumStyleName(this, Validation.class, state);
   }
 
   @Override

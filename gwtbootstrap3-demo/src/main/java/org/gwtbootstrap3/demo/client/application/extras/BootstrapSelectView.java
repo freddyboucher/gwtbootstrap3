@@ -35,6 +35,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.stream.IntStream;
 import org.gwtbootstrap3.client.ui.Button;
+import org.gwtbootstrap3.client.ui.constants.Validation;
 import org.gwtbootstrap3.client.ui.gwt.Composite;
 import org.gwtbootstrap3.client.ui.html.Paragraph;
 import org.gwtbootstrap3.extras.select.client.ui.MultipleSelect;
@@ -67,6 +68,8 @@ public class BootstrapSelectView extends Composite {
   FlowPanel logRow;
   @UiField
   Paragraph initialRenderingTime;
+  @UiField
+  Select validationSelect;
 
   interface Binder extends UiBinder<Widget, BootstrapSelectView> {
   }
@@ -97,6 +100,8 @@ public class BootstrapSelectView extends Composite {
       perfSelect.add(option);
     });
     initialRenderingTime.setText("Initial rendering took " + (new Date().getTime() - before.getTime()) + "ms");
+
+    validationSelect.addValueChangeHandler(event -> validationSelect.setValidation(Validation.valueOf(event.getValue())));
   }
 
   private String generateString(double length) {

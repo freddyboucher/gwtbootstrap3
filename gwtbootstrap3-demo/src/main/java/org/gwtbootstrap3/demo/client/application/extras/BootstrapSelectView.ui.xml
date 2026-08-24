@@ -336,6 +336,36 @@ IntStream.range(0, 20000).forEach(value -> {\n
     </b:Card>
 
     <b:Card>
+      <b:CardHeader size="H3" text="Validation"/>
+      <b:CardBody>
+        <select:Select ui:field="validationSelect">
+          <select:Option text="None" value="NONE"/>
+          <select:Option text="Valid" value="VALID"/>
+          <select:Option text="Invalid" value="INVALID"/>
+        </select:Select>
+        <b:Feedback text="Please select a value." validation="INVALID"/>
+        <b:Feedback text="All good!" validation="VALID"/>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<select:Select ui:field="validationSelect">\n
+\s<select:Option text="None" value="NONE"/>\n
+\s<select:Option text="Valid" value="VALID"/>\n
+\s<select:Option text="Invalid" value="INVALID"/>\n
+</select:Select>\n
+<b:Feedback text="Please select a value." validation="INVALID"/>\n
+<b:Feedback text="All good!" validation="VALID"/>
+        ]]></d:PrettyPre>
+        <d:PrettyPre addStyleNames="lang-java"><![CDATA[
+@UiField\n
+Select validationSelect;\n
+
+validationSelect.addValueChangeHandler(event -> validationSelect.setValidation(Validation.valueOf(event.getValue())));
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
       <b:CardHeader size="H3" text="API and events"/>
       <b:CardBody>
         <b:Row addStyleNames="mb-3">
