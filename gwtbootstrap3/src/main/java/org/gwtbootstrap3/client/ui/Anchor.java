@@ -29,6 +29,7 @@ import com.google.gwt.event.dom.client.DoubleClickHandler;
 import com.google.gwt.event.dom.client.HasClickHandlers;
 import com.google.gwt.event.dom.client.HasDoubleClickHandlers;
 import com.google.gwt.event.shared.HandlerRegistration;
+import com.google.gwt.safehtml.shared.SafeHtml;
 import com.google.gwt.user.client.DOM;
 import com.google.gwt.user.client.Event;
 import com.google.gwt.user.client.History;
@@ -318,6 +319,10 @@ public class Anchor extends ComplexWidget
   @Override
   public void setHTML(String html) {
     getElement().setInnerHTML(html);
+  }
+
+  public void setHTML(SafeHtml safeHtml) {
+    getElement().setInnerSafeHtml(safeHtml);
   }
 
   @Override

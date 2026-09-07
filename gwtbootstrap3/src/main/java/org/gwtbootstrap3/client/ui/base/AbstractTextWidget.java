@@ -25,6 +25,7 @@ import com.google.gwt.dom.client.Style;
 import com.google.gwt.editor.client.IsEditor;
 import com.google.gwt.editor.client.LeafValueEditor;
 import com.google.gwt.editor.ui.client.adapters.HasTextEditor;
+import com.google.gwt.safehtml.shared.SafeHtml;
 import com.google.gwt.user.client.ui.HasHTML;
 import com.google.gwt.user.client.ui.Widget;
 
@@ -60,6 +61,10 @@ public abstract class AbstractTextWidget extends org.gwtbootstrap3.client.ui.gwt
   @Override
   public void setHTML(String html) {
     getElement().setInnerHTML(html);
+  }
+
+  public void setHTML(SafeHtml safeHtml) {
+    getElement().setInnerSafeHtml(safeHtml);
   }
 
   @Override
