@@ -237,6 +237,14 @@ error.addClickHandler(event -> {\n
               <b:CheckBoxFormCheck text="CheckBox 3" inline="true" switch="true" enabled="false"/>
             </b:Column>
           </b:Row>
+          <b:Row margin="MB_3">
+            <b:ColFormLabel size="SM_2" padding="PT_0">Buttons</b:ColFormLabel>
+            <b:Column size="SM_10" addStyleNames="d-inline-flex gap-2">
+              <b:RadioFormCheck name="radio2" text="CheckBox 1" button="true" buttonType="OUTLINE_PRIMARY"/>
+              <b:RadioFormCheck name="radio2" text="CheckBox 2" button="true" buttonType="OUTLINE_PRIMARY" value="true"/>
+              <b:RadioFormCheck name="radio2" text="CheckBox 3" button="true" buttonType="OUTLINE_PRIMARY" enabled="false"/>
+            </b:Column>
+          </b:Row>
           <b:Button type="PRIMARY">Send</b:Button>
         </b:Form>
       </b:CardBody>
@@ -285,6 +293,14 @@ error.addClickHandler(event -> {\n
 \s\s\s<b:CheckBoxFormCheck text="CheckBox 1" inline="true" switch="true"/>\n
 \s\s\s<b:CheckBoxFormCheck text="CheckBox 2" inline="true" switch="true" value="true"/>\n
 \s\s\s<b:CheckBoxFormCheck text="CheckBox 3" inline="true" switch="true" enabled="false"/>\n
+\s\s</b:Column>\n
+\s</b:Row>\n
+\s<b:Row margin="MB_3">\n
+\s\s<b:ColFormLabel size="SM_2" padding="PT_0">Buttons</b:ColFormLabel>\n
+\s\s<b:Column size="SM_10" addStyleNames="d-inline-flex gap-2">\n
+\s\s\s<b:RadioFormCheck name="radio2" text="CheckBox 1" button="true" buttonType="OUTLINE_PRIMARY"/>\n
+\s\s\s<b:RadioFormCheck name="radio2" text="CheckBox 2" button="true" buttonType="OUTLINE_PRIMARY" value="true"/>\n
+\s\s\s<b:RadioFormCheck name="radio2" text="CheckBox 3" button="true" buttonType="OUTLINE_PRIMARY" enabled="false"/>\n
 \s\s</b:Column>\n
 \s</b:Row>\n
 \s<b:Button type="PRIMARY">Send</b:Button>\n

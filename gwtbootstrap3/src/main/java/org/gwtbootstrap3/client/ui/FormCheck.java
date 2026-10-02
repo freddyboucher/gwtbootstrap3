@@ -45,6 +45,7 @@ import com.google.gwt.user.client.ui.UIObject;
 import org.gwtbootstrap3.client.ui.base.HasFormValue;
 import org.gwtbootstrap3.client.ui.base.HasValidation;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
+import org.gwtbootstrap3.client.ui.constants.ButtonType;
 import org.gwtbootstrap3.client.ui.constants.FeedbackValidation;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.constants.Validation;
@@ -72,14 +73,13 @@ public abstract class FormCheck extends ButtonBase
   protected final LabelElement labelElem;
   protected final InputElement inputElem;
   protected DivElement feedbackElem;
-
   private final DirectionalTextHelper directionalTextHelper;
-
   protected LeafValueEditor<Boolean> editor;
   protected boolean valueChangeHandlerInitialized;
+  protected ButtonType buttonType;
 
   protected FormCheck(InputElement inputElement) {
-    super(DOM.createDiv());
+    super(DOM.createSpan());
     addStyleName(Styles.FORM_CHECK);
     inputElem = inputElement;
     inputElem.addClassName(Styles.FORM_CHECK_INPUT);
@@ -386,6 +386,32 @@ public abstract class FormCheck extends ButtonBase
 
   public void setSwitch(boolean _switch) {
     setStyleName(Styles.FORM_SWITCH, _switch);
+  }
+
+  public void setButton(boolean button) {
+    setStyleName(Styles.FORM_CHECK, !button);
+    if (button) {
+      inputElem.addClassName(Styles.BTN_CHECK);
+      inputElem.removeClassName(Styles.FORM_CHECK_INPUT);
+      labelElem.removeClassName(Styles.FORM_CHECK_LABEL);
+      labelElem.addClassName(Styles.BTN);
+      StyleHelper.addUniqueEnumStyleName(labelElem, ButtonType.class, buttonType);
+    } else {
+      inputElem.removeClassName(Styles.BTN_CHECK);
+      inputElem.addClassName(Styles.FORM_CHECK_INPUT);
+      labelElem.addClassName(Styles.FORM_CHECK_LABEL);
+      labelElem.removeClassName(Styles.BTN);
+      StyleHelper.addUniqueEnumStyleName(labelElem, ButtonType.class, null);
+    }
+  }
+
+  public boolean isButton() {
+    return !getStyleName().contains(Styles.FORM_CHECK);
+  }
+
+  public void setButtonType(ButtonType buttonType) {
+    this.buttonType = buttonType;
+    StyleHelper.addUniqueEnumStyleName(labelElem, ButtonType.class, isButton() ? buttonType : null);
   }
 
   private DivElement ensureFeedbackElem() {
