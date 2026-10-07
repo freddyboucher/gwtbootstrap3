@@ -30,6 +30,7 @@ import com.google.gwt.event.dom.client.HasClickHandlers;
 import com.google.gwt.event.dom.client.HasDoubleClickHandlers;
 import com.google.gwt.event.shared.HandlerRegistration;
 import com.google.gwt.user.client.History;
+import com.google.gwt.user.client.ui.HasEnabled;
 import com.google.gwt.user.client.ui.HasText;
 import com.google.gwt.user.client.ui.HasWidgets;
 import org.gwtbootstrap3.client.ui.base.ComplexWidget;
@@ -39,6 +40,7 @@ import org.gwtbootstrap3.client.ui.base.HasTargetHistoryToken;
 import org.gwtbootstrap3.client.ui.base.HasType;
 import org.gwtbootstrap3.client.ui.base.helper.StyleHelper;
 import org.gwtbootstrap3.client.ui.base.mixin.ActiveMixin;
+import org.gwtbootstrap3.client.ui.base.mixin.EnabledMixin;
 import org.gwtbootstrap3.client.ui.constants.ListGroupItemType;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Text;
@@ -46,17 +48,18 @@ import org.gwtbootstrap3.client.ui.html.Text;
 /**
  * @author Joshua Godi
  */
-public class LinkedGroupItem extends ComplexWidget
+public class ActionGroupItem extends ComplexWidget
     implements HasWidgets, HasText, HasClickHandlers, HasDoubleClickHandlers, HasHref, HasTargetHistoryToken, HasActive,
-    HasType<ListGroupItemType> {
+    HasType<ListGroupItemType>, HasEnabled {
 
-  private final ActiveMixin<LinkedGroupItem> activeMixin = new ActiveMixin<>(this);
+  private final ActiveMixin<ActionGroupItem> activeMixin = new ActiveMixin<>(this);
+  private final EnabledMixin<ActionGroupItem> enabledMixin = new EnabledMixin<>(this);
 
   private final Text text = new Text();
 
   private String targetHistoryToken;
 
-  public LinkedGroupItem(String href) {
+  public ActionGroupItem(String href) {
     setElement(Document.get().createAnchorElement());
     setStyleName(Styles.LIST_GROUP_ITEM);
     addStyleName(Styles.LIST_GROUP_ITEM_ACTION);
@@ -64,12 +67,12 @@ public class LinkedGroupItem extends ComplexWidget
     add(text);
   }
 
-  public LinkedGroupItem(String text, String href) {
+  public ActionGroupItem(String text, String href) {
     this(href);
     setText(text);
   }
 
-  public LinkedGroupItem() {
+  public ActionGroupItem() {
     this(EMPTY_HREF);
   }
 
@@ -133,5 +136,15 @@ public class LinkedGroupItem extends ComplexWidget
   @Override
   public ListGroupItemType getType() {
     return ListGroupItemType.fromStyleName(getStyleName());
+  }
+
+  @Override
+  public boolean isEnabled() {
+    return enabledMixin.isEnabled();
+  }
+
+  @Override
+  public void setEnabled(boolean enabled) {
+    enabledMixin.setEnabled(enabled);
   }
 }

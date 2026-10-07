@@ -124,23 +124,23 @@
     </b:Card>
 
     <b:Card>
-      <b:CardHeader size="H3" text="Linked Items"/>
+      <b:CardHeader size="H3" text="Action Items"/>
       <b:CardBody>
-        <b:LinkedGroup>
-          <b:LinkedGroupItem active="true" text="Cras justo odio"/>
-          <b:LinkedGroupItem text="Dapibus ac facilisis in"/>
-          <b:LinkedGroupItem text="Morbi leo risus"/>
-          <b:LinkedGroupItem text="Vestibulum at eros"/>
-        </b:LinkedGroup>
+        <b:ActionListGroup>
+          <b:ActionGroupItem active="true" text="Cras justo odio"/>
+          <b:ActionGroupItem text="Dapibus ac facilisis in"/>
+          <b:ActionGroupItem text="Morbi leo risus"/>
+          <b:ActionGroupItem text="Vestibulum at eros" enabled="false"/>
+        </b:ActionListGroup>
       </b:CardBody>
       <b:CardFooter>
         <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
-<b:LinkedGroup>\n
-\s<b:LinkedGroupItem active="true" text="Cras justo odio"/>\n
-\s<b:LinkedGroupItem text="Dapibus ac facilisis in"/>\n
-\s<b:LinkedGroupItem text="Morbi leo risus"/>\n
-\s<b:LinkedGroupItem text="Vestibulum at eros"/>\n
-</b:LinkedGroup>
+<b:ActionListGroup>\n
+\s<b:ActionGroupItem active="true" text="Cras justo odio"/>\n
+\s<b:ActionGroupItem text="Dapibus ac facilisis in"/>\n
+\s<b:ActionGroupItem text="Morbi leo risus"/>\n
+\s<b:ActionGroupItem text="Vestibulum at eros" enabled="false"/>\n
+</b:ActionListGroup>
         ]]></d:PrettyPre>
       </b:CardFooter>
     </b:Card>

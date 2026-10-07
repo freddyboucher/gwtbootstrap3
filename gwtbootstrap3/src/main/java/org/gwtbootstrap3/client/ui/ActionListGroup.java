@@ -26,9 +26,9 @@ import org.gwtbootstrap3.client.ui.html.Div;
 /**
  * @author Joshua Godi
  */
-public class LinkedGroup extends Div {
+public class ActionListGroup extends Div {
 
-  public LinkedGroup() {
+  public ActionListGroup() {
     setStyleName(Styles.LIST_GROUP);
   }
 }
