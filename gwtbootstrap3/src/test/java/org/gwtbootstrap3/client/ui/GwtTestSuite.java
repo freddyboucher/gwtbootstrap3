@@ -40,6 +40,7 @@ public class GwtTestSuite extends TestCase {
     suite.addTestSuite(AnchorGwt.class);
     suite.addTestSuite(DateInputGwt.class);
     suite.addTestSuite(DatetimeInputGwt.class);
+    suite.addTestSuite(StringRadioGroupGwt.class);
     return suite;
   }
 }

@@ -173,11 +173,7 @@ public class RadioGroupBase<T> extends FlowPanel
       children = getRadioChildren(((HasOneWidget) widget).getWidget(), children);
     } else if (widget instanceof HasWidgets) {
       for (Widget w : (HasWidgets) widget) {
-        if (w instanceof RadioFormCheck) {
-          children.add((RadioFormCheck) w);
-        } else {
-          children = getRadioChildren(w, children);
-        }
+        children = getRadioChildren(w, children);
       }
     }
     return children;
