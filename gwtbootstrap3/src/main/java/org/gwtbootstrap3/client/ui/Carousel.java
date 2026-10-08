@@ -27,7 +27,6 @@ import org.gwtbootstrap3.client.shared.event.CarouselSlidHandler;
 import org.gwtbootstrap3.client.shared.event.CarouselSlideEvent;
 import org.gwtbootstrap3.client.shared.event.CarouselSlideHandler;
 import org.gwtbootstrap3.client.shared.js.bootstrap;
-import org.gwtbootstrap3.client.ui.constants.Attributes;
 import org.gwtbootstrap3.client.ui.constants.Styles;
 import org.gwtbootstrap3.client.ui.html.Div;
 
@@ -35,7 +34,6 @@ import org.gwtbootstrap3.client.ui.html.Div;
  * @author Joshua Godi
  */
 public class Carousel extends Div {
-  public static final String CAROUSEL = "carousel";
   public static final String PREV = "prev";
   public static final String NEXT = "next";
 
@@ -43,9 +41,6 @@ public class Carousel extends Div {
     // Set the default styles
     setStyleName(Styles.CAROUSEL);
     addStyleName(Styles.SLIDE);
-
-    // Set the default attribute
-    getElement().setAttribute(Attributes.DATA_RIDE, CAROUSEL);
   }
 
   @Override
@@ -53,8 +48,8 @@ public class Carousel extends Div {
     super.onLoad();
 
     // Bind jquery events
-    asHTMLElement().removeEventListener("slide.bs.carousel", this::onSlide);
-    asHTMLElement().removeEventListener("slid.bs.carousel", this::onSlid);
+    asHTMLElement().addEventListener("slide.bs.carousel", this::onSlide);
+    asHTMLElement().addEventListener("slid.bs.carousel", this::onSlid);
   }
 
   @Override
@@ -64,10 +59,6 @@ public class Carousel extends Div {
     // Unbind events
     asHTMLElement().removeEventListener("slide.bs.carousel", this::onSlide);
     asHTMLElement().removeEventListener("slid.bs.carousel", this::onSlid);
-  }
-
-  public void setInterval(int interval) {
-    getElement().setAttribute("data-bs-internal", String.valueOf(interval));
   }
 
   public void setPause(String pause) {
