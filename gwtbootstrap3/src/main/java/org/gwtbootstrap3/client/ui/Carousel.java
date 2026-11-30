@@ -47,7 +47,7 @@ public class Carousel extends Div {
   protected void onLoad() {
     super.onLoad();
 
-    // Bind jquery events
+    // Bind events
     asHTMLElement().addEventListener("slide.bs.carousel", this::onSlide);
     asHTMLElement().addEventListener("slid.bs.carousel", this::onSlid);
   }

@@ -485,7 +485,7 @@ public abstract class AbstractTooltip implements IsWidget, HasWidgets, HasOneWid
       remove(widget);
     }
 
-    // Logical attach, but don't physical attach; done by jquery.
+    // Logical attach, but don't physical attach; done by the Bootstrap tooltip/popover plugin.
     widget = w;
     if (widget == null) {
       return;

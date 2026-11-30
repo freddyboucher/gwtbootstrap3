@@ -49,7 +49,7 @@ public class Collapse extends Div {
   protected void onLoad() {
     super.onLoad();
 
-    // Bind jquery events
+    // Bind events
     asHTMLElement().addEventListener("show.bs.collapse", this::onShow);
     asHTMLElement().addEventListener("shown.bs.collapse", this::onShown);
     asHTMLElement().addEventListener("hide.bs.collapse", this::onHide);
