@@ -44,6 +44,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   XS_12("col-12"),
 
   // Small (sm) devices (>=576px)
+  SM_AUTO("col-sm-auto"),
   SM_1("col-sm-1"),
   SM_2("col-sm-2"),
   SM_3("col-sm-3"),
@@ -58,6 +59,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   SM_12("col-sm-12"),
 
   // Medium (md) devices (>=768px)
+  MD_AUTO("col-md-auto"),
   MD_1("col-md-1"),
   MD_2("col-md-2"),
   MD_3("col-md-3"),
@@ -72,6 +74,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   MD_12("col-md-12"),
 
   // Large (lg) devices (>=992px)
+  LG_AUTO("col-lg-auto"),
   LG_1("col-lg-1"),
   LG_2("col-lg-2"),
   LG_3("col-lg-3"),
@@ -86,6 +89,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   LG_12("col-lg-12"),
 
   // Extra large (xl) devices (>=1200px)
+  XL_AUTO("col-xl-auto"),
   XL_1("col-xl-1"),
   XL_2("col-xl-2"),
   XL_3("col-xl-3"),
@@ -100,6 +104,7 @@ public enum ColumnSize implements Size, Style.HasCssName {
   XL_12("col-xl-12"),
 
   // Extra extra large (xxl) devices (>=1400px)
+  XXL_AUTO("col-xxl-auto"),
   XXL_1("col-xxl-1"),
   XXL_2("col-xxl-2"),
   XXL_3("col-xxl-3"),
