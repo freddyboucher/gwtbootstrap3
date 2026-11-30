@@ -268,6 +268,111 @@
         ]]></d:PrettyPre>
       </b:CardFooter>
     </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Gutters"/>
+      <b:CardBody>
+        <html:Paragraph>
+          Gutters are the gaps between column content, used for spacing and alignment. Use the
+          <code>gutter</code> attribute on a <code>Row</code> with a <code>Gutter</code> value, or the
+          <code>GX_*</code>/<code>GY_*</code> variants to only change the horizontal or vertical gutters.
+        </html:Paragraph>
+        <b:Container fluid="true">
+          <b:Row addStyleNames="text-center">
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Default (for reference)"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Default (for reference)"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Default (for reference)"/>
+            </b:Column>
+          </b:Row>
+        </b:Container>
+        <br/>
+        <b:Container fluid="true">
+          <b:Row addStyleNames="text-center" gutter="G_0">
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="No gutters"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="No gutters"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="No gutters"/>
+            </b:Column>
+          </b:Row>
+        </b:Container>
+        <br/>
+        <b:Container fluid="true">
+          <b:Row addStyleNames="text-center" gutter="G_5">
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Large gutters"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Large gutters"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Large gutters"/>
+            </b:Column>
+          </b:Row>
+        </b:Container>
+        <br/>
+        <b:Container fluid="true">
+          <b:Row addStyleNames="text-center" gutter="GX_5,GY_0">
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Horizontal only"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Horizontal only"/>
+            </b:Column>
+            <b:Column addStyleNames="border" size="MD_4">
+              <html:Strong text="Horizontal only"/>
+            </b:Column>
+          </b:Row>
+        </b:Container>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Container fluid="true">\n
+\s<b:Row addStyleNames="text-center">\n
+\s\s<b:Column addStyleNames="border" size="MD_4">\n
+\s\s\s<html:Strong text="Default (for reference)"/>\n
+\s\s</b:Column>\n
+\s\s...\n
+\s</b:Row>\n
+</b:Container>\n
+\n
+<b:Container fluid="true">\n
+\s<b:Row addStyleNames="text-center" gutter="G_0">\n
+\s\s<b:Column addStyleNames="border" size="MD_4">\n
+\s\s\s<html:Strong text="No gutters"/>\n
+\s\s</b:Column>\n
+\s\s...\n
+\s</b:Row>\n
+</b:Container>\n
+\n
+<b:Container fluid="true">\n
+\s<b:Row addStyleNames="text-center" gutter="G_5">\n
+\s\s<b:Column addStyleNames="border" size="MD_4">\n
+\s\s\s<html:Strong text="Large gutters"/>\n
+\s\s</b:Column>\n
+\s\s...\n
+\s</b:Row>\n
+</b:Container>\n
+\n
+<b:Container fluid="true">\n
+\s<b:Row addStyleNames="text-center" gutter="GX_5,GY_0">\n
+\s\s<b:Column addStyleNames="border" size="MD_4">\n
+\s\s\s<html:Strong text="Horizontal only"/>\n
+\s\s</b:Column>\n
+\s\s...\n
+\s</b:Row>\n
+</b:Container>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
   </html:Div>
 
 </ui:UiBinder>
