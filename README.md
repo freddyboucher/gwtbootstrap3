@@ -1,9 +1,6 @@
-# GwtBootstrap3 [![Build Status](https://travis-ci.org/gwtbootstrap3/gwtbootstrap3.svg?branch=master)](https://travis-ci.org/gwtbootstrap3/gwtbootstrap3) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.github.freddyboucher/gwtbootstrap3/badge.svg?style=flat-square)](https://maven-badges.herokuapp.com/maven-central/io.github.freddyboucher/gwtbootstrap3/)
+GWTBootstrap3 is a wrapper for [Bootstrap](http://getbootstrap.com/), which helps you develop responsive, mobile first HTML, CSS, and JS projects on the web using Java and Google Web Toolkit (GWT). 
 
-## NOTE: This project is inactive.
-
-
-GWTBootstrap3 is a wrapper for [Twitter Bootstrap](http://getbootstrap.com/), which helps you develop responsive, mobile first HTML, CSS, and JS projects on the web using Java and Google Web Toolkit (GWT). 
+This is a fork of [gwtbootstrap3/gwtbootstrap3](https://github.com/gwtbootstrap3/gwtbootstrap3), maintained here since the original project became inactive.
 
 ### Add GWTBootstrap3 to your project
 You can easily add GWTBootstrap3 to your project by including the library as a Maven dependency.
@@ -18,7 +15,16 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
 
 (Starting with release 1.0.13; this fork's source still identifies as `org.gwtbootstrap3` internally, but Maven Central artifacts are published under `io.github.freddyboucher`. See `RELEASING.md`.)
 ### Final Release
-* 1.0.13 - Released on 03 December 2026.
+* 5.3.8.0 - Released on 04 December 2026. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-5.3.8.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3/5.3.8.0) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-5.3.8.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3-extras/5.3.8.0)
+  * Migrated to Bootstrap 5.3.8 (from Bootstrap 3.4.1), with a near-complete rewrite of the widget layer to match Bootstrap 5's component model
+  * Replaced Font Awesome and Glyphicons with Bootstrap Icons
+  * Removed Bootstrap 3-only components with no Bootstrap 5 equivalent: Jumbotron, Label, MediaObject, PageHeader, Panel, Thumbnail, Well
+  * Replaced Affix with Toast; added Accordion (built on Collapse) and Card (replacing Panel)
+  * Removed the gwtbootstrap3-extras Notify and TagsInput libraries (no Bootstrap 5 equivalent)
+  * Rewrote forms around Bootstrap 5's form layout (FormCheck, FormFloating, FormText, ColFormLabel), replacing FormGroup/HelpBlock
+  * Upgraded bootstrap-select (Select/BootstrapSelectView), replacing its old event/constant API
+  * [Demo](https://5-3-8-0-dot-gwtbootstrap3-516608.uc.r.appspot.com)
+* 1.0.13 - Released on 03 December 2026. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-1.0.13-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3/1.0.13) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-1.0.13-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3-extras/1.0.13)
   * GWT updated to 2.13.1
   * gwt-maven-plugin updated to 1.3.0
   * [Demo](https://1-0-13-dot-gwtbootstrap3-516608.uc.r.appspot.com)
@@ -74,14 +80,10 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
   * ListBox/DateTimePickerBase implement HasSize<InputSize>
   * Exposed Anchor on AbstractAnchorListItem
   * [Demo](https://1-0-3-dot-gwtbootstrap3-516608.uc.r.appspot.com)
-* 1.0.1 - Released on 14 November 2019.
+* 1.0.1 - Released on 14 November 2019. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-1.0.1-blue)](https://central.sonatype.com/artifact/org.gwtbootstrap3/gwtbootstrap3/1.0.1) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-1.0.1-blue)](https://central.sonatype.com/artifact/org.gwtbootstrap3/gwtbootstrap3-extras/1.0.1)
   * Based on Bootstrap v3.4.1
-* 1.0.0 - Released on 26 August 2019. 
+* 1.0.0 - Released on 26 August 2019. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-1.0.0-blue)](https://central.sonatype.com/artifact/org.gwtbootstrap3/gwtbootstrap3/1.0.0) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-1.0.0-blue)](https://central.sonatype.com/artifact/org.gwtbootstrap3/gwtbootstrap3-extras/1.0.0)
   * Based on Bootstrap v3.4.0
-* [Demo](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/) - The GWTBootstrap3 1.0.0 Demo.
-* [API Docs](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/apidocs) - The GWTBootstrap3 1.0.0 API Javadoc.
+* [Demo](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/) - The GWTBootstrap3 5.3.8.0 Demo.
+* [API Docs](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/apidocs) - The GWTBootstrap3 5.3.8.0 API Javadoc.
 * [Supported Features](https://github.com/freddyboucher/gwtbootstrap3/wiki/Supported-Features) - Current releases supported features.
-
-### Resources
-* [Project Wiki](https://github.com/freddyboucher/gwtbootstrap3/wiki) - Help with getting started and other useful project help.
-[![Join the chat at https://gitter.im/gwtbootstrap3/gwtbootstrap3](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/gwtbootstrap3/gwtbootstrap3?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
