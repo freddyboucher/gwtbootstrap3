@@ -1,0 +1,14 @@
+runtime: python312
+service: default
+
+handlers:
+  - url: /
+    static_files: GwtBootstrap3Demo.html
+    upload: GwtBootstrap3Demo.html
+
+  - url: /(.+)
+    static_files: \1
+    upload: (.+)
+
+skip_files:
+  - ^WEB-INF/.*
