@@ -19,7 +19,7 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
 * 1.0.13 - Upcoming.
   * GWT updated to 2.13.1
   * gwt-maven-plugin updated to 1.3.0
-  * [Demo](https://1-0-13-snapshot-dot-gwtbootstrap3-516608.uc.r.appspot.com)
+  * [Demo](https://1-0-13-dot-gwtbootstrap3-516608.uc.r.appspot.com)
 * 1.0.12 - Released on 22 May 2026.
   * Fixed js libraries loading ordering issue when `GwtBootstrap3EntryPoint#onModuleLoad` is called multiple times
   * [Demo](https://1-0-12-dot-gwtbootstrap3-516608.uc.r.appspot.com)
