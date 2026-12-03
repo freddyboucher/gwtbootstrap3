@@ -4,7 +4,7 @@
 
 =======
 
-GWTBootstrap3-Extras is a collection of wrappers based on the [GwtBootstrap3](https://github.com/gwtbootstrap3/gwtbootstrap3) for 3rd party extensions of [Twitter Bootstrap](http://getbootstrap.com/), which helps you develop responsive, mobile first HTML, CSS, and JS projects on the web using Java and Google Web Toolkit (GWT). 
+GWTBootstrap3-Extras is a collection of wrappers based on the [GwtBootstrap3](https://github.com/freddyboucher/gwtbootstrap3) for 3rd party extensions of [Twitter Bootstrap](http://getbootstrap.com/), which helps you develop responsive, mobile first HTML, CSS, and JS projects on the web using Java and Google Web Toolkit (GWT). 
 
 ### Add GWTBootstrap3-Extras to your project
 You can easily add GWTBootstrap3-Extras to your project by including the library as a Maven dependency.
@@ -26,5 +26,5 @@ You can easily add GWTBootstrap3-Extras to your project by including the library
 * [API Docs](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/extras-apidocs) - The GWTBootstrap3-Extras 1.0.0 API Javadoc.
 
 ### Resources
-* [Project Wiki](https://github.com/gwtbootstrap3/gwtbootstrap3-extras/wiki) - Help with getting started and other useful project help.
+* [Project Wiki](https://github.com/freddyboucher/gwtbootstrap3/wiki) - Help with getting started and other useful project help.
 * [GwtBootstrap3 Google Group](https://groups.google.com/forum/?fromgroups#!forum/gwtbootstrap3) - Ask questions here.

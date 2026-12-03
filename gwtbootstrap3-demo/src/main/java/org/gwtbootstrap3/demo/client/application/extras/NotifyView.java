@@ -84,7 +84,7 @@ public class NotifyView extends ViewImpl implements NotifyPresenter.MyView {
     public void handlePositionAndFormatting(final ClickEvent event) {
         NotifySettings settings = NotifySettings.newSettings();
         settings.setPlacement(NotifyPlacement.TOP_CENTER);
-        Notify.notify("Title", "Message", IconType.SMILE_O, "https://github.com/gwtbootstrap3/gwtbootstrap3", settings);
+        Notify.notify("Title", "Message", IconType.SMILE_O, "https://github.com/freddyboucher/gwtbootstrap3", settings);
     }
 
     @UiHandler("animationAndOffset")

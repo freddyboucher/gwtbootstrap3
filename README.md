@@ -22,8 +22,8 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
   * Based on Bootstrap v3.4.0
 * [Demo](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/) - The GWTBootstrap3 1.0.0 Demo.
 * [API Docs](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/apidocs) - The GWTBootstrap3 1.0.0 API Javadoc.
-* [Supported Features](https://github.com/gwtbootstrap3/gwtbootstrap3/wiki/Supported-Features) - Current releases supported features.
+* [Supported Features](https://github.com/freddyboucher/gwtbootstrap3/wiki/Supported-Features) - Current releases supported features.
 
 ### Resources
-* [Project Wiki](https://github.com/gwtbootstrap3/gwtbootstrap3/wiki) - Help with getting started and other useful project help.
+* [Project Wiki](https://github.com/freddyboucher/gwtbootstrap3/wiki) - Help with getting started and other useful project help.
 [![Join the chat at https://gitter.im/gwtbootstrap3/gwtbootstrap3](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/gwtbootstrap3/gwtbootstrap3?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)

@@ -168,7 +168,7 @@
                         public void handleButton(ClickEvent event) {\n
                         \s\sNotifySettings settings = NotifySettings.newSettings();\n
                         \s\ssettings.setPlacement(NotifyPlacement.TOP_CENTER);\n
-                        \s\sNotify.notify("Title", "Message", IconType.SMILE_O, "https://github.com/gwtbootstrap3/gwtbootstrap3", settings);\n
+                        \s\sNotify.notify("Title", "Message", IconType.SMILE_O, "https://github.com/freddyboucher/gwtbootstrap3", settings);\n
                         }
                     </d:PrettyPre>
                 </b:PanelFooter>
