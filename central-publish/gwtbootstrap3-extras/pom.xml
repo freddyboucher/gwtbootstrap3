@@ -51,7 +51,7 @@
     <!-- Version actually built under ../../gwtbootstrap3-extras (org.gwtbootstrap3),
          whose output jars this project republishes. Update together with
          <version> above when publishing a different release. -->
-    <upstream.version>1.0.13-SNAPSHOT</upstream.version>
+    <upstream.version>1.0.13</upstream.version>
     <upstream.dir>${project.basedir}/../../gwtbootstrap3-extras/target</upstream.dir>
   </properties>
 
