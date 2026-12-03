@@ -1,4 +1,4 @@
-# GwtBootstrap3 [![Build Status](https://travis-ci.org/gwtbootstrap3/gwtbootstrap3.svg?branch=master)](https://travis-ci.org/gwtbootstrap3/gwtbootstrap3) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.gwtbootstrap3/gwtbootstrap3/badge.svg?style=flat-square)](https://maven-badges.herokuapp.com/maven-central/org.gwtbootstrap3/gwtbootstrap3/)
+# GwtBootstrap3 [![Build Status](https://travis-ci.org/gwtbootstrap3/gwtbootstrap3.svg?branch=master)](https://travis-ci.org/gwtbootstrap3/gwtbootstrap3) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.github.freddyboucher/gwtbootstrap3/badge.svg?style=flat-square)](https://maven-badges.herokuapp.com/maven-central/io.github.freddyboucher/gwtbootstrap3/)
 
 ## NOTE: This project is inactive.
 
@@ -9,12 +9,14 @@ GWTBootstrap3 is a wrapper for [Twitter Bootstrap](http://getbootstrap.com/), wh
 You can easily add GWTBootstrap3 to your project by including the library as a Maven dependency.
 ```xml
 <dependency>
-    <groupId>org.gwtbootstrap3</groupId>
+    <groupId>io.github.freddyboucher</groupId>
     <artifactId>gwtbootstrap3</artifactId>
     <version>VERSION</version>
     <scope>provided</scope>
 </dependency>
 ```
+
+(Starting with release 1.0.13; this fork's source still identifies as `org.gwtbootstrap3` internally, but Maven Central artifacts are published under `io.github.freddyboucher`. See `RELEASING.md`.)
 ### Final Release
 * 1.0.13 - Upcoming.
   * GWT updated to 2.13.1
