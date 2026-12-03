@@ -18,7 +18,7 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
 
 (Starting with release 1.0.13; this fork's source still identifies as `org.gwtbootstrap3` internally, but Maven Central artifacts are published under `io.github.freddyboucher`. See `RELEASING.md`.)
 ### Final Release
-* 1.0.13 - Upcoming.
+* 1.0.13 - Released on 03 December 2026.
   * GWT updated to 2.13.1
   * gwt-maven-plugin updated to 1.3.0
   * [Demo](https://1-0-13-dot-gwtbootstrap3-516608.uc.r.appspot.com)
