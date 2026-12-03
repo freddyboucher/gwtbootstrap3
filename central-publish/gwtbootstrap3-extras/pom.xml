@@ -101,6 +101,14 @@
                 <mkdir dir="${project.build.outputDirectory}"/>
                 <unzip src="${upstream.dir}/gwtbootstrap3-extras-${upstream.version}.jar"
                     dest="${project.build.outputDirectory}"/>
+                <!-- Copied into this project's own target/ (not attached
+                     straight from upstream.dir) so maven-gpg-plugin, which
+                     computes .asc output paths relative to this project's
+                     build directory, can sign them correctly. -->
+                <copy file="${upstream.dir}/gwtbootstrap3-extras-${upstream.version}-sources.jar"
+                    tofile="${project.build.directory}/gwtbootstrap3-extras-${project.version}-sources.jar"/>
+                <copy file="${upstream.dir}/gwtbootstrap3-extras-${upstream.version}-javadoc.jar"
+                    tofile="${project.build.directory}/gwtbootstrap3-extras-${project.version}-javadoc.jar"/>
               </target>
             </configuration>
           </execution>
@@ -121,12 +129,12 @@
             <configuration>
               <artifacts>
                 <artifact>
-                  <file>${upstream.dir}/gwtbootstrap3-extras-${upstream.version}-sources.jar</file>
+                  <file>${project.build.directory}/gwtbootstrap3-extras-${project.version}-sources.jar</file>
                   <type>jar</type>
                   <classifier>sources</classifier>
                 </artifact>
                 <artifact>
-                  <file>${upstream.dir}/gwtbootstrap3-extras-${upstream.version}-javadoc.jar</file>
+                  <file>${project.build.directory}/gwtbootstrap3-extras-${project.version}-javadoc.jar</file>
                   <type>jar</type>
                   <classifier>javadoc</classifier>
                 </artifact>
@@ -160,7 +168,7 @@
           <plugin>
             <groupId>org.sonatype.central</groupId>
             <artifactId>central-publishing-maven-plugin</artifactId>
-            <version>0.7.0</version>
+            <version>0.12.0</version>
             <extensions>true</extensions>
             <configuration>
               <publishingServerId>central</publishingServerId>
