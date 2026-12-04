@@ -31,6 +31,7 @@ public enum ModalSize implements Style.HasCssName {
   MEDIUM(""),
   LARGE("modal-lg"),
   EXTRA_LARGE("modal-xl"),
+  EXTRA_EXTRA_LARGE("modal-xxl"),
   FULLSCREEN("modal-fullscreen"),
   FULLSCREEN_SM_DOWN("modal-fullscreen-sm-down"),
   FULLSCREEN_MD_DOWN("modal-fullscreen-md-down"),
