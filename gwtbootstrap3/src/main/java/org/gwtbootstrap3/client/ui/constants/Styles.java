@@ -122,6 +122,11 @@ public final class Styles {
   public static final String MODAL_TITLE = "modal-title";
   public static final String MODAL_DIALOG_CENTERED = "modal-dialog-centered";
 
+  public static final String OFFCANVAS = "offcanvas";
+  public static final String OFFCANVAS_HEADER = "offcanvas-header";
+  public static final String OFFCANVAS_BODY = "offcanvas-body";
+  public static final String OFFCANVAS_TITLE = "offcanvas-title";
+
   public static final String TOAST = "toast";
   public static final String TOAST_BODY = "toast-body";
   public static final String TOAST_HEADER = "toast-header";

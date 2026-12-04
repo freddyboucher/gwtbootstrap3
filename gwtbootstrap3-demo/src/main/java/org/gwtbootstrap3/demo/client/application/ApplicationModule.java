@@ -69,6 +69,7 @@ import org.gwtbootstrap3.demo.client.application.general.SetupView;
 import org.gwtbootstrap3.demo.client.application.javascript.CarouselView;
 import org.gwtbootstrap3.demo.client.application.javascript.CollapseView;
 import org.gwtbootstrap3.demo.client.application.javascript.ModalView;
+import org.gwtbootstrap3.demo.client.application.javascript.OffcanvasView;
 import org.gwtbootstrap3.demo.client.application.javascript.PopoverView;
 import org.gwtbootstrap3.demo.client.application.javascript.TabView;
 import org.gwtbootstrap3.demo.client.application.javascript.ToastView;
@@ -189,6 +190,9 @@ public class ApplicationModule {
         break;
       case NameTokens.MODALS:
         applicationView.setView(new ModalView());
+        break;
+      case NameTokens.OFFCANVAS:
+        applicationView.setView(new OffcanvasView());
         break;
       case NameTokens.TOASTS:
         applicationView.setView(new ToastView());

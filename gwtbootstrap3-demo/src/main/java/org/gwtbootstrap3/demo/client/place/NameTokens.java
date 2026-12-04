@@ -62,6 +62,7 @@ public class NameTokens {
   public static final String CAROUSEL = "carousel";
   public static final String COLLAPSE = "collapse";
   public static final String MODALS = "modals";
+  public static final String OFFCANVAS = "offcanvas";
   public static final String TOASTS = "toasts";
   public static final String POPOVER = "popover";
   public static final String TOOLTIPS = "tooltips";
@@ -205,6 +206,10 @@ public class NameTokens {
 
   public static String getModals() {
     return MODALS;
+  }
+
+  public static String getOffcanvas() {
+    return OFFCANVAS;
   }
 
   public static String getToasts() {

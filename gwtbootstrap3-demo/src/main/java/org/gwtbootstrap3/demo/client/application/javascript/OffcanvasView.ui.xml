@@ -1,0 +1,146 @@
+<!--
+  #%L
+  GwtBootstrap3
+  %%
+  Copyright (C) 2013 GwtBootstrap3
+  %%
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  #L%
+  -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui"
+    xmlns:b="urn:import:org.gwtbootstrap3.client.ui" xmlns:html="urn:import:org.gwtbootstrap3.client.ui.html"
+    xmlns:d="urn:import:org.gwtbootstrap3.demo.client.ui">
+
+  <ui:style>
+    .logRow {
+      border: 1px solid #888888;
+      padding: 5px;
+      min-height: 300px;
+    }
+
+    .logTitle {
+      margin-right: 10px;
+    }
+  </ui:style>
+  <html:Div>
+    <b:Heading size="H1" text="Offcanvas"/>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Basic"/>
+      <b:CardBody>
+        <b:Offcanvas placement="START" title="Offcanvas" closable="true" b:id="myOffcanvas">
+          <b:OffcanvasBody>
+            <g:HTML>
+              <p>
+                Content for the offcanvas goes here. You can place just about any Bootstrap
+                component or custom elements here, with support for pretty much any HTML.
+              </p>
+            </g:HTML>
+          </b:OffcanvasBody>
+        </b:Offcanvas>
+        <b:Button dataTarget="#myOffcanvas" dataToggle="OFFCANVAS" type="PRIMARY">Click to show offcanvas</b:Button>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Offcanvas placement="START" title="Offcanvas" closable="true" b:id="myOffcanvas">\n
+\s<b:OffcanvasBody>\n
+\s\s<g:HTML>\n
+\s\s\s<p>\n
+\s\s\s\sContent for the offcanvas goes here. You can place just about any Bootstrap\n
+\s\s\s\scomponent or custom elements here, with support for pretty much any HTML.\n
+\s\s\s</p>\n
+\s\s</g:HTML>\n
+\s</b:OffcanvasBody>\n
+</b:Offcanvas>\n
+<b:Button dataTarget="#myOffcanvas" dataToggle="OFFCANVAS" type="PRIMARY">Click to show offcanvas</b:Button>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Placement"/>
+      <b:CardBody>
+        <b:Offcanvas placement="START" title="Offcanvas start" closable="true" b:id="offcanvasStart">
+          <b:OffcanvasBody>
+            <html:Span>Placed on the start (left) edge of the viewport.</html:Span>
+          </b:OffcanvasBody>
+        </b:Offcanvas>
+        <b:Offcanvas placement="END" title="Offcanvas end" closable="true" b:id="offcanvasEnd">
+          <b:OffcanvasBody>
+            <html:Span>Placed on the end (right) edge of the viewport.</html:Span>
+          </b:OffcanvasBody>
+        </b:Offcanvas>
+        <b:Offcanvas placement="TOP" title="Offcanvas top" closable="true" b:id="offcanvasTop">
+          <b:OffcanvasBody>
+            <html:Span>Placed on the top edge of the viewport.</html:Span>
+          </b:OffcanvasBody>
+        </b:Offcanvas>
+        <b:Offcanvas placement="BOTTOM" title="Offcanvas bottom" closable="true" b:id="offcanvasBottom">
+          <b:OffcanvasBody>
+            <html:Span>Placed on the bottom edge of the viewport.</html:Span>
+          </b:OffcanvasBody>
+        </b:Offcanvas>
+        <b:Button dataTarget="#offcanvasStart" dataToggle="OFFCANVAS" type="PRIMARY">Start</b:Button>
+        <b:Button dataTarget="#offcanvasEnd" dataToggle="OFFCANVAS" type="PRIMARY">End</b:Button>
+        <b:Button dataTarget="#offcanvasTop" dataToggle="OFFCANVAS" type="PRIMARY">Top</b:Button>
+        <b:Button dataTarget="#offcanvasBottom" dataToggle="OFFCANVAS" type="PRIMARY">Bottom</b:Button>
+      </b:CardBody>
+      <b:CardFooter>
+        <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
+<b:Offcanvas placement="START" title="Offcanvas start" closable="true" b:id="offcanvasStart">\n
+\s<b:OffcanvasBody>...</b:OffcanvasBody>\n
+</b:Offcanvas>\n
+<b:Offcanvas placement="END" title="Offcanvas end" closable="true" b:id="offcanvasEnd">\n
+\s<b:OffcanvasBody>...</b:OffcanvasBody>\n
+</b:Offcanvas>\n
+<b:Offcanvas placement="TOP" title="Offcanvas top" closable="true" b:id="offcanvasTop">\n
+\s<b:OffcanvasBody>...</b:OffcanvasBody>\n
+</b:Offcanvas>\n
+<b:Offcanvas placement="BOTTOM" title="Offcanvas bottom" closable="true" b:id="offcanvasBottom">\n
+\s<b:OffcanvasBody>...</b:OffcanvasBody>\n
+</b:Offcanvas>\n
+<b:Button dataTarget="#offcanvasStart" dataToggle="OFFCANVAS" type="PRIMARY">Start</b:Button>\n
+<b:Button dataTarget="#offcanvasEnd" dataToggle="OFFCANVAS" type="PRIMARY">End</b:Button>\n
+<b:Button dataTarget="#offcanvasTop" dataToggle="OFFCANVAS" type="PRIMARY">Top</b:Button>\n
+<b:Button dataTarget="#offcanvasBottom" dataToggle="OFFCANVAS" type="PRIMARY">Bottom</b:Button>
+        ]]></d:PrettyPre>
+      </b:CardFooter>
+    </b:Card>
+
+    <b:Card>
+      <b:CardHeader size="H3" text="Events"/>
+      <b:CardBody>
+        <b:Row>
+          <b:Column size="SM_6 MD_4">
+            <b:Offcanvas placement="START" title="Event Offcanvas" closable="true" b:id="eventOffcanvas"
+                ui:field="eventOffcanvas">
+              <b:OffcanvasBody>
+                <html:Span>I fire events!</html:Span>
+              </b:OffcanvasBody>
+            </b:Offcanvas>
+            <b:Button dataTarget="#eventOffcanvas" dataToggle="OFFCANVAS" type="PRIMARY">Event Offcanvas</b:Button>
+            <b:Button type="PRIMARY" addStyleNames="ms-1" ui:field="createOffcanvas">Create In
+              Java
+            </b:Button>
+          </b:Column>
+          <b:Column addStyleNames="{style.logRow}" size="SM_6 MD_8">
+            <html:Strong text="Event Log" addStyleNames="{style.logTitle}"/>
+            <b:Button addStyleNames="pull-right" text="Clear Log" ui:field="clearLogButton"/>
+            <g:FlowPanel ui:field="logRow"/>
+          </b:Column>
+        </b:Row>
+      </b:CardBody>
+    </b:Card>
+  </html:Div>
+
+</ui:UiBinder>

@@ -69,6 +69,7 @@
                 <b:DropdownItem targetHistoryToken="{nameTokens.getCarousel}" text="Carousel"/>
                 <b:DropdownItem targetHistoryToken="{nameTokens.getCollapse}" text="Collapse"/>
                 <b:DropdownItem targetHistoryToken="{nameTokens.getModals}" text="Modals"/>
+                <b:DropdownItem targetHistoryToken="{nameTokens.getOffcanvas}" text="Offcanvas"/>
                 <b:DropdownItem targetHistoryToken="{nameTokens.getToasts}" text="Toasts"/>
                 <b:DropdownItem targetHistoryToken="{nameTokens.getPopover}" text="Popover"/>
                 <b:DropdownItem targetHistoryToken="{nameTokens.getTabs}" text="Tabs"/>

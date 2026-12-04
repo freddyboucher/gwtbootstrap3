@@ -1269,4 +1269,111 @@ public class bootstrap {
      */
     public native void update();
   }
+
+  /**
+   * Wraps Bootstrap's
+   * <a href="https://getbootstrap.com/docs/5.3/components/offcanvas/">Offcanvas</a> component.
+   */
+  @JsType(isNative = true, namespace = JsPackage.GLOBAL, name = "bootstrap.Offcanvas")
+  public static class Offcanvas implements Any {
+    /**
+     * Creates an offcanvas instance for the element with the given id.
+     *
+     * @param id the id of the offcanvas element, without the leading <code>#</code>
+     */
+    public Offcanvas(String id) {
+    }
+
+    /**
+     * Creates an offcanvas instance for the given element.
+     *
+     * @param elt the offcanvas element
+     */
+    public Offcanvas(Element elt) {
+    }
+
+    /**
+     * Static method which allows you to get the offcanvas instance associated with a DOM
+     * element.
+     *
+     * @param elt the DOM element
+     * @return the offcanvas instance associated with {@code elt}, or {@code null} if none
+     *         exists
+     */
+    public static native Offcanvas getInstance(Element elt);
+
+    /**
+     * As {@link #getInstance(Element)}, for an Elemental2 DOM element.
+     *
+     * @param elt the DOM element
+     * @return the offcanvas instance associated with {@code elt}, or {@code null} if none
+     *         exists
+     */
+    public static native Offcanvas getInstance(elemental2.dom.Element elt);
+
+    /**
+     * Convenience overlay of {@link #getInstance(Element)} for a widget.
+     *
+     * @param widget the widget whose element to look up
+     * @return the offcanvas instance associated with the widget's element, or an empty
+     *         {@code Optional} if none exists
+     */
+    @JsOverlay
+    public static Optional<Offcanvas> getInstance(IsWidget widget) {
+      return Optional.ofNullable(getInstance(widget.asWidget().getElement()));
+    }
+
+    /**
+     * Static method which allows you to get the offcanvas instance associated with a DOM
+     * element, or create a new one in case it wasn't initialized.
+     *
+     * @param elt the DOM element
+     * @return the (possibly newly created) offcanvas instance associated with {@code elt}
+     */
+    public static native Offcanvas getOrCreateInstance(Element elt);
+
+    /**
+     * As {@link #getOrCreateInstance(Element)}, for an Elemental2 DOM element.
+     *
+     * @param elt the DOM element
+     * @return the (possibly newly created) offcanvas instance associated with {@code elt}
+     */
+    public static native Offcanvas getOrCreateInstance(elemental2.dom.Element elt);
+
+    /**
+     * Convenience overlay of {@link #getOrCreateInstance(Element)} for a widget.
+     *
+     * @param widget the widget whose element to look up or initialize
+     * @return the (possibly newly created) offcanvas instance associated with the widget's
+     *         element
+     */
+    @JsOverlay
+    public static Offcanvas getOrCreateInstance(IsWidget widget) {
+      return getOrCreateInstance(widget.asWidget().getElement());
+    }
+
+    /**
+     * Destroys an element's offcanvas.
+     */
+    public native void dispose();
+
+    /**
+     * Hides an offcanvas element. Returns to the caller before the offcanvas element has
+     * actually been hidden (i.e. before the <code>hidden.bs.offcanvas</code> event occurs).
+     */
+    public native void hide();
+
+    /**
+     * Shows an offcanvas element. Returns to the caller before the offcanvas element has
+     * actually been shown (i.e. before the <code>shown.bs.offcanvas</code> event occurs).
+     */
+    public native void show();
+
+    /**
+     * Toggles an offcanvas element to shown or hidden. Returns to the caller before the
+     * offcanvas element has actually been shown or hidden (i.e. before the
+     * <code>shown.bs.offcanvas</code> or <code>hidden.bs.offcanvas</code> event occurs).
+     */
+    public native void toggle();
+  }
 }
