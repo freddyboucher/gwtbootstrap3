@@ -8,7 +8,7 @@ public interface GwtBootstrap3ClientBundle extends ClientBundle {
 
   GwtBootstrap3ClientBundle INSTANCE = GWT.create(GwtBootstrap3ClientBundle.class);
 
-  @Source("resource/js/jquery-3.7.1.min.cache.js")
+  @Source("resource/js/jquery-3.8.0.min.cache.js")
   TextResource jQuery();
 
   @Source("bootstrap.bundle-5.3.9.min.cache.js")

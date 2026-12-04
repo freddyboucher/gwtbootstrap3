@@ -52,7 +52,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
   @Override
   public void onModuleLoad() {
     if (JQuery.jQuery == null) {
-      addScript("jquery-3.7.1.min.cache.js", false);
+      addScript("jquery-3.8.0.min.cache.js", false);
     }
     if (JQuery.jQuery == null || Js.asPropertyMap(DomGlobal.window).get("bootstrap") == null) {
       addScript("bootstrap.bundle-5.3.9.min.cache.js", true);
