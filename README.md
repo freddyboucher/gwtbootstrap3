@@ -15,6 +15,17 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
 
 (Starting with release 1.0.13; this fork's source still identifies as `org.gwtbootstrap3` internally, but Maven Central artifacts are published under `io.github.freddyboucher`. See `RELEASING.md`.)
 ### Final Release
+* 5.3.9.0 - Released on 04 December 2026. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-5.3.9.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3/5.3.9.0) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-5.3.9.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3-extras/5.3.9.0)
+  * Upgraded vendored Bootstrap from 5.3.8 to 5.3.9, and jQuery from 3.7.1 to 3.8.0
+  * Added `ModalSize.EXTRA_EXTRA_LARGE` for Bootstrap 5.3.9's new `.modal-xxl` size
+  * Added missing `text-*-emphasis` and `table-*` CSS variants (`TextColor`/`TableType`)
+  * Added the Offcanvas widget, with a full demo page
+  * Documented `bootstrap.java` and `JQuery.java` against the official JS/jQuery API references
+  * Removed unused/legacy classes left over from the Bootstrap 5 rewrite
+  * Fixed `Collapse#show()` flipping to hidden when called on an already-shown collapse before its JS instance existed (mirrors the existing `hide()` guard)
+  * Cleaned up demo build warnings (UiBinder SafeUri escaping, SLF4J no-binding notice)
+  * Replaced `Select`'s hand-maintained `DiacriticUtils.js` lookup table with `String.normalize`, backed by a small residual table for ligatures/digraphs it doesn't cover
+  * [Demo](https://5-3-9-0-dot-gwtbootstrap3-516608.uc.r.appspot.com)
 * 5.3.8.0 - Released on 04 December 2026. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-5.3.8.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3/5.3.8.0) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-5.3.8.0-blue)](https://central.sonatype.com/artifact/io.github.freddyboucher/gwtbootstrap3-extras/5.3.8.0)
   * Migrated to Bootstrap 5.3.8 (from Bootstrap 3.4.1), with a near-complete rewrite of the widget layer to match Bootstrap 5's component model
   * Replaced Font Awesome and Glyphicons with Bootstrap Icons

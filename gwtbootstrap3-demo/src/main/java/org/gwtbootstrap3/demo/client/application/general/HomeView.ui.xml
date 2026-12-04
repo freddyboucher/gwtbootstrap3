@@ -25,7 +25,7 @@
         <html:Paragraph addStyleNames="col-md-8 fs-5">
           This is the demo for
           <a href="https://github.com/freddyboucher/gwtbootstrap3">GwtBootstrap3</a>
-          version 5.3.9.0-SNAPSHOT. For previous releases please go to:
+          version 5.3.9.0. For previous releases please go to:
           <a href="https://github.com/freddyboucher/gwtbootstrap3/releases">Previous Releases</a>
         </html:Paragraph>
       </b:Container>

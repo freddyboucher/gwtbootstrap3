@@ -25,7 +25,7 @@
   <html:Div>
     <b:Navbar position="FIXED_TOP" navbarExpand="LG">
       <b:Container>
-        <b:NavbarBrand targetHistoryToken="{nameTokens.getHome}" ui:field="brand" text="GwtBootstrap3 v5.3.9.0-SNAPSHOT"/>
+        <b:NavbarBrand targetHistoryToken="{nameTokens.getHome}" ui:field="brand" text="GwtBootstrap3 v5.3.9.0"/>
         <b:NavbarToggler dataTarget="#navbar-collapse"/>
         <b:NavbarCollapse b:id="navbar-collapse" ui:field="navbarCollapse">
           <b:NavbarNav addStyleNames="d-flex me-auto">
