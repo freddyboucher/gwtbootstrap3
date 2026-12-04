@@ -69,7 +69,7 @@
     <b:Card>
       <b:CardHeader size="H3" text="Triggers"/>
       <b:CardBody>
-        <b:Popover title="Popover Title" content="Popover Body">
+        <b:Popover title="Popover Title" content="Popover Body" trigger="HOVER">
           <b:Button text="I have a Popover! (on hover)"/>
         </b:Popover>
         <b:Popover title="Popover Title" content="Popover Body" trigger="FOCUS">
@@ -89,7 +89,7 @@
       <b:CardFooter>
         <b:Heading size="H4" text="UiBinder"/>
         <d:PrettyPre addStyleNames="lang-xml"><![CDATA[
-<b:Popover title="Popover Title" content="Popover Body">\n
+<b:Popover title="Popover Title" content="Popover Body" trigger="HOVER">\n
 \s<b:Button text="I have a Popover! (on hover)"/>\n
 </b:Popover>\n
 <b:Popover title="Popover Title" content="Popover Body" trigger="FOCUS">\n
