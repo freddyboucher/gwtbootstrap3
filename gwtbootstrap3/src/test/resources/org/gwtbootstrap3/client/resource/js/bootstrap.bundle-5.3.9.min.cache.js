@@ -1,22 +1,22 @@
+"use strict";
+
+function _callSpread(a, e, l) { return a.apply(e, l); }
 function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
 function _inheritsLoose(t, o) { t.prototype = Object.create(o.prototype), t.prototype.constructor = t, _setPrototypeOf(t, o); }
 function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _defineAccessor(e, r, n, t) { var c = { configurable: !0, enumerable: !0 }; return c[e] = t, Object.defineProperty(r, n, c); }
 function _createForOfIteratorHelperLoose(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: !0 } : { done: !1, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 /*!
-  * Bootstrap v5.3.8 (https://getbootstrap.com/)
-  * Copyright 2011-2025 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
+  * Bootstrap v5.3.9 (https://getbootstrap.com/)
+  * Copyright 2011-2026 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
   */
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() : typeof define === 'function' && define.amd ? define(factory) : (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.bootstrap = factory());
-})(this, function () {
+})(void 0, function () {
   'use strict';
 
   /**
@@ -58,11 +58,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         return;
       }
       var instanceMap = elementMap.get(element);
-      instanceMap["delete"](key);
+      instanceMap.delete(key);
 
       // free up element references if there are no instances left for an element
       if (instanceMap.size === 0) {
-        elementMap["delete"](element);
+        elementMap.delete(element);
       }
     }
   };
@@ -79,9 +79,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var TRANSITION_END = 'transitionend';
 
   /**
-   * Properly escape IDs selectors to handle weird IDs
-   * @param {string} selector
-   * @returns {string}
+   * Properly escapes ID selectors to handle special characters in IDs
+   * (e.g. forward slashes, periods) so that they work with `document.querySelector`.
+   *
+   * @param {string} selector the selector to escape
+   * @returns {string} the escaped selector
    */
   var parseSelector = function parseSelector(selector) {
     if (selector && window.CSS && window.CSS.escape) {
@@ -118,8 +120,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Get transition-duration of the element
     var _window$getComputedSt = window.getComputedStyle(element),
-        transitionDuration = _window$getComputedSt.transitionDuration,
-        transitionDelay = _window$getComputedSt.transitionDelay;
+      transitionDuration = _window$getComputedSt.transitionDuration,
+      transitionDelay = _window$getComputedSt.transitionDelay;
     var floatTransitionDuration = Number.parseFloat(transitionDuration);
     var floatTransitionDelay = Number.parseFloat(transitionDelay);
 
@@ -160,7 +162,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return false;
     }
     var elementIsVisible = getComputedStyle(element).getPropertyValue('visibility') === 'visible';
-    // Handle `details` element as its content may falsie appear visible when it is closed
+    // Handle `details` element as its content may falsely appear visible when it is closed
     var closedDetails = element.closest('details:not([open])');
     if (!closedDetails) {
       return elementIsVisible;
@@ -211,10 +213,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   var noop = function noop() {};
 
   /**
-   * Trick to restart an element's animation
+   * Trick to restart an element's animation by forcing a reflow.
    *
-   * @param {HTMLElement} element
-   * @return void
+   * @param {HTMLElement} element the element whose animation should be restarted
+   * @returns {void}
    *
    * @see https://www.harrytheo.com/blog/2021/02/restart-a-css-animation-with-javascript/#restarting-a-css-animation
    */
@@ -303,11 +305,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   /**
    * Return the previous/next element of a list.
    *
-   * @param {array} list    The list of elements
-   * @param activeElement   The active element
-   * @param shouldGetNext   Choose to get next or previous element
-   * @param isCycleAllowed
-   * @return {Element|elem} The proper element
+   * @param {Element[]} list the list of elements to traverse
+   * @param {Element} activeElement the currently active element
+   * @param {boolean} shouldGetNext whether to return the next element (`true`) or the previous one (`false`)
+   * @param {boolean} isCycleAllowed whether to cycle back to the opposite end of the list when reaching the boundary
+   * @returns {Element} the appropriate previous/next element from the list
    */
   var getNextActiveElement = function getNextActiveElement(list, activeElement, shouldGetNext, isCycleAllowed) {
     var listLength = list.length;
@@ -414,9 +416,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return;
     }
     var _normalizeParameters = normalizeParameters(originalTypeEvent, handler, delegationFunction),
-        isDelegated = _normalizeParameters[0],
-        callable = _normalizeParameters[1],
-        typeEvent = _normalizeParameters[2];
+      isDelegated = _normalizeParameters[0],
+      callable = _normalizeParameters[1],
+      typeEvent = _normalizeParameters[2];
 
     // in case of mouseenter or mouseleave wrap the handler within a function that checks for its DOM position
     // this prevents the handler from being dispatched the same way as mouseover or mouseout does
@@ -458,8 +460,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var storeElementEvent = events[typeEvent] || {};
     for (var _i3 = 0, _Object$entries = Object.entries(storeElementEvent); _i3 < _Object$entries.length; _i3++) {
       var _Object$entries$_i = _Object$entries[_i3],
-          handlerKey = _Object$entries$_i[0],
-          event = _Object$entries$_i[1];
+        handlerKey = _Object$entries$_i[0],
+        event = _Object$entries$_i[1];
       if (handlerKey.includes(namespace)) {
         removeHandler(element, events, typeEvent, event.callable, event.delegationSelector);
       }
@@ -482,9 +484,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         return;
       }
       var _normalizeParameters2 = normalizeParameters(originalTypeEvent, handler, delegationFunction),
-          isDelegated = _normalizeParameters2[0],
-          callable = _normalizeParameters2[1],
-          typeEvent = _normalizeParameters2[2];
+        isDelegated = _normalizeParameters2[0],
+        callable = _normalizeParameters2[1],
+        typeEvent = _normalizeParameters2[2];
       var inNamespace = typeEvent !== originalTypeEvent;
       var events = getElementEvents(element);
       var storeElementEvent = events[typeEvent] || {};
@@ -505,8 +507,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }
       for (var _i5 = 0, _Object$entries2 = Object.entries(storeElementEvent); _i5 < _Object$entries2.length; _i5++) {
         var _Object$entries2$_i = _Object$entries2[_i5],
-            keyHandlers = _Object$entries2$_i[0],
-            event = _Object$entries2$_i[1];
+          keyHandlers = _Object$entries2$_i[0],
+          event = _Object$entries2$_i[1];
         var handlerKey = keyHandlers.replace(stripUidRegex, '');
         if (!inNamespace || originalTypeEvent.includes(handlerKey)) {
           removeHandler(element, events, typeEvent, event.callable, event.delegationSelector);
@@ -553,8 +555,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
     var _loop2 = function _loop2() {
       var _Object$entries3$_i = _Object$entries3[_i6],
-          key = _Object$entries3$_i[0],
-          value = _Object$entries3$_i[1];
+        key = _Object$entries3$_i[0],
+        value = _Object$entries3$_i[1];
       try {
         obj[key] = value;
       } catch (_unused) {
@@ -646,6 +648,16 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
    */
   var Config = /*#__PURE__*/function () {
     function Config() {}
+    // Getters
+    _defineAccessor("get", Config, "Default", function () {
+      return {};
+    });
+    _defineAccessor("get", Config, "DefaultType", function () {
+      return {};
+    });
+    _defineAccessor("get", Config, "NAME", function () {
+      throw new Error('You have to implement the static method "NAME", for each component!');
+    });
     var _proto = Config.prototype;
     _proto._getConfig = function _getConfig(config) {
       config = this._mergeConfigObj(config);
@@ -667,8 +679,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }
       for (var _i7 = 0, _Object$entries4 = Object.entries(configTypes); _i7 < _Object$entries4.length; _i7++) {
         var _Object$entries4$_i = _Object$entries4[_i7],
-            property = _Object$entries4$_i[0],
-            expectedTypes = _Object$entries4$_i[1];
+          property = _Object$entries4$_i[0],
+          expectedTypes = _Object$entries4$_i[1];
         var value = config[property];
         var valueType = isElement$1(value) ? 'element' : toType(value);
         if (!new RegExp(expectedTypes).test(valueType)) {
@@ -676,24 +688,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         }
       }
     };
-    return _createClass(Config, null, [{
-      key: "Default",
-      get:
-      // Getters
-          function get() {
-            return {};
-          }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return {};
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        throw new Error('You have to implement the static method "NAME", for each component!');
-      }
-    }]);
+    return Config;
   }();
   /**
    * --------------------------------------------------------------------------
@@ -704,7 +699,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   /**
    * Constants
    */
-  var VERSION = '5.3.8';
+  var VERSION = '5.3.9';
 
   /**
    * Class definition
@@ -736,7 +731,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto2._queueCallback = function _queueCallback(callback, element, isAnimated) {
       if (isAnimated === void 0) {
         isAnimated = true;
@@ -751,7 +746,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     BaseComponent.getInstance = function getInstance(element) {
       return Data.get(getElement(element), this.DATA_KEY);
     };
@@ -761,25 +756,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }
       return this.getInstance(element) || new this(element, typeof config === 'object' ? config : null);
     };
+    _defineAccessor("get", BaseComponent, "VERSION", function () {
+      return VERSION;
+    });
+    _defineAccessor("get", BaseComponent, "DATA_KEY", function () {
+      return "bs." + this.NAME;
+    });
+    _defineAccessor("get", BaseComponent, "EVENT_KEY", function () {
+      return "." + this.DATA_KEY;
+    });
     BaseComponent.eventName = function eventName(name) {
       return "" + name + this.EVENT_KEY;
     };
-    return _createClass(BaseComponent, null, [{
-      key: "VERSION",
-      get: function get() {
-        return VERSION;
-      }
-    }, {
-      key: "DATA_KEY",
-      get: function get() {
-        return "bs." + this.NAME;
-      }
-    }, {
-      key: "EVENT_KEY",
-      get: function get() {
-        return "." + this.DATA_KEY;
-      }
-    }]);
+    return BaseComponent;
   }(Config);
   /**
    * --------------------------------------------------------------------------
@@ -816,7 +805,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       if (element === void 0) {
         element = document.documentElement;
       }
-      return (_ref7 = []).concat.apply(_ref7, Element.prototype.querySelectorAll.call(element, selector));
+      return _callSpread((_ref7 = []).concat, _ref7, Element.prototype.querySelectorAll.call(element, selector));
     },
     findOne: function findOne(selector, element) {
       if (element === void 0) {
@@ -826,7 +815,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     },
     children: function children(element, selector) {
       var _ref8;
-      return (_ref8 = []).concat.apply(_ref8, element.children).filter(function (child) {
+      return _callSpread((_ref8 = []).concat, _ref8, element.children).filter(function (child) {
         return child.matches(selector);
       });
     },
@@ -940,8 +929,14 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return _BaseComponent.apply(this, arguments) || this;
     }
     _inheritsLoose(Alert, _BaseComponent);
-    var _proto3 = Alert.prototype;
+    // Getters
+    _defineAccessor("get", Alert, "NAME", function () {
+      return NAME$f;
+    }
+
     // Public
+    );
+    var _proto3 = Alert.prototype;
     _proto3.close = function close() {
       var _this2 = this;
       var closeEvent = EventHandler.trigger(this._element, EVENT_CLOSE);
@@ -956,7 +951,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto3._destroyElement = function _destroyElement() {
       this._element.remove();
       EventHandler.trigger(this._element, EVENT_CLOSED);
@@ -964,7 +959,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Alert.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Alert.getOrCreateInstance(this);
@@ -977,14 +972,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config](this);
       });
     };
-    return _createClass(Alert, null, [{
-      key: "NAME",
-      get:
-      // Getters
-          function get() {
-            return NAME$f;
-          }
-    }]);
+    return Alert;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -1024,15 +1012,21 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return _BaseComponent2.apply(this, arguments) || this;
     }
     _inheritsLoose(Button, _BaseComponent2);
-    var _proto4 = Button.prototype;
+    // Getters
+    _defineAccessor("get", Button, "NAME", function () {
+      return NAME$e;
+    }
+
     // Public
+    );
+    var _proto4 = Button.prototype;
     _proto4.toggle = function toggle() {
       // Toggle class and sync the `aria-pressed` attribute with the return value of the `.toggle()` method
       this._element.setAttribute('aria-pressed', this._element.classList.toggle(CLASS_NAME_ACTIVE$3));
     }
 
     // Static
-    ;
+;
     Button.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Button.getOrCreateInstance(this);
@@ -1041,14 +1035,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         }
       });
     };
-    return _createClass(Button, null, [{
-      key: "NAME",
-      get:
-      // Getters
-          function get() {
-            return NAME$e;
-          }
-    }]);
+    return Button;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -1111,6 +1098,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         return _assertThisInitialized(_this3);
       }
       _this3._config = _this3._getConfig(config);
+      _this3._startX = 0;
       _this3._deltaX = 0;
       _this3._supportPointerEvents = Boolean(window.PointerEvent);
       _this3._initEvents();
@@ -1119,32 +1107,44 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Swipe, _Config2);
-    var _proto5 = Swipe.prototype;
+    _defineAccessor("get", Swipe, "Default", function () {
+      return Default$c;
+    });
+    _defineAccessor("get", Swipe, "DefaultType", function () {
+      return DefaultType$c;
+    });
+    _defineAccessor("get", Swipe, "NAME", function () {
+      return NAME$d;
+    }
+
     // Public
+    );
+    var _proto5 = Swipe.prototype;
     _proto5.dispose = function dispose() {
       EventHandler.off(this._element, EVENT_KEY$9);
     }
 
     // Private
-    ;
+;
     _proto5._start = function _start(event) {
+      this._deltaX = 0;
       if (!this._supportPointerEvents) {
-        this._deltaX = event.touches[0].clientX;
+        this._startX = event.touches[0].clientX;
         return;
       }
       if (this._eventIsPointerPenTouch(event)) {
-        this._deltaX = event.clientX;
+        this._startX = event.clientX;
       }
     };
     _proto5._end = function _end(event) {
       if (this._eventIsPointerPenTouch(event)) {
-        this._deltaX = event.clientX - this._deltaX;
+        this._deltaX = event.clientX - this._startX;
       }
       this._handleSwipe();
       execute(this._config.endCallback);
     };
     _proto5._move = function _move(event) {
-      this._deltaX = event.touches && event.touches.length > 1 ? 0 : event.touches[0].clientX - this._deltaX;
+      this._deltaX = event.touches && event.touches.length > 1 ? 0 : event.touches[0].clientX - this._startX;
     };
     _proto5._handleSwipe = function _handleSwipe() {
       var absDeltaX = Math.abs(this._deltaX);
@@ -1185,26 +1185,11 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Swipe.isSupported = function isSupported() {
       return 'ontouchstart' in document.documentElement || navigator.maxTouchPoints > 0;
     };
-    return _createClass(Swipe, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$c;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$c;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$d;
-      }
-    }]);
+    return Swipe;
   }(Config);
   /**
    * --------------------------------------------------------------------------
@@ -1290,8 +1275,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Carousel, _BaseComponent3);
-    var _proto6 = Carousel.prototype;
+    _defineAccessor("get", Carousel, "Default", function () {
+      return Default$b;
+    });
+    _defineAccessor("get", Carousel, "DefaultType", function () {
+      return DefaultType$b;
+    });
+    _defineAccessor("get", Carousel, "NAME", function () {
+      return NAME$c;
+    }
+
     // Public
+    );
+    var _proto6 = Carousel.prototype;
     _proto6.next = function next() {
       this._slide(ORDER_NEXT);
     };
@@ -1360,7 +1356,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto6._configAfterMerge = function _configAfterMerge(config) {
       config.defaultInterval = config.interval;
       return config;
@@ -1442,8 +1438,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         return;
       }
       var activeIndicator = SelectorEngine.findOne(SELECTOR_ACTIVE, this._indicatorsElement);
-      activeIndicator.classList.remove(CLASS_NAME_ACTIVE$2);
-      activeIndicator.removeAttribute('aria-current');
+      if (activeIndicator) {
+        activeIndicator.classList.remove(CLASS_NAME_ACTIVE$2);
+        activeIndicator.removeAttribute('aria-current');
+      }
       var newActiveIndicator = SelectorEngine.findOne("[data-bs-slide-to=\"" + index + "\"]", this._indicatorsElement);
       if (newActiveIndicator) {
         newActiveIndicator.classList.add(CLASS_NAME_ACTIVE$2);
@@ -1542,7 +1540,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Carousel.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Carousel.getOrCreateInstance(this, config);
@@ -1558,22 +1556,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         }
       });
     };
-    return _createClass(Carousel, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$b;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$b;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$c;
-      }
-    }]);
+    return Carousel;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -1684,8 +1667,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Collapse, _BaseComponent4);
-    var _proto7 = Collapse.prototype;
+    _defineAccessor("get", Collapse, "Default", function () {
+      return Default$a;
+    });
+    _defineAccessor("get", Collapse, "DefaultType", function () {
+      return DefaultType$a;
+    });
+    _defineAccessor("get", Collapse, "NAME", function () {
+      return NAME$b;
+    }
+
     // Public
+    );
+    var _proto7 = Collapse.prototype;
     _proto7.toggle = function toggle() {
       if (this._isShown()) {
         this.hide();
@@ -1772,7 +1766,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto7._isShown = function _isShown(element) {
       if (element === void 0) {
         element = this._element;
@@ -1819,7 +1813,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Collapse.jQueryInterface = function jQueryInterface(config) {
       var _config = {};
       if (typeof config === 'string' && /show|hide/.test(config)) {
@@ -1835,22 +1829,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         }
       });
     };
-    return _createClass(Collapse, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$a;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$a;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$b;
-      }
-    }]);
+    return Collapse;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -2042,7 +2021,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       scaleY = element.offsetHeight > 0 ? round(clientRect.height) / element.offsetHeight || 1 : 1;
     }
     var _ref = isElement(element) ? getWindow(element) : window,
-        visualViewport = _ref.visualViewport;
+      visualViewport = _ref.visualViewport;
     var addVisualOffsets = !isLayoutViewport() && isFixedStrategy;
     var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
     var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
@@ -2109,31 +2088,31 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   function getDocumentElement(element) {
     // $FlowFixMe[incompatible-return]: assume body is always available
     return ((isElement(element) ? element.ownerDocument :
-        // $FlowFixMe[prop-missing]
-        element.document) || window.document).documentElement;
+    // $FlowFixMe[prop-missing]
+    element.document) || window.document).documentElement;
   }
   function getParentNode(element) {
     if (getNodeName(element) === 'html') {
       return element;
     }
     return (
-        // this is a quicker (but less type safe) way to save quite some bytes from the bundle
-        // $FlowFixMe[incompatible-return]
-        // $FlowFixMe[prop-missing]
-        element.assignedSlot ||
-        // step into the shadow DOM of the parent of a slotted node
-        element.parentNode || (
-            // DOM Element detected
-            isShadowRoot(element) ? element.host : null) ||
-        // ShadowRoot detected
-        // $FlowFixMe[incompatible-call]: HTMLElement is a Node
-        getDocumentElement(element) // fallback
+      // this is a quicker (but less type safe) way to save quite some bytes from the bundle
+      // $FlowFixMe[incompatible-return]
+      // $FlowFixMe[prop-missing]
+      element.assignedSlot ||
+      // step into the shadow DOM of the parent of a slotted node
+      element.parentNode || (
+      // DOM Element detected
+      isShadowRoot(element) ? element.host : null) ||
+      // ShadowRoot detected
+      // $FlowFixMe[incompatible-call]: HTMLElement is a Node
+      getDocumentElement(element) // fallback
     );
   }
   function getTrueOffsetParent(element) {
     if (!isHTMLElement(element) ||
-        // https://github.com/popperjs/popper-core/issues/837
-        getComputedStyle$1(element).position === 'fixed') {
+    // https://github.com/popperjs/popper-core/issues/837
+    getComputedStyle$1(element).position === 'fixed') {
       return null;
     }
     return element.offsetParent;
@@ -2216,8 +2195,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   function arrow(_ref) {
     var _state$modifiersData$;
     var state = _ref.state,
-        name = _ref.name,
-        options = _ref.options;
+      name = _ref.name,
+      options = _ref.options;
     var arrowElement = state.elements.arrow;
     var popperOffsets = state.modifiersData.popperOffsets;
     var basePlacement = getBasePlacement(state.placement);
@@ -2248,9 +2227,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function effect$1(_ref2) {
     var state = _ref2.state,
-        options = _ref2.options;
+      options = _ref2.options;
     var _options$element = options.element,
-        arrowElement = _options$element === void 0 ? '[data-popper-arrow]' : _options$element;
+      arrowElement = _options$element === void 0 ? '[data-popper-arrow]' : _options$element;
     if (arrowElement == null) {
       return;
     } // CSS selector
@@ -2290,7 +2269,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
   function roundOffsetsByDPR(_ref, win) {
     var x = _ref.x,
-        y = _ref.y;
+      y = _ref.y;
     var dpr = win.devicePixelRatio || 1;
     return {
       x: round(x * dpr) / dpr || 0,
@@ -2300,19 +2279,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   function mapToStyles(_ref2) {
     var _Object$assign2;
     var popper = _ref2.popper,
-        popperRect = _ref2.popperRect,
-        placement = _ref2.placement,
-        variation = _ref2.variation,
-        offsets = _ref2.offsets,
-        position = _ref2.position,
-        gpuAcceleration = _ref2.gpuAcceleration,
-        adaptive = _ref2.adaptive,
-        roundOffsets = _ref2.roundOffsets,
-        isFixed = _ref2.isFixed;
+      popperRect = _ref2.popperRect,
+      placement = _ref2.placement,
+      variation = _ref2.variation,
+      offsets = _ref2.offsets,
+      position = _ref2.position,
+      gpuAcceleration = _ref2.gpuAcceleration,
+      adaptive = _ref2.adaptive,
+      roundOffsets = _ref2.roundOffsets,
+      isFixed = _ref2.isFixed;
     var _offsets$x = offsets.x,
-        x = _offsets$x === void 0 ? 0 : _offsets$x,
-        _offsets$y = offsets.y,
-        y = _offsets$y === void 0 ? 0 : _offsets$y;
+      x = _offsets$x === void 0 ? 0 : _offsets$x,
+      _offsets$y = offsets.y,
+      y = _offsets$y === void 0 ? 0 : _offsets$y;
     var _ref3 = typeof roundOffsets === 'function' ? roundOffsets({
       x: x,
       y: y
@@ -2343,16 +2322,16 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       if (placement === top || (placement === left || placement === right) && variation === end) {
         sideY = bottom;
         var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height :
-            // $FlowFixMe[prop-missing]
-            offsetParent[heightProp];
+        // $FlowFixMe[prop-missing]
+        offsetParent[heightProp];
         y -= offsetY - popperRect.height;
         y *= gpuAcceleration ? 1 : -1;
       }
       if (placement === left || (placement === top || placement === bottom) && variation === end) {
         sideX = right;
         var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width :
-            // $FlowFixMe[prop-missing]
-            offsetParent[widthProp];
+        // $FlowFixMe[prop-missing]
+        offsetParent[widthProp];
         x -= offsetX - popperRect.width;
         x *= gpuAcceleration ? 1 : -1;
       }
@@ -2377,13 +2356,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function computeStyles(_ref5) {
     var state = _ref5.state,
-        options = _ref5.options;
+      options = _ref5.options;
     var _options$gpuAccelerat = options.gpuAcceleration,
-        gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat,
-        _options$adaptive = options.adaptive,
-        adaptive = _options$adaptive === void 0 ? true : _options$adaptive,
-        _options$roundOffsets = options.roundOffsets,
-        roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
+      gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat,
+      _options$adaptive = options.adaptive,
+      adaptive = _options$adaptive === void 0 ? true : _options$adaptive,
+      _options$roundOffsets = options.roundOffsets,
+      roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
     var commonStyles = {
       placement: getBasePlacement(state.placement),
       variation: getVariation(state.placement),
@@ -2425,12 +2404,12 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   };
   function effect(_ref) {
     var state = _ref.state,
-        instance = _ref.instance,
-        options = _ref.options;
+      instance = _ref.instance,
+      options = _ref.options;
     var _options$scroll = options.scroll,
-        scroll = _options$scroll === void 0 ? true : _options$scroll,
-        _options$resize = options.resize,
-        resize = _options$resize === void 0 ? true : _options$resize;
+      scroll = _options$scroll === void 0 ? true : _options$scroll,
+      _options$resize = options.resize,
+      resize = _options$resize === void 0 ? true : _options$resize;
     var window = getWindow(state.elements.popper);
     var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
     if (scroll) {
@@ -2549,9 +2528,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   function isScrollParent(element) {
     // Firefox wants us to check `-x` and `-y` variations as well
     var _getComputedStyle = getComputedStyle$1(element),
-        overflow = _getComputedStyle.overflow,
-        overflowX = _getComputedStyle.overflowX,
-        overflowY = _getComputedStyle.overflowY;
+      overflow = _getComputedStyle.overflow,
+      overflowX = _getComputedStyle.overflowX,
+      overflowY = _getComputedStyle.overflowY;
     return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
   }
   function getScrollParent(node) {
@@ -2583,8 +2562,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var target = isBody ? [win].concat(win.visualViewport || [], isScrollParent(scrollParent) ? scrollParent : []) : scrollParent;
     var updatedList = list.concat(target);
     return isBody ? updatedList :
-        // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
-        updatedList.concat(listScrollParents(getParentNode(target)));
+    // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
+    updatedList.concat(listScrollParents(getParentNode(target)));
   }
   function rectToClientRect(rect) {
     return Object.assign({}, rect, {
@@ -2646,8 +2625,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function computeOffsets(_ref) {
     var reference = _ref.reference,
-        element = _ref.element,
-        placement = _ref.placement;
+      element = _ref.element,
+      placement = _ref.placement;
     var basePlacement = placement ? getBasePlacement(placement) : null;
     var variation = placement ? getVariation(placement) : null;
     var commonX = reference.x + reference.width / 2 - element.width / 2;
@@ -2703,20 +2682,20 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       options = {};
     }
     var _options = options,
-        _options$placement = _options.placement,
-        placement = _options$placement === void 0 ? state.placement : _options$placement,
-        _options$strategy = _options.strategy,
-        strategy = _options$strategy === void 0 ? state.strategy : _options$strategy,
-        _options$boundary = _options.boundary,
-        boundary = _options$boundary === void 0 ? clippingParents : _options$boundary,
-        _options$rootBoundary = _options.rootBoundary,
-        rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary,
-        _options$elementConte = _options.elementContext,
-        elementContext = _options$elementConte === void 0 ? popper : _options$elementConte,
-        _options$altBoundary = _options.altBoundary,
-        altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary,
-        _options$padding = _options.padding,
-        padding = _options$padding === void 0 ? 0 : _options$padding;
+      _options$placement = _options.placement,
+      placement = _options$placement === void 0 ? state.placement : _options$placement,
+      _options$strategy = _options.strategy,
+      strategy = _options$strategy === void 0 ? state.strategy : _options$strategy,
+      _options$boundary = _options.boundary,
+      boundary = _options$boundary === void 0 ? clippingParents : _options$boundary,
+      _options$rootBoundary = _options.rootBoundary,
+      rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary,
+      _options$elementConte = _options.elementContext,
+      elementContext = _options$elementConte === void 0 ? popper : _options$elementConte,
+      _options$altBoundary = _options.altBoundary,
+      altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary,
+      _options$padding = _options.padding,
+      padding = _options$padding === void 0 ? 0 : _options$padding;
     var paddingObject = mergePaddingObject(typeof padding !== 'number' ? padding : expandToHashMap(padding, basePlacements));
     var altContext = elementContext === popper ? reference : popper;
     var popperRect = state.rects.popper;
@@ -2755,13 +2734,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       options = {};
     }
     var _options = options,
-        placement = _options.placement,
-        boundary = _options.boundary,
-        rootBoundary = _options.rootBoundary,
-        padding = _options.padding,
-        flipVariations = _options.flipVariations,
-        _options$allowedAutoP = _options.allowedAutoPlacements,
-        allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
+      placement = _options.placement,
+      boundary = _options.boundary,
+      rootBoundary = _options.rootBoundary,
+      padding = _options.padding,
+      flipVariations = _options.flipVariations,
+      _options$allowedAutoP = _options.allowedAutoPlacements,
+      allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
     var variation = getVariation(placement);
     var placements$1 = variation ? flipVariations ? variationPlacements : variationPlacements.filter(function (placement) {
       return getVariation(placement) === variation;
@@ -2795,23 +2774,23 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function flip(_ref) {
     var state = _ref.state,
-        options = _ref.options,
-        name = _ref.name;
+      options = _ref.options,
+      name = _ref.name;
     if (state.modifiersData[name]._skip) {
       return;
     }
     var _options$mainAxis = options.mainAxis,
-        checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
-        _options$altAxis = options.altAxis,
-        checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis,
-        specifiedFallbackPlacements = options.fallbackPlacements,
-        padding = options.padding,
-        boundary = options.boundary,
-        rootBoundary = options.rootBoundary,
-        altBoundary = options.altBoundary,
-        _options$flipVariatio = options.flipVariations,
-        flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio,
-        allowedAutoPlacements = options.allowedAutoPlacements;
+      checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
+      _options$altAxis = options.altAxis,
+      checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis,
+      specifiedFallbackPlacements = options.fallbackPlacements,
+      padding = options.padding,
+      boundary = options.boundary,
+      rootBoundary = options.rootBoundary,
+      altBoundary = options.altBoundary,
+      _options$flipVariatio = options.flipVariations,
+      flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio,
+      allowedAutoPlacements = options.allowedAutoPlacements;
     var preferredPlacement = state.options.placement;
     var basePlacement = getBasePlacement(preferredPlacement);
     var isBasePlacement = basePlacement === preferredPlacement;
@@ -2925,7 +2904,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function hide(_ref) {
     var state = _ref.state,
-        name = _ref.name;
+      name = _ref.name;
     var referenceRect = state.rects.reference;
     var popperRect = state.rects.popper;
     var preventedOffsets = state.modifiersData.preventOverflow;
@@ -2962,10 +2941,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     var basePlacement = getBasePlacement(placement);
     var invertDistance = [left, top].indexOf(basePlacement) >= 0 ? -1 : 1;
     var _ref = typeof offset === 'function' ? offset(Object.assign({}, rects, {
-          placement: placement
-        })) : offset,
-        skidding = _ref[0],
-        distance = _ref[1];
+        placement: placement
+      })) : offset,
+      skidding = _ref[0],
+      distance = _ref[1];
     skidding = skidding || 0;
     distance = (distance || 0) * invertDistance;
     return [left, right].indexOf(basePlacement) >= 0 ? {
@@ -2978,17 +2957,17 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function offset(_ref2) {
     var state = _ref2.state,
-        options = _ref2.options,
-        name = _ref2.name;
+      options = _ref2.options,
+      name = _ref2.name;
     var _options$offset = options.offset,
-        offset = _options$offset === void 0 ? [0, 0] : _options$offset;
+      offset = _options$offset === void 0 ? [0, 0] : _options$offset;
     var data = placements.reduce(function (acc, placement) {
       acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset);
       return acc;
     }, {});
     var _data$state$placement = data[state.placement],
-        x = _data$state$placement.x,
-        y = _data$state$placement.y;
+      x = _data$state$placement.x,
+      y = _data$state$placement.y;
     if (state.modifiersData.popperOffsets != null) {
       state.modifiersData.popperOffsets.x += x;
       state.modifiersData.popperOffsets.y += y;
@@ -3005,7 +2984,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   };
   function popperOffsets(_ref) {
     var state = _ref.state,
-        name = _ref.name;
+      name = _ref.name;
     // Offsets are the actual position the popper needs to have to be
     // properly positioned near its reference element
     // This is the most basic placement, and will be adjusted by
@@ -3029,20 +3008,20 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   }
   function preventOverflow(_ref) {
     var state = _ref.state,
-        options = _ref.options,
-        name = _ref.name;
+      options = _ref.options,
+      name = _ref.name;
     var _options$mainAxis = options.mainAxis,
-        checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
-        _options$altAxis = options.altAxis,
-        checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis,
-        boundary = options.boundary,
-        rootBoundary = options.rootBoundary,
-        altBoundary = options.altBoundary,
-        padding = options.padding,
-        _options$tether = options.tether,
-        tether = _options$tether === void 0 ? true : _options$tether,
-        _options$tetherOffset = options.tetherOffset,
-        tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
+      checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis,
+      _options$altAxis = options.altAxis,
+      checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis,
+      boundary = options.boundary,
+      rootBoundary = options.rootBoundary,
+      altBoundary = options.altBoundary,
+      padding = options.padding,
+      _options$tether = options.tether,
+      tether = _options$tether === void 0 ? true : _options$tether,
+      _options$tetherOffset = options.tetherOffset,
+      tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
     var overflow = detectOverflow(state, {
       boundary: boundary,
       rootBoundary: rootBoundary,
@@ -3178,8 +3157,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     };
     if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
       if (getNodeName(offsetParent) !== 'body' ||
-          // https://github.com/popperjs/popper-core/issues/1078
-          isScrollParent(documentElement)) {
+      // https://github.com/popperjs/popper-core/issues/1078
+      isScrollParent(documentElement)) {
         scroll = getNodeScroll(offsetParent);
       }
       if (isHTMLElement(offsetParent)) {
@@ -3282,10 +3261,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       generatorOptions = {};
     }
     var _generatorOptions = generatorOptions,
-        _generatorOptions$def = _generatorOptions.defaultModifiers,
-        defaultModifiers = _generatorOptions$def === void 0 ? [] : _generatorOptions$def,
-        _generatorOptions$def2 = _generatorOptions.defaultOptions,
-        defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
+      _generatorOptions$def = _generatorOptions.defaultModifiers,
+      defaultModifiers = _generatorOptions$def === void 0 ? [] : _generatorOptions$def,
+      _generatorOptions$def2 = _generatorOptions.defaultOptions,
+      defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
     return function createPopper(reference, popper, options) {
       if (options === void 0) {
         options = defaultOptions;
@@ -3334,8 +3313,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
             return;
           }
           var _state$elements = state.elements,
-              reference = _state$elements.reference,
-              popper = _state$elements.popper; // Don't proceed if `reference` or `popper` are not valid elements
+            reference = _state$elements.reference,
+            popper = _state$elements.popper; // Don't proceed if `reference` or `popper` are not valid elements
           // anymore
 
           if (!areValidElements(reference, popper)) {
@@ -3367,10 +3346,10 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
               continue;
             }
             var _state$orderedModifie = state.orderedModifiers[index],
-                fn = _state$orderedModifie.fn,
-                _state$orderedModifie2 = _state$orderedModifie.options,
-                _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2,
-                name = _state$orderedModifie.name;
+              fn = _state$orderedModifie.fn,
+              _state$orderedModifie2 = _state$orderedModifie.options,
+              _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2,
+              name = _state$orderedModifie.name;
             if (typeof fn === 'function') {
               state = fn({
                 state: state,
@@ -3410,9 +3389,9 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       function runModifierEffects() {
         state.orderedModifiers.forEach(function (_ref) {
           var name = _ref.name,
-              _ref$options = _ref.options,
-              options = _ref$options === void 0 ? {} : _ref$options,
-              effect = _ref.effect;
+            _ref$options = _ref.options,
+            options = _ref$options === void 0 ? {} : _ref$options,
+            effect = _ref.effect;
           if (typeof effect === 'function') {
             var cleanupFn = effect({
               state: state,
@@ -3434,13 +3413,6 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return instance;
     };
   }
-  var createPopper$2 = /*#__PURE__*/popperGenerator(); // eslint-disable-next-line import/no-unused-modules
-
-  var defaultModifiers$1 = [eventListeners, popperOffsets$1, computeStyles$1, applyStyles$1];
-  var createPopper$1 = /*#__PURE__*/popperGenerator({
-    defaultModifiers: defaultModifiers$1
-  }); // eslint-disable-next-line import/no-unused-modules
-
   var defaultModifiers = [eventListeners, popperOffsets$1, computeStyles$1, applyStyles$1, offset$1, flip$1, preventOverflow$1, arrow$1, hide$1];
   var createPopper = /*#__PURE__*/popperGenerator({
     defaultModifiers: defaultModifiers
@@ -3462,8 +3434,6 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     clippingParents: clippingParents,
     computeStyles: computeStyles$1,
     createPopper: createPopper,
-    createPopperBase: createPopper$2,
-    createPopperLite: createPopper$1,
     detectOverflow: detectOverflow,
     end: end,
     eventListeners: eventListeners,
@@ -3572,8 +3542,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Dropdown, _BaseComponent5);
-    var _proto8 = Dropdown.prototype;
+    _defineAccessor("get", Dropdown, "Default", function () {
+      return Default$9;
+    });
+    _defineAccessor("get", Dropdown, "DefaultType", function () {
+      return DefaultType$9;
+    });
+    _defineAccessor("get", Dropdown, "NAME", function () {
+      return NAME$a;
+    }
+
     // Public
+    );
+    var _proto8 = Dropdown.prototype;
     _proto8.toggle = function toggle() {
       return this._isShown() ? this.hide() : this.show();
     };
@@ -3595,7 +3576,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       // only needed because of broken event delegation on iOS
       // https://www.quirksmode.org/blog/archives/2014/02/mouse_event_bub.html
       if ('ontouchstart' in document.documentElement && !this._parent.closest(SELECTOR_NAVBAR_NAV)) {
-        for (var _iterator10 = _createForOfIteratorHelperLoose((_ref9 = []).concat.apply(_ref9, document.body.children)), _step10; !(_step10 = _iterator10()).done;) {
+        for (var _iterator10 = _createForOfIteratorHelperLoose(_callSpread((_ref9 = []).concat, _ref9, document.body.children)), _step10; !(_step10 = _iterator10()).done;) {
           var _ref9;
           var element = _step10.value;
           EventHandler.on(element, 'mouseover', noop);
@@ -3630,7 +3611,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto8._completeHide = function _completeHide(relatedTarget) {
       var hideEvent = EventHandler.trigger(this._element, EVENT_HIDE$5, relatedTarget);
       if (hideEvent.defaultPrevented) {
@@ -3640,7 +3621,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       // If this is a touch-enabled device we remove the extra
       // empty mouseover listeners we added for iOS support
       if ('ontouchstart' in document.documentElement) {
-        for (var _iterator11 = _createForOfIteratorHelperLoose((_ref0 = []).concat.apply(_ref0, document.body.children)), _step11; !(_step11 = _iterator11()).done;) {
+        for (var _iterator11 = _createForOfIteratorHelperLoose(_callSpread((_ref0 = []).concat, _ref0, document.body.children)), _step11; !(_step11 = _iterator11()).done;) {
           var _ref0;
           var element = _step11.value;
           EventHandler.off(element, 'mouseover', noop);
@@ -3665,7 +3646,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     };
     _proto8._createPopper = function _createPopper() {
       if (typeof Popper === 'undefined') {
-        throw new TypeError('Bootstrap\'s dropdowns require Popper (https://popper.js.org/docs/v2/)');
+        throw new TypeError('Bootstrap\'s dropdowns require Popper (https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md)');
       }
       var referenceElement = this._element;
       if (this._config.reference === 'parent') {
@@ -3749,7 +3730,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     };
     _proto8._selectMenuItem = function _selectMenuItem(_ref1) {
       var key = _ref1.key,
-          target = _ref1.target;
+        target = _ref1.target;
       var items = SelectorEngine.find(SELECTOR_VISIBLE_ITEMS, this._menu).filter(function (element) {
         return isVisible(element);
       });
@@ -3763,7 +3744,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Dropdown.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Dropdown.getOrCreateInstance(this, config);
@@ -3837,22 +3818,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         getToggleButton.focus();
       }
     };
-    return _createClass(Dropdown, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$9;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$9;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$a;
-      }
-    }]);
+    return Dropdown;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -3918,8 +3884,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Backdrop, _Config3);
-    var _proto9 = Backdrop.prototype;
+    _defineAccessor("get", Backdrop, "Default", function () {
+      return Default$8;
+    });
+    _defineAccessor("get", Backdrop, "DefaultType", function () {
+      return DefaultType$8;
+    });
+    _defineAccessor("get", Backdrop, "NAME", function () {
+      return NAME$9;
+    }
+
     // Public
+    );
+    var _proto9 = Backdrop.prototype;
     _proto9.show = function show(callback) {
       if (!this._config.isVisible) {
         execute(callback);
@@ -3957,7 +3934,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto9._getElement = function _getElement() {
       if (!this._element) {
         var backdrop = document.createElement('div');
@@ -3989,22 +3966,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     _proto9._emulateAnimation = function _emulateAnimation(callback) {
       executeAfterTransition(callback, this._getElement(), this._config.isAnimated);
     };
-    return _createClass(Backdrop, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$8;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$8;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$9;
-      }
-    }]);
+    return Backdrop;
   }(Config);
   /**
    * --------------------------------------------------------------------------
@@ -4047,8 +4009,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(FocusTrap, _Config4);
-    var _proto0 = FocusTrap.prototype;
+    _defineAccessor("get", FocusTrap, "Default", function () {
+      return Default$7;
+    });
+    _defineAccessor("get", FocusTrap, "DefaultType", function () {
+      return DefaultType$7;
+    });
+    _defineAccessor("get", FocusTrap, "NAME", function () {
+      return NAME$8;
+    }
+
     // Public
+    );
+    var _proto0 = FocusTrap.prototype;
     _proto0.activate = function activate() {
       var _this19 = this;
       if (this._isActive) {
@@ -4075,7 +4048,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto0._handleFocusin = function _handleFocusin(event) {
       var trapElement = this._config.trapElement;
       if (event.target === document || event.target === trapElement || trapElement.contains(event.target)) {
@@ -4096,22 +4069,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }
       this._lastTabNavDirection = event.shiftKey ? TAB_NAV_BACKWARD : TAB_NAV_FORWARD;
     };
-    return _createClass(FocusTrap, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$7;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$7;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$8;
-      }
-    }]);
+    return FocusTrap;
   }(Config);
   /**
    * --------------------------------------------------------------------------
@@ -4168,7 +4126,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto1._disableOverFlow = function _disableOverFlow() {
       this._saveInitialAttribute(this._element, 'overflow');
       this._element.style.overflow = 'hidden';
@@ -4279,8 +4237,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Modal, _BaseComponent6);
-    var _proto10 = Modal.prototype;
+    _defineAccessor("get", Modal, "Default", function () {
+      return Default$6;
+    });
+    _defineAccessor("get", Modal, "DefaultType", function () {
+      return DefaultType$6;
+    });
+    _defineAccessor("get", Modal, "NAME", function () {
+      return NAME$7;
+    }
+
     // Public
+    );
+    var _proto10 = Modal.prototype;
     _proto10.toggle = function toggle(relatedTarget) {
       return this._isShown ? this.hide() : this.show(relatedTarget);
     };
@@ -4333,7 +4302,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto10._initializeBackDrop = function _initializeBackDrop() {
       return new Backdrop({
         isVisible: Boolean(this._config.backdrop),
@@ -4471,7 +4440,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Modal.jQueryInterface = function jQueryInterface(config, relatedTarget) {
       return this.each(function () {
         var data = Modal.getOrCreateInstance(this, config);
@@ -4484,22 +4453,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config](relatedTarget);
       });
     };
-    return _createClass(Modal, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$6;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$6;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$7;
-      }
-    }]);
+    return Modal;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -4596,8 +4550,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Offcanvas, _BaseComponent7);
-    var _proto11 = Offcanvas.prototype;
+    _defineAccessor("get", Offcanvas, "Default", function () {
+      return Default$5;
+    });
+    _defineAccessor("get", Offcanvas, "DefaultType", function () {
+      return DefaultType$5;
+    });
+    _defineAccessor("get", Offcanvas, "NAME", function () {
+      return NAME$6;
+    }
+
     // Public
+    );
+    var _proto11 = Offcanvas.prototype;
     _proto11.toggle = function toggle(relatedTarget) {
       return this._isShown ? this.hide() : this.show(relatedTarget);
     };
@@ -4664,7 +4629,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto11._initializeBackDrop = function _initializeBackDrop() {
       var _this32 = this;
       var clickCallback = function clickCallback() {
@@ -4705,7 +4670,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Offcanvas.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Offcanvas.getOrCreateInstance(this, config);
@@ -4718,22 +4683,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config](this);
       });
     };
-    return _createClass(Offcanvas, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$5;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$5;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$6;
-      }
-    }]);
+    return Offcanvas;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -4791,7 +4741,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
    * --------------------------------------------------------------------------
    */
 
-      // js-docs-start allow-list
+  // js-docs-start allow-list
   var ARIA_ATTRIBUTE_PATTERN = /^aria-[\w-]*$/i;
   var DefaultAllowlist = {
     // Global attributes allowed on any supplied element below.
@@ -4866,7 +4816,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
     var domParser = new window.DOMParser();
     var createdDocument = domParser.parseFromString(unsafeHtml, 'text/html');
-    var elements = (_ref10 = []).concat.apply(_ref10, createdDocument.body.querySelectorAll('*'));
+    var elements = _callSpread((_ref10 = []).concat, _ref10, createdDocument.body.querySelectorAll('*'));
     for (var _iterator16 = _createForOfIteratorHelperLoose(elements), _step16; !(_step16 = _iterator16()).done;) {
       var _ref11;
       var element = _step16.value;
@@ -4875,7 +4825,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         element.remove();
         continue;
       }
-      var attributeList = (_ref11 = []).concat.apply(_ref11, element.attributes);
+      var attributeList = _callSpread((_ref11 = []).concat, _ref11, element.attributes);
       var allowedAttributes = [].concat(allowList['*'] || [], allowList[elementName] || []);
       for (var _iterator17 = _createForOfIteratorHelperLoose(attributeList), _step17; !(_step17 = _iterator17()).done;) {
         var attribute = _step17.value;
@@ -4936,8 +4886,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(TemplateFactory, _Config5);
-    var _proto12 = TemplateFactory.prototype;
+    _defineAccessor("get", TemplateFactory, "Default", function () {
+      return Default$4;
+    });
+    _defineAccessor("get", TemplateFactory, "DefaultType", function () {
+      return DefaultType$4;
+    });
+    _defineAccessor("get", TemplateFactory, "NAME", function () {
+      return NAME$5;
+    }
+
     // Public
+    );
+    var _proto12 = TemplateFactory.prototype;
     _proto12.getContent = function getContent() {
       var _this36 = this;
       return Object.values(this._config.content).map(function (config) {
@@ -4957,21 +4918,21 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       templateWrapper.innerHTML = this._maybeSanitize(this._config.template);
       for (var _i8 = 0, _Object$entries5 = Object.entries(this._config.content); _i8 < _Object$entries5.length; _i8++) {
         var _Object$entries5$_i = _Object$entries5[_i8],
-            selector = _Object$entries5$_i[0],
-            text = _Object$entries5$_i[1];
+          selector = _Object$entries5$_i[0],
+          text = _Object$entries5$_i[1];
         this._setContent(templateWrapper, text, selector);
       }
       var template = templateWrapper.children[0];
       var extraClass = this._resolvePossibleFunction(this._config.extraClass);
       if (extraClass) {
         var _template$classList;
-        (_template$classList = template.classList).add.apply(_template$classList, extraClass.split(' '));
+        _callSpread((_template$classList = template.classList).add, _template$classList, extraClass.split(' '));
       }
       return template;
     }
 
     // Private
-    ;
+;
     _proto12._typeCheckConfig = function _typeCheckConfig(config) {
       _Config5.prototype._typeCheckConfig.call(this, config);
       this._checkContent(config.content);
@@ -4979,8 +4940,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     _proto12._checkContent = function _checkContent(arg) {
       for (var _i9 = 0, _Object$entries6 = Object.entries(arg); _i9 < _Object$entries6.length; _i9++) {
         var _Object$entries6$_i = _Object$entries6[_i9],
-            selector = _Object$entries6$_i[0],
-            content = _Object$entries6$_i[1];
+          selector = _Object$entries6$_i[0],
+          content = _Object$entries6$_i[1];
         _Config5.prototype._typeCheckConfig.call(this, {
           selector: selector,
           entry: content
@@ -5021,22 +4982,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       }
       templateElement.textContent = element.textContent;
     };
-    return _createClass(TemplateFactory, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$4;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$4;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$5;
-      }
-    }]);
+    return TemplateFactory;
   }(Config);
   /**
    * --------------------------------------------------------------------------
@@ -5122,7 +5068,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     function Tooltip(element, config) {
       var _this37;
       if (typeof Popper === 'undefined') {
-        throw new TypeError('Bootstrap\'s tooltips require Popper (https://popper.js.org/docs/v2/)');
+        throw new TypeError('Bootstrap\'s tooltips require Popper (https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md)');
       }
       _this37 = _BaseComponent8.call(this, element, config) || this;
 
@@ -5146,8 +5092,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Tooltip, _BaseComponent8);
-    var _proto13 = Tooltip.prototype;
+    _defineAccessor("get", Tooltip, "Default", function () {
+      return Default$3;
+    });
+    _defineAccessor("get", Tooltip, "DefaultType", function () {
+      return DefaultType$3;
+    });
+    _defineAccessor("get", Tooltip, "NAME", function () {
+      return NAME$4;
+    }
+
     // Public
+    );
+    var _proto13 = Tooltip.prototype;
     _proto13.enable = function enable() {
       this._isEnabled = true;
     };
@@ -5208,7 +5165,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       // only needed because of broken event delegation on iOS
       // https://www.quirksmode.org/blog/archives/2014/02/mouse_event_bub.html
       if ('ontouchstart' in document.documentElement) {
-        for (var _iterator18 = _createForOfIteratorHelperLoose((_ref12 = []).concat.apply(_ref12, document.body.children)), _step18; !(_step18 = _iterator18()).done;) {
+        for (var _iterator18 = _createForOfIteratorHelperLoose(_callSpread((_ref12 = []).concat, _ref12, document.body.children)), _step18; !(_step18 = _iterator18()).done;) {
           var _ref12;
           var element = _step18.value;
           EventHandler.on(element, 'mouseover', noop);
@@ -5238,7 +5195,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       // If this is a touch-enabled device we remove the extra
       // empty mouseover listeners we added for iOS support
       if ('ontouchstart' in document.documentElement) {
-        for (var _iterator19 = _createForOfIteratorHelperLoose((_ref13 = []).concat.apply(_ref13, document.body.children)), _step19; !(_step19 = _iterator19()).done;) {
+        for (var _iterator19 = _createForOfIteratorHelperLoose(_callSpread((_ref13 = []).concat, _ref13, document.body.children)), _step19; !(_step19 = _iterator19()).done;) {
           var _ref13;
           var element = _step19.value;
           EventHandler.off(element, 'mouseover', noop);
@@ -5268,7 +5225,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Protected
-    ;
+;
     _proto13._isWithContent = function _isWithContent() {
       return Boolean(this._getTitle());
     };
@@ -5324,7 +5281,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto13._initializeOnDelegatedTarget = function _initializeOnDelegatedTarget(event) {
       return this.constructor.getOrCreateInstance(event.delegateTarget, this._getDelegateConfig());
     };
@@ -5472,6 +5429,16 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     };
     _proto13._getConfig = function _getConfig(config) {
       var dataAttributes = Manipulator.getDataAttributes(this._element);
+
+      // Read text attributes without coercing their values.
+      var title = this._element.getAttribute('data-bs-title');
+      var content = this._element.getAttribute('data-bs-content');
+      if (title !== null) {
+        dataAttributes.title = title;
+      }
+      if (content !== null) {
+        dataAttributes.content = content;
+      }
       for (var _i0 = 0, _Object$keys2 = Object.keys(dataAttributes); _i0 < _Object$keys2.length; _i0++) {
         var dataAttribute = _Object$keys2[_i0];
         if (DISALLOWED_ATTRIBUTES.has(dataAttribute)) {
@@ -5504,8 +5471,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       var config = {};
       for (var _i1 = 0, _Object$entries7 = Object.entries(this._config); _i1 < _Object$entries7.length; _i1++) {
         var _Object$entries7$_i = _Object$entries7[_i1],
-            key = _Object$entries7$_i[0],
-            value = _Object$entries7$_i[1];
+          key = _Object$entries7$_i[0],
+          value = _Object$entries7$_i[1];
         if (this.constructor.Default[key] !== value) {
           config[key] = value;
         }
@@ -5530,7 +5497,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Tooltip.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Tooltip.getOrCreateInstance(this, config);
@@ -5543,22 +5510,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config]();
       });
     };
-    return _createClass(Tooltip, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$3;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$3;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$4;
-      }
-    }]);
+    return Tooltip;
   }(BaseComponent);
   /**
    * jQuery
@@ -5598,14 +5550,26 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       return _Tooltip.apply(this, arguments) || this;
     }
     _inheritsLoose(Popover, _Tooltip);
-    var _proto14 = Popover.prototype;
+    // Getters
+    _defineAccessor("get", Popover, "Default", function () {
+      return Default$2;
+    });
+    _defineAccessor("get", Popover, "DefaultType", function () {
+      return DefaultType$2;
+    });
+    _defineAccessor("get", Popover, "NAME", function () {
+      return NAME$3;
+    }
+
     // Overrides
+    );
+    var _proto14 = Popover.prototype;
     _proto14._isWithContent = function _isWithContent() {
       return this._getTitle() || this._getContent();
     }
 
     // Private
-    ;
+;
     _proto14._getContentForTemplate = function _getContentForTemplate() {
       var _ref15;
       return _ref15 = {}, _ref15[SELECTOR_TITLE] = this._getTitle(), _ref15[SELECTOR_CONTENT] = this._getContent(), _ref15;
@@ -5615,7 +5579,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Popover.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Popover.getOrCreateInstance(this, config);
@@ -5628,24 +5592,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config]();
       });
     };
-    return _createClass(Popover, null, [{
-      key: "Default",
-      get:
-      // Getters
-          function get() {
-            return Default$2;
-          }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$2;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$3;
-      }
-    }]);
+    return Popover;
   }(Tooltip);
   /**
    * jQuery
@@ -5722,8 +5669,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(ScrollSpy, _BaseComponent9);
-    var _proto15 = ScrollSpy.prototype;
+    _defineAccessor("get", ScrollSpy, "Default", function () {
+      return Default$1;
+    });
+    _defineAccessor("get", ScrollSpy, "DefaultType", function () {
+      return DefaultType$1;
+    });
+    _defineAccessor("get", ScrollSpy, "NAME", function () {
+      return NAME$2;
+    }
+
     // Public
+    );
+    var _proto15 = ScrollSpy.prototype;
     _proto15.refresh = function refresh() {
       this._initializeTargetsAndObservables();
       this._maybeEnableSmoothScroll();
@@ -5743,7 +5701,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto15._configAfterMerge = function _configAfterMerge(config) {
       // TODO: on v6 target should be given explicitly & remove the {target: 'ss-target'} case
       config.target = getElement(config.target) || document.body;
@@ -5766,7 +5724,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       // unregister any previous listeners
       EventHandler.off(this._config.target, EVENT_CLICK);
       EventHandler.on(this._config.target, EVENT_CLICK, SELECTOR_TARGET_LINKS, function (event) {
-        var observableSection = _this46._observableSections.get(event.target.hash);
+        var observableSection = _this46._observableSections.get(event.delegateTarget.hash);
         if (observableSection) {
           event.preventDefault();
           var root = _this46._rootElement || window;
@@ -5797,7 +5755,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // The logic of selection
-    ;
+;
     _proto15._observerCallback = function _observerCallback(entries) {
       var _this48 = this;
       var targetElement = function targetElement(entry) {
@@ -5891,7 +5849,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     ScrollSpy.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = ScrollSpy.getOrCreateInstance(this, config);
@@ -5904,22 +5862,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config]();
       });
     };
-    return _createClass(ScrollSpy, null, [{
-      key: "Default",
-      get: function get() {
-        return Default$1;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType$1;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME$2;
-      }
-    }]);
+    return ScrollSpy;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -6002,8 +5945,13 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Tab, _BaseComponent0);
-    var _proto16 = Tab.prototype;
+    _defineAccessor("get", Tab, "NAME", function () {
+      return NAME$1;
+    }
+
     // Public
+    );
+    var _proto16 = Tab.prototype;
     _proto16.show = function show() {
       // Shows this elem and deactivate the active sibling if exists
       var innerElem = this._element;
@@ -6027,7 +5975,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto16._activate = function _activate(element, relatedElem) {
       var _this50 = this;
       if (!element) {
@@ -6164,19 +6112,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Try to get the inner element (usually the .nav-link)
-    ;
+;
     _proto16._getInnerElement = function _getInnerElement(elem) {
       return elem.matches(SELECTOR_INNER_ELEM) ? elem : SelectorEngine.findOne(SELECTOR_INNER_ELEM, elem);
     }
 
     // Try to get the outer element (usually the .nav-item)
-    ;
+;
     _proto16._getOuterElement = function _getOuterElement(elem) {
       return elem.closest(SELECTOR_OUTER) || elem;
     }
 
     // Static
-    ;
+;
     Tab.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Tab.getOrCreateInstance(this);
@@ -6189,12 +6137,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         data[config]();
       });
     };
-    return _createClass(Tab, null, [{
-      key: "NAME",
-      get: function get() {
-        return NAME$1;
-      }
-    }]);
+    return Tab;
   }(BaseComponent);
   /**
    * Data API implementation
@@ -6277,8 +6220,19 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 
     // Getters
     _inheritsLoose(Toast, _BaseComponent1);
-    var _proto17 = Toast.prototype;
+    _defineAccessor("get", Toast, "Default", function () {
+      return Default;
+    });
+    _defineAccessor("get", Toast, "DefaultType", function () {
+      return DefaultType;
+    });
+    _defineAccessor("get", Toast, "NAME", function () {
+      return NAME;
+    }
+
     // Public
+    );
+    var _proto17 = Toast.prototype;
     _proto17.show = function show() {
       var _this54 = this;
       var showEvent = EventHandler.trigger(this._element, EVENT_SHOW);
@@ -6328,7 +6282,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Private
-    ;
+;
     _proto17._maybeScheduleHide = function _maybeScheduleHide() {
       var _this56 = this;
       if (!this._config.autohide) {
@@ -6345,16 +6299,16 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
       switch (event.type) {
         case 'mouseover':
         case 'mouseout':
-        {
-          this._hasMouseInteraction = isInteracting;
-          break;
-        }
+          {
+            this._hasMouseInteraction = isInteracting;
+            break;
+          }
         case 'focusin':
         case 'focusout':
-        {
-          this._hasKeyboardInteraction = isInteracting;
-          break;
-        }
+          {
+            this._hasKeyboardInteraction = isInteracting;
+            break;
+          }
       }
       if (isInteracting) {
         this._clearTimeout();
@@ -6387,7 +6341,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
     }
 
     // Static
-    ;
+;
     Toast.jQueryInterface = function jQueryInterface(config) {
       return this.each(function () {
         var data = Toast.getOrCreateInstance(this, config);
@@ -6399,22 +6353,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
         }
       });
     };
-    return _createClass(Toast, null, [{
-      key: "Default",
-      get: function get() {
-        return Default;
-      }
-    }, {
-      key: "DefaultType",
-      get: function get() {
-        return DefaultType;
-      }
-    }, {
-      key: "NAME",
-      get: function get() {
-        return NAME;
-      }
-    }]);
+    return Toast;
   }(BaseComponent);
   /**
    * Data API implementation

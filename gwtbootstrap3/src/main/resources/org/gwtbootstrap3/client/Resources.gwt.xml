@@ -22,6 +22,6 @@
     <exclude name="css/bootstrap-icons.json"/>
   </public>
 
-  <stylesheet src="css/bootstrap-5.3.8.min.cache.css"/>
+  <stylesheet src="css/bootstrap-5.3.9.min.cache.css"/>
   <stylesheet src="css/bootstrap-icons-1.13.1.min.cache.css"/>
 </module>

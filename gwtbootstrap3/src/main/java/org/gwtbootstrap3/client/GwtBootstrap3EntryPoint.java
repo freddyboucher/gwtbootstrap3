@@ -55,7 +55,7 @@ public class GwtBootstrap3EntryPoint implements EntryPoint {
       addScript("jquery-3.7.1.min.cache.js", false);
     }
     if (JQuery.jQuery == null || Js.asPropertyMap(DomGlobal.window).get("bootstrap") == null) {
-      addScript("bootstrap.bundle-5.3.8.min.cache.js", true);
+      addScript("bootstrap.bundle-5.3.9.min.cache.js", true);
     }
 
     // ensure URLS is populated by extras modules before loading scripts
