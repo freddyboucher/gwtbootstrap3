@@ -308,6 +308,11 @@ public class bootstrap {
     }
 
     /**
+     * Hides an element's toast. Your toast will remain on the DOM but won't show anymore.
+     */
+    public native void dispose();
+
+    /**
      * Hides an element's toast. Returns to the caller before the toast has actually been
      * hidden (i.e. before the <code>hidden.bs.toast</code> event occurs). You have to
      * manually call this method if you set <code>autohide</code> to {@code false}.
