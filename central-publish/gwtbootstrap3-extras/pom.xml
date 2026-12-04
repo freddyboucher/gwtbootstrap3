@@ -17,7 +17,7 @@
 
   <groupId>io.github.freddyboucher</groupId>
   <artifactId>gwtbootstrap3-extras</artifactId>
-  <version>5.3.8.0</version>
+  <version>5.3.9.0</version>
   <packaging>jar</packaging>
 
   <name>GwtBootstrap3 Extras</name>
@@ -44,14 +44,14 @@
     <connection>scm:git:https://github.com/freddyboucher/gwtbootstrap3.git</connection>
     <developerConnection>scm:git:https://github.com/freddyboucher/gwtbootstrap3.git</developerConnection>
     <url>https://github.com/freddyboucher/gwtbootstrap3</url>
-    <tag>5.3.8.0</tag>
+    <tag>5.3.9.0</tag>
   </scm>
 
   <properties>
     <!-- Version actually built under ../../gwtbootstrap3-extras (org.gwtbootstrap3),
          whose output jars this project republishes. Update together with
          <version> above when publishing a different release. -->
-    <upstream.version>5.3.8.0</upstream.version>
+    <upstream.version>5.3.9.0</upstream.version>
     <upstream.dir>${project.basedir}/../../gwtbootstrap3-extras/target</upstream.dir>
   </properties>
 
