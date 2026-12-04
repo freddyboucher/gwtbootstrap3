@@ -21,7 +21,6 @@ package org.gwtbootstrap3.extras.select.client;
  */
 
 import com.google.gwt.core.client.EntryPoint;
-import org.gwtbootstrap3.client.GwtBootstrap3EntryPoint;
 
 /**
  * @author godi
@@ -30,6 +29,7 @@ public class SelectEntryPoint implements EntryPoint {
 
   @Override
   public void onModuleLoad() {
-    GwtBootstrap3EntryPoint.addScript("DiacriticUtils.js", true);
+    // No-op: diacritic removal is implemented in pure Java (see DiacriticUtils), no external
+    // script to load.
   }
 }

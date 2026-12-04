@@ -3,20 +3,12 @@ package org.gwtbootstrap3.extras.select.client.ui;
 import static org.gwtbootstrap3.client.shared.js.JQuery.$;
 
 import com.google.gwt.core.client.Scheduler;
-import com.google.gwt.core.client.ScriptInjector;
 import com.google.gwt.user.client.ui.RootPanel;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.gwtbootstrap3.client.ui.base.HasPlaceholder;
 import org.gwtbootstrap3.extras.CommonGWTTestCase;
-import org.gwtbootstrap3.extras.select.client.SelectTestClientBundle;
 
 public class SelectTest extends CommonGWTTestCase {
-
-  @Override
-  protected void gwtSetUp() throws Exception {
-    super.gwtSetUp();
-    ScriptInjector.fromString(SelectTestClientBundle.INSTANCE.diacriticUtils().getText()).setWindow(ScriptInjector.TOP_WINDOW).inject();
-  }
 
   public void testSelect() {
     Select select = new Select();
