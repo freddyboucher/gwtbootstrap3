@@ -87,15 +87,19 @@ public class Collapse extends Div {
    * Causes the collapse to show
    */
   public void show() {
-    asBootstrapCollapse().show();
+    // getOrCreateInstance() defaults to {toggle: true}, so when no JS instance exists yet it toggles the
+    // current DOM state on construction; skip the call if already shown to avoid it flipping to hidden instead
+    if (!isShown()) {
+      asBootstrapCollapse().show();
+    }
   }
 
   /**
    * Causes the collapse to hide
    */
   public void hide() {
-    // Bootstrap v5.3.8 issue, check if it's shown before calling asBootstrapCollapse().hide() otherwise it the collapse will be shown
-    // instead of hidden
+    // getOrCreateInstance() defaults to {toggle: true}, so when no JS instance exists yet it toggles the
+    // current DOM state on construction; skip the call if already hidden to avoid it flipping to shown instead
     if (isShown()) {
       asBootstrapCollapse().hide();
     }
