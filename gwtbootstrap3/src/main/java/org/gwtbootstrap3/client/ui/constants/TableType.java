@@ -29,9 +29,27 @@ import org.gwtbootstrap3.client.ui.base.helper.EnumHelper;
 public enum TableType implements Type, Style.HasCssName {
   DEFAULT("table"),
   STRIPED("table-striped"),
+  STRIPED_COLUMNS("table-striped-columns"),
   BORDERED("table-bordered"),
+  BORDERLESS("table-borderless"),
   HOVER("table-hover"),
-  SM("table-sm");
+  SM("table-sm"),
+  ACTIVE("table-active"),
+  PRIMARY("table-primary"),
+  SECONDARY("table-secondary"),
+  SUCCESS("table-success"),
+  DANGER("table-danger"),
+  WARNING("table-warning"),
+  INFO("table-info"),
+  LIGHT("table-light"),
+  DARK("table-dark"),
+  GROUP_DIVIDER("table-group-divider"),
+  RESPONSIVE("table-responsive"),
+  RESPONSIVE_SM("table-responsive-sm"),
+  RESPONSIVE_MD("table-responsive-md"),
+  RESPONSIVE_LG("table-responsive-lg"),
+  RESPONSIVE_XL("table-responsive-xl"),
+  RESPONSIVE_XXL("table-responsive-xxl");
 
   private final String cssClass;
 

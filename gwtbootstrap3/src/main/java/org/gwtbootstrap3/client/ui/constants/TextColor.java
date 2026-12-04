@@ -40,6 +40,15 @@ public enum TextColor implements Style.HasCssName {
   WHITE("text-white"),
   BLACK_50("text-black-50"),
   WHITE_50("text-white-50"),
+  PRIMARY_EMPHASIS("text-primary-emphasis"),
+  SECONDARY_EMPHASIS("text-secondary-emphasis"),
+  SUCCESS_EMPHASIS("text-success-emphasis"),
+  DANGER_EMPHASIS("text-danger-emphasis"),
+  WARNING_EMPHASIS("text-warning-emphasis"),
+  INFO_EMPHASIS("text-info-emphasis"),
+  LIGHT_EMPHASIS("text-light-emphasis"),
+  DARK_EMPHASIS("text-dark-emphasis"),
+  BODY_EMPHASIS("text-body-emphasis"),
   ;
 
   private final String cssClass;
