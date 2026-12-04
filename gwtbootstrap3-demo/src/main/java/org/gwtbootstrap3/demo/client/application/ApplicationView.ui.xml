@@ -94,12 +94,6 @@
             </b:DropdownNavItem>
           </b:NavbarNav>
           <b:NavbarNav>
-            <b:DropdownNavItem text="View Javadoc">
-              <b:DropDownMenu>
-                <b:DropdownItem text="GwtBootstrap3" href="apidocs/index.html"/>
-                <b:DropdownItem text="GwtBootstrap3-Extras" href="extras-apidocs/index.html"/>
-              </b:DropDownMenu>
-            </b:DropdownNavItem>
             <b:AnchorNavItem text="Fork on GitHub" href="https://github.com/freddyboucher/gwtbootstrap3"/>
             <b:DropdownNavItem icon="_SUN">
               <b:DropDownMenu>
