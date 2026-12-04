@@ -20,6 +20,9 @@ package org.gwtbootstrap3.demo.client.place;
  * #L%
  */
 
+import com.google.gwt.safehtml.shared.SafeUri;
+import com.google.gwt.safehtml.shared.UriUtils;
+
 /**
  * @author Joshua Godi
  */
@@ -274,5 +277,21 @@ public class NameTokens {
 
   public static String getGallery() {
     return GALLERY;
+  }
+
+  public static SafeUri getSetupDemoUri() {
+    return UriUtils.fromString("GwtBootstrap3Demo.html#" + SETUP);
+  }
+
+  public static SafeUri getSetupEmbeddedJsDemoUri() {
+    return UriUtils.fromString("GwtBootstrap3DemoEmbeddedJs.html#" + SETUP);
+  }
+
+  public static SafeUri getFormsWithValidationEnglishUri() {
+    return UriUtils.fromString("?locale=en#" + FORMS_WITH_VALIDATION);
+  }
+
+  public static SafeUri getFormsWithValidationFrenchUri() {
+    return UriUtils.fromString("?locale=fr#" + FORMS_WITH_VALIDATION);
   }
 }

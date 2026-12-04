@@ -342,8 +342,8 @@ public class CustomValidationMixin extends ValidatorMessageMixin {\n\n
           This page has enabled the english and french locales for validation messages only. Try it out:
           <br/>
           <br/>
-          <a class="btn btn-secondary" href="?locale=en#{nameTokens.getFormsWithValidation}">English</a>
-          <a class="btn btn-secondary" href="?locale=fr#{nameTokens.getFormsWithValidation}">French</a>
+          <a class="btn btn-secondary" href="{nameTokens.getFormsWithValidationEnglishUri}">English</a>
+          <a class="btn btn-secondary" href="{nameTokens.getFormsWithValidationFrenchUri}">French</a>
         </g:HTMLPanel>
       </b:CardBody>
     </b:Card>

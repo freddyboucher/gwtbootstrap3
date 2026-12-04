@@ -76,7 +76,7 @@
         <html:Paragraph>
           You have 2 options, either you let GwtBootstrap3 loads external libraries by itself and when it's done the <code>GwtBootstrap3EntryPoint#onReadyRunnable</code> will be called. At this point you can build your application.
           <p>Demo:
-            <a href="GwtBootstrap3Demo.html#{nameTokens.getSetup}" target="_self">GwtBootstrap3Demo.html</a>
+            <a href="{nameTokens.getSetupDemoUri}" target="_self">GwtBootstrap3Demo.html</a>
           </p>
         </html:Paragraph>
         <d:PrettyPre addStyleNames="lang-java">
@@ -94,7 +94,7 @@
           <code>GwtBootstrap3EntryPoint#onReadyRunnable</code>
           is called.
           <p>Demo:
-            <a href="GwtBootstrap3DemoEmbeddedJs.html#{nameTokens.getSetup}" target="_self">GwtBootstrap3DemoEmbeddedJs.html</a>
+            <a href="{nameTokens.getSetupEmbeddedJsDemoUri}" target="_self">GwtBootstrap3DemoEmbeddedJs.html</a>
           </p>
         </html:Paragraph>
         <d:PrettyPre addStyleNames="lang-java">
