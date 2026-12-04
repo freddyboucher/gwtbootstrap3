@@ -84,6 +84,3 @@ You can easily add GWTBootstrap3 to your project by including the library as a M
   * Based on Bootstrap v3.4.1
 * 1.0.0 - Released on 26 August 2019. [![Maven Central: gwtbootstrap3](https://img.shields.io/badge/gwtbootstrap3-1.0.0-blue)](https://central.sonatype.com/artifact/org.gwtbootstrap3/gwtbootstrap3/1.0.0) [![Maven Central: gwtbootstrap3-extras](https://img.shields.io/badge/gwtbootstrap3--extras-1.0.0-blue)](https://central.sonatype.com/artifact/org.gwtbootstrap3/gwtbootstrap3-extras/1.0.0)
   * Based on Bootstrap v3.4.0
-* [Demo](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/) - The GWTBootstrap3 5.3.8.0 Demo.
-* [API Docs](http://gwtbootstrap3.github.io/gwtbootstrap3-demo/apidocs) - The GWTBootstrap3 5.3.8.0 API Javadoc.
-* [Supported Features](https://github.com/freddyboucher/gwtbootstrap3/wiki/Supported-Features) - Current releases supported features.
